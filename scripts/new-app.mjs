@@ -25,8 +25,8 @@ fs.writeFileSync(
   path.join(dir, 'index.md'),
   `---
 name: ${quoted(name)}
-type: app # app, game, tool nebo mod
-# developers: [spagy69] # když to není moje, viz src/data/developers.ts
+type: app # možné hodnoty jsou v src/data/taxonomy.ts
+developers: [opikula] # lidé jsou v src/data/developers.json
 color: '#6a8dff' # barva, která kolem appky svítí
 tagline:
   en: 'What it does in one sentence'
@@ -38,7 +38,6 @@ highlights: # tři krátká hesla na plakát, když chybí screenshoty
 genres: [tools]
 features: []
 collections: []
-# stage: 1 # pořadí na začátku jeviště, 1 až 6
 repo: https://github.com/OpiKula2877/${name.replace(/\s+/g, '-')}
 ---
 

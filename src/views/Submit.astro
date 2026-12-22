@@ -1,0 +1,274 @@
+---
+import Finder, { type FinderChapter } from '../components/Finder.astro';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { COLLECTIONS, FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, keys, type Label } from '../data/taxonomy';
+import { LIMITS } from '../lib/submission';
+import { type Lang } from '../site';
+import { ui, useT, type UiKey } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+
+type Groups = Record<string, Label & { items: Record<string, readonly [string, string]> }>;
+const options = (groups: Groups) =>
+  Object.values(groups).map((g) => ({ label: g[lang], items: Object.entries(g.items).map(([k, [en, cs]]) => ({ k, label: lang === 'cs' ? cs : en, also: `${en} ${cs} ${g.en} ${g.cs}` })) }));
+const chapters: FinderChapter[] = [
+  { key: 'genres', label: t('filter.genre'), subs: options(GENRE_GROUPS) },
+  { key: 'features', label: t('filter.feature'), subs: options(FEATURE_GROUPS) },
+  {
+    key: 'collections',
+    label: t('filter.collection'),
+    subs: [
+      {
+        items: keys(COLLECTIONS)
+          .filter((k) => !('own' in COLLECTIONS[k]))
+          .map((k) => ({ k, label: COLLECTIONS[k][lang], also: `${COLLECTIONS[k].en} ${COLLECTIONS[k].cs}` })),
+      },
+    ],
+  },
+];
+const texts = Object.fromEntries((Object.keys(ui.en) as UiKey[]).filter((k) => /^(add|problem|filter\.remove)/.test(k)).map((k) => [k, ui[lang][k]]));
+// The reader's own language goes first.
+const languages = (lang === 'cs' ? ['cs', 'en'] : ['en', 'cs']) as Lang[];
+const inLang = (l: Lang) => t(l === 'cs' ? 'add.inCs' : 'add.inEn');
+---
+
+<Base lang={lang} title={t('add.title')} description={t('add.metaDescription')} path="/submit/" color="#7c86ff">
+  <div class="page submit" data-submit data-texts={JSON.stringify(texts)}>
+    <h1 data-title>{t('add.title')}</h1>
+
+    <section data-view="loading">
+      <p class="lead" role="status">{t('add.loading')}</p>
+    </section>
+
+    <section data-view="offline" hidden>
+      <p class="lead">{t('add.offline')}</p>
+      <button type="button" class="btn btn-quiet" data-retry>{t('add.retry')}</button>
+    </section>
+
+    <section data-view="home" hidden>
+      <p class="lead">{t('add.lead')}</p>
+      <ol class="steps">
+        <li>{t('add.step1')}</li>
+        <li>{t('add.step2')}</li>
+        <li>{t('add.step3')}</li>
+      </ol>
+      <button type="button" class="btn btn-main" data-new><Icon name="plus" />{t('add.new')}</button>
+      <p class="hint">{t('add.public')}</p>
+      <h2><label for="f-which">{t('add.updateTitle')}</label></h2>
+      <p class="hint">{t('add.updateHint')}</p>
+      <div class="which">
+        <select id="f-which" data-which></select>
+        <button type="button" class="btn btn-quiet" data-update>{t('add.update')}</button>
+      </div>
+    </section>
+
+    <section data-view="done" hidden>
+      <p class="lead">{t('add.doneText')}</p>
+      <ol class="hand-in">
+        <li>
+          <p>{t('add.hand1')}</p>
+          <a class="btn btn-quiet" data-zip><Icon name="download" /><span data-zip-name></span></a>
+        </li>
+        <li>
+          <p>{t('add.hand2')}</p>
+          <a class="btn btn-main" data-issue target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"></path></svg>{t('add.openIssue')}</a>
+        </li>
+        <li>
+          <p>{t('add.hand3')}</p>
+        </li>
+      </ol>
+      <p class="hint">{t('add.after')}</p>
+      <div class="hand-in-end">
+        <button type="button" class="link-btn" data-edit>{t('add.backToForm')}</button>
+        <button type="button" class="link-btn" data-finish>{t('add.finish')}</button>
+      </div>
+    </section>
+
+    <form data-view="form" class="form" novalidate hidden>
+      <div class="form-parts">
+        <button type="button" class="back" data-back><Icon name="left" size={18} />{t('add.back')}</button>
+
+        <fieldset>
+          <legend>{t('add.basics')}</legend>
+          <div class="field" data-field="name">
+            <label for="f-name">{t('add.name')}</label>
+            <input id="f-name" data-in="name" maxlength={LIMITS.name} autocomplete="off" />
+          </div>
+          <div class="field" data-field="tagline">
+            <span class="field-name">{t('add.tagline')}</span>
+            <p class="hint">{t('add.taglineHint')}</p>
+            {
+              languages.map((l) => (
+                <label class="in-lang" data-field={`tagline.${l}`}>
+                  <span>{inLang(l)}</span>
+                  <input data-in={`tagline.${l}`} maxlength={LIMITS.tagline} autocomplete="off" lang={l} />
+                </label>
+              ))
+            }
+          </div>
+          <div class="field" data-field="type">
+            <label for="f-type">{t('add.type')}</label>
+            <select id="f-type" data-in="type">
+              <option value="">{t('add.typeChoose')}</option>
+              {options(TYPE_GROUPS).map((g) => <optgroup label={g.label}>{g.items.map((i) => <option value={i.k}>{i.label}</option>)}</optgroup>)}
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('add.pictures')}</legend>
+          <div class="field" data-field="icon">
+            <span class="field-name">{t('add.icon')}</span>
+            <p class="hint">{t('add.iconHint')}</p>
+            <label class="drop drop-icon" data-drop="icon">
+              <img alt="" data-icon-shown hidden />
+              <span class="btn btn-quiet">{t('add.iconChoose')}</span>
+              <input class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" data-icon-file />
+            </label>
+          </div>
+          <div class="field" data-field="color">
+            <label for="f-color">{t('add.color')}</label>
+            <p class="hint" id="h-color">{t('add.colorHint')}</p>
+            <input id="f-color" type="color" data-in="color" value="#7c86ff" aria-describedby="h-color" />
+          </div>
+          <div class="field" data-field="shots">
+            <span class="field-name">{t('add.shots')} <small>{t('add.optional')}</small></span>
+            <p class="hint">{t('add.shotsHint', { n: LIMITS.shots })}</p>
+            <ol class="shots" data-shots></ol>
+            <label class="drop" data-drop="shots">
+              <span class="btn btn-quiet"><Icon name="plus" />{t('add.shotsChoose')}</span>
+              <span class="drop-hint">{t('add.shotsDrop')}</span>
+              <input class="sr-only" type="file" accept="image/png,image/jpeg,image/webp" multiple data-shot-files />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('add.tags')}</legend>
+          <div class="field" data-field="genres">
+            <p class="hint">{t('add.tagsHint', { genres: LIMITS.genres, features: LIMITS.features, collections: LIMITS.collections })}</p>
+            <Finder chapters={chapters} placeholder={t('add.tagsFind')} label={t('add.tags')} lang={lang} />
+            <div class="picked" data-tags-picked hidden></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('add.about')}</legend>
+          <div class="field" data-field="about">
+            <p class="hint">{t('add.aboutHint')}</p>
+            {
+              languages.map((l) => (
+                <label class="in-lang in-lang-tall" data-field={`about.${l}`}>
+                  <span>{inLang(l)}</span>
+                  <textarea rows="7" data-in={`about.${l}`} maxlength={LIMITS.about} lang={l} />
+                </label>
+              ))
+            }
+          </div>
+          <div class="field" data-field="repo">
+            <label for="f-repo">{t('add.repo')} <small>{t('add.optional')}</small></label>
+            <input id="f-repo" type="url" inputmode="url" data-in="repo" placeholder="https://github.com/" autocomplete="off" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{t('add.downloads')}</legend>
+          <label class="tick" data-with-version hidden><input type="checkbox" data-has-version />{t('add.withVersion')}</label>
+          <div data-version-part>
+            <div class="field" data-field="version">
+              <div class="version-line">
+                <div class="field" data-field="version.version">
+                  <label for="f-version">{t('add.version')}</label>
+                  <input id="f-version" data-in="version.version" maxlength={LIMITS.version} placeholder="1.0.0" autocomplete="off" />
+                </div>
+                <label class="tick"><input type="checkbox" data-in="version.prerelease" />{t('add.prerelease')}</label>
+              </div>
+            </div>
+            <div class="field" data-field="version.files">
+              <p class="hint">{t('add.downloadsHint')}</p>
+              <div class="files" data-files></div>
+              <button type="button" class="btn btn-quiet" data-add-file><Icon name="plus" />{t('add.addFile')}</button>
+            </div>
+            <div class="field" data-field="version.notes">
+              <span class="field-name">{t('add.notes')} <small>{t('add.optional')}</small></span>
+              {
+                languages.map((l) => (
+                  <label class="in-lang in-lang-tall" data-field={`version.notes.${l}`}>
+                    <span>{inLang(l)}</span>
+                    <textarea rows="3" data-in={`version.notes.${l}`} maxlength={LIMITS.notes} lang={l} />
+                  </label>
+                ))
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="send">
+          <div class="field" data-field="message">
+            <label for="f-message">{t('add.message')} <small>{t('add.optional')}</small></label>
+            <p class="hint">{t('add.messageHint')}</p>
+            <textarea id="f-message" rows="2" data-in="message" maxlength={LIMITS.message}></textarea>
+          </div>
+          <div class="field" data-field="mine">
+            <label class="tick"><input type="checkbox" data-mine />{t('add.mine')}</label>
+          </div>
+          <p class="problem" data-send-problem role="alert" hidden></p>
+          <button class="btn btn-main" data-send>{t('add.send')}</button>
+        </fieldset>
+      </div>
+
+      <aside class="preview" aria-label={t('add.preview')}>
+        <h2>{t('add.preview')}</h2>
+        <div class="card" data-preview>
+          <div class="deck" data-preview-deck></div>
+          <div class="card-head">
+            <img class="card-icon" alt="" width="76" height="76" data-preview-icon hidden />
+            <span class="card-icon preview-blank" data-preview-blank></span>
+            <div>
+              <h3 data-preview-name>{t('add.previewName')}</h3>
+              <p data-preview-tagline>{t('add.previewTagline')}</p>
+            </div>
+          </div>
+          <div class="card-foot"><ul class="tags" data-preview-tags></ul></div>
+        </div>
+      </aside>
+
+      <template data-file-row>
+        <div class="file">
+          <label data-field="platform">
+            <span>{t('add.system')}</span>
+            <select data-file="platform">
+              <option value="">{t('add.systemChoose')}</option>
+              {options(PLATFORM_GROUPS).map((g) => <optgroup label={g.label}>{g.items.map((i) => <option value={i.k}>{i.label}</option>)}</optgroup>)}
+            </select>
+          </label>
+          <label class="file-link" data-field="url">
+            <span>{t('add.link')}</span>
+            <input type="url" inputmode="url" data-file="url" placeholder="https://" autocomplete="off" />
+          </label>
+          <label class="file-size" data-field="sizeMB">
+            <span>{t('add.size')}</span>
+            <input inputmode="decimal" data-file="sizeMB" autocomplete="off" placeholder={t('add.optional')} />
+          </label>
+          <button type="button" class="icon-btn" data-remove-file aria-label={t('add.removeFile')}><Icon name="close" size={18} /></button>
+        </div>
+      </template>
+      <template data-shot-row>
+        <li>
+          <img alt="" />
+          <div>
+            <button type="button" class="icon-btn" data-move="-1"><Icon name="left" size={16} /></button>
+            <button type="button" class="icon-btn" data-remove-shot><Icon name="close" size={16} /></button>
+            <button type="button" class="icon-btn" data-move="1"><Icon name="right" size={16} /></button>
+          </div>
+        </li>
+      </template>
+    </form>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/submit';
+</script>

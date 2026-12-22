@@ -1,10 +1,28 @@
 # OpiKula Store
 
-Osobní obchod s mými aplikacemi a hrami a s pracemi kamarádů: **https://store.opikula.dev**
+Obchod s aplikacemi, hrami a mody zdarma, kam může přidat svoji věc kdokoli s účtem na GitHubu: **https://store.opikula.dev**
 
-Web je statický. Každá aplikace má vlastní složku a web se přestaví po každém pushi do `main`. Data z GitHub API se nečtou, takže novou verzi je potřeba přidat ručně.
+Web je statický. Každá aplikace má vlastní složku a web se přestaví po každém pushi do `main`.
 
-## Přidání aplikace
+## Jak se do obchodu dostane cizí aplikace
+
+Není k tomu potřeba žádný server, žádosti chodí jako issues do tohohle repozitáře.
+
+1. Autor na [store.opikula.dev/cs/submit](https://store.opikula.dev/cs/submit/) vyplní formulář. Prohlížeč z něj udělá jeden zip.
+2. Formulář otevře předvyplněné issue, autor do něj zip přetáhne a odešle ho. GitHub pošle majiteli obchodu e-mail.
+3. Majitel spustí **`Kontrola obchodu.cmd`**, žádost si prohlédne a schválí. Když ji zamítá, napíše důvod do issue a zavře ho.
+4. Po schválení vzniknou soubory v `src/content/apps`. Stačí commit a push. S popisem commitu, který aplikace nabídne, se issue samo zavře.
+
+Aktualizace jdou stejnou cestou. Projdou jen z účtu, který je u aplikace v `developers`. Opravený zip může autor přidat do komentáře, platí vždycky ten poslední.
+
+| složka | co v ní je |
+| --- | --- |
+| `src` | web |
+| `review` | aplikace Kontrola obchodu |
+
+Pravidla formuláře jsou na jednom místě, v [`src/lib/submission.ts`](src/lib/submission.ts). Řídí se jimi web i Kontrola obchodu.
+
+## Přidání aplikace ručně
 
 ```bash
 npm run new-app "Moje hra"
@@ -28,19 +46,19 @@ Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplika
 | pole | význam |
 | --- | --- |
 | `name` | název |
-| `type` | `app`, `game`, `tool` (nástroj) nebo `mod` |
-| `developers` | kdo to udělal, klíče z [`src/data/developers.ts`](src/data/developers.ts); když pole chybí, je to `opikula` |
+| `type` | typ, možné hodnoty jsou v [`src/data/taxonomy.ts`](src/data/taxonomy.ts) |
+| `developers` | kdo to udělal, klíče z [`src/data/developers.json`](src/data/developers.json) |
+| `added` | den přidání do obchodu, když je pozdější než první verze (nepovinné) |
 | `color` | barva, která kolem aplikace svítí, například `'#19d3ae'` |
 | `tagline` | jedna věta, anglicky a česky |
 | `highlights` | přesně tři krátká hesla na plakát, anglicky a česky |
 | `genres`, `features`, `collections` | seznamy, možné hodnoty jsou v [`src/data/taxonomy.ts`](src/data/taxonomy.ts) |
 | `fromSource` | systémy, pro které se aplikace sestavuje ze zdrojového kódu |
-| `stage` | pořadí na začátku jeviště, 1 až 6, každé číslo jen jednou; ostatní aplikace jdou za nimi od naposledy aktualizované |
 | `repo` | odkaz na repozitář |
 
 ## Nový vývojář
 
-Profilovku ulož do `src/assets/developers/` a přidej řádek do [`src/data/developers.ts`](src/data/developers.ts). U aplikací, které nejsou moje, se jméno s fotkou ukáže samo a vede na GitHub.
+Profilovku ulož do `src/assets/developers/` a přidej řádek do [`src/data/developers.json`](src/data/developers.json). `id` je číslo účtu na GitHubu, najdeš ho na `https://api.github.com/users/jmeno`.
 
 ## Nová verze
 
@@ -60,7 +78,7 @@ versions:
         - Co je nového
 ```
 
-- `platform` je `windows`, `android`, `linux`, `macos`, `ios`, `web` nebo `node`.
+- `platform` je `windows`, `android`, `linux` a další z [`src/data/taxonomy.ts`](src/data/taxonomy.ts).
 - `url` může vést i na stránku (web, npm, Nexus Mods). Tlačítko pak místo stažení nabídne její otevření.
 - Číslo verze piš do uvozovek. U bety přidej `prerelease: true`.
 - Soubory nahraj do GitHub Releases a vlož přímý odkaz. Do webu se nevejdou, GitHub povolí nejvýš 100 MB na soubor.
@@ -74,5 +92,8 @@ Překlep nebo chybějící údaj zastaví build a vypíše, ve které aplikaci j
 npm install
 npm run dev      # http://localhost:4321
 npm run check    # kontrola typů
+npm test         # pravidla formuláře a zip
 npm run build    # výstup v dist/
 ```
+
+Kontrola obchodu má vlastní `npm install` a `npm test`. Testy používají napodobeninu GitHubu, takže nic neposílají.

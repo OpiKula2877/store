@@ -1,6 +1,7 @@
 ---
 name: Lovec známek
 type: app
+developers: [opikula]
 color: '#dda865'
 tagline:
   en: 'Collect Czech wooden hiking badges'

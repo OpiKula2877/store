@@ -3,6 +3,8 @@ export const SITE = {
   url: 'https://store.opikula.dev',
   author: 'OpiKula',
   github: 'https://github.com/OpiKula2877',
+  /** Submissions arrive here as issues. */
+  repo: 'OpiKula2877/store',
 };
 
 export type Lang = 'en' | 'cs';

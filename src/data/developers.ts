@@ -1,16 +1,23 @@
 // Everyone whose work is in the store. The key goes into "developers" in the app's index.md.
-// To add someone, put their picture into src/assets/developers and add a line here.
+// The review app adds people by itself: a line in developers.json and a picture in src/assets/developers.
+// "id" is the number of their GitHub account. It stays the same when they rename the account.
 import type { ImageMetadata } from 'astro';
-import opikula from '../assets/developers/opikula.png';
-import spagy69 from '../assets/developers/spagy69.png';
-import kralicekgamer from '../assets/developers/kralicekgamer.png';
+import people from './developers.json';
 
-export const OWNER = 'opikula';
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../assets/developers/*.{png,jpg,jpeg,webp}', { eager: true });
 
-export const DEVELOPERS = {
-  opikula: { name: 'OpiKula', url: 'https://github.com/OpiKula2877', picture: opikula },
-  spagy69: { name: 'Spagy69', url: 'https://github.com/Spagy69', picture: spagy69 },
-  kralicekgamer: { name: 'kralicekgamer', url: 'https://github.com/kralicekgamer', picture: kralicekgamer },
-} satisfies Record<string, { name: string; url: string; picture: ImageMetadata }>;
+export interface Developer {
+  key: string;
+  name: string;
+  id: number;
+  url: string;
+  picture: ImageMetadata;
+}
 
-export type Developer = keyof typeof DEVELOPERS;
+export const DEVELOPERS: Record<string, Developer> = Object.fromEntries(
+  Object.entries(people).map(([key, { name, github, id }]) => {
+    const picture = Object.entries(pictures).find(([path]) => path.split('/').pop()!.replace(/\.\w+$/, '') === key)?.[1].default;
+    if (!picture) throw new Error(`src/assets/developers is missing a picture for "${key}"`);
+    return [key, { key, name, id, url: `https://github.com/${github}`, picture }];
+  }),
+);

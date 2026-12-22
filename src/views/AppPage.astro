@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 import Poster from '../components/Poster.astro';
 import Base from '../layouts/Base.astro';
 import { getApps, related } from '../lib/apps';
-import { FEATURES, GENRES, PLATFORM_LABELS, TYPES } from '../data/taxonomy';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, TYPE_GROUPS } from '../data/taxonomy';
 import { DEVELOPERS } from '../data/developers';
 import { formatDate } from '../lib/format';
 import { SITE, localePath, type Lang } from '../site';
@@ -37,7 +37,7 @@ const jsonLd = {
   url: pageUrl,
   image: new URL(image, SITE.url).href,
   description: app.tagline[lang],
-  applicationCategory: app.type === 'game' ? 'GameApplication' : app.genres.includes('development') ? 'DeveloperApplication' : 'UtilitiesApplication',
+  applicationCategory: app.type in TYPE_GROUPS.play.items ? 'GameApplication' : app.genres.includes('development') ? 'DeveloperApplication' : 'UtilitiesApplication',
   operatingSystem: app.platforms.map((p) => PLATFORM_LABELS[p].en).join(', '),
   softwareVersion: app.latest.version,
   author: app.developers.map((d) => ({ '@type': 'Person', name: DEVELOPERS[d].name, url: DEVELOPERS[d].url })),
@@ -61,8 +61,11 @@ const jsonLd = {
       <div>
         <h1>{app.name}</h1>
         <p>{app.tagline[lang]}</p>
-        <Developers app={app} />
-        <DownloadButton app={app} lang={lang} />
+        <Developers app={app} lang={lang} />
+        <div class="app-buttons">
+          <DownloadButton app={app} lang={lang} />
+          <a class="link-btn" href={localePath(lang, `/submit/?app=${slug}`)}>{t('app.edit')}</a>
+        </div>
       </div>
     </header>
 

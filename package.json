@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test test/*.test.ts",
     "new-app": "node scripts/new-app.mjs",
     "astro": "astro"
   },

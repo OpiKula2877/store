@@ -24,7 +24,7 @@ const t = useT(lang);
           <Image class="pick-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" />
           <h2>{app.name}</h2>
           <p>{app.tagline[lang]}</p>
-          <Developers app={app} />
+          <Developers app={app} lang={lang} />
           <div>
             <DownloadButton app={app} lang={lang} short />
             <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>

@@ -2,6 +2,7 @@
 name: Satsuma Sound Customizer
 type: mod
 developers: [spagy69]
+added: 2026-12-22
 color: '#4a63e8'
 tagline:
   en: 'A different exhaust sound for the Satsuma'

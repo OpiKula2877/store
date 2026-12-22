@@ -2,6 +2,7 @@
 name: strava-cz-api
 type: tool
 developers: [kralicekgamer, spagy69]
+added: 2026-12-22
 color: '#e4572e'
 tagline:
   en: 'Order school lunches from your own code'

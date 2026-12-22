@@ -1,6 +1,7 @@
 ---
 name: Batch Hra
 type: game
+developers: [opikula]
 color: '#2bff3a'
 tagline:
   en: 'A game inside the command line'

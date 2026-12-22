@@ -1,0 +1,92 @@
+---
+// A long list to pick from: chapters on the left, their items on the right and one search over everything.
+// The catalogue uses it as its filter and the form for adding apps to pick genres and tags.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { plain } from '../lib/format';
+import { useT } from '../i18n/ui';
+import type { Lang } from '../site';
+
+export interface FinderItem {
+  k: string;
+  label: string;
+  /** More words that find it, for example its name in the other language. */
+  also?: string;
+  n?: number;
+  picture?: ImageMetadata;
+}
+export interface FinderChapter {
+  key: string;
+  label: string;
+  subs: { id?: string; label?: string; items: FinderItem[] }[];
+}
+interface Props {
+  chapters: FinderChapter[];
+  placeholder: string;
+  label: string;
+  lang: Lang;
+  /** Headings of subchapters pick everything in them. */
+  wholeSubs?: boolean;
+}
+const { chapters, placeholder, label, lang, wholeSubs = false } = Astro.props;
+const t = useT(lang);
+---
+
+<div class="finder" data-finder role="group" aria-label={label}>
+  <label class="finder-search">
+    <Icon name="search" />
+    <input type="search" data-finder-search placeholder={placeholder} aria-label={placeholder} autocomplete="off" spellcheck="false" />
+  </label>
+  <div class="finder-chapters" data-finder-chapters>
+    {
+      chapters.map((c, i) => (
+        <button type="button" data-chapter={c.key} aria-current={i === 0 ? 'true' : undefined}>
+          {c.label}
+          <span data-chapter-count hidden />
+        </button>
+      ))
+    }
+  </div>
+  <div class="finder-panel" data-finder-panel tabindex="0" role="region" aria-label={label}>
+    {
+      chapters.map((c, i) => (
+        <section data-section={c.key} hidden={i > 0}>
+          <h3 data-section-name hidden>{c.label}</h3>
+          {c.subs.map((sub) => (
+            <div class="finder-sub" data-sub>
+              {sub.label &&
+                (wholeSubs && sub.id ? (
+                  <button type="button" class="finder-sub-name" data-group={c.key} data-value={sub.id} data-label={sub.label} aria-pressed="false">
+                    {sub.label}
+                    <span data-count />
+                  </button>
+                ) : (
+                  <h4 class="finder-sub-name">{sub.label}</h4>
+                ))}
+              <div class="finder-items">
+                {sub.items.map((item) => (
+                  <button
+                    type="button"
+                    data-item
+                    data-group={c.key}
+                    data-value={item.k}
+                    data-label={item.label}
+                    data-find={plain(`${item.label} ${item.also ?? ''} ${sub.label ?? ''}`)}
+                    aria-pressed="false"
+                    disabled={item.n === 0}
+                  >
+                    {item.picture && <Image src={item.picture} alt="" width={28} height={28} densities={[1, 2]} loading="lazy" />}
+                    {item.label}
+                    {item.n !== undefined && <span data-count>{item.n}</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+    <p data-finder-none hidden>{t('filter.nothing')}</p>
+  </div>
+</div>

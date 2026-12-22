@@ -63,3 +63,5 @@ if (box) {
     if (e.key === 'ArrowRight') show(at + 1);
   });
 }
+
+export {};

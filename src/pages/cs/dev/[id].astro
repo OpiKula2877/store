@@ -1,0 +1,10 @@
+---
+import PersonPage from '../../../views/PersonPage.astro';
+import { getPeople } from '../../../lib/apps';
+
+export async function getStaticPaths() {
+  return (await getPeople()).map((p) => ({ params: { id: p.key } }));
+}
+---
+
+<PersonPage lang="cs" id={Astro.params.id!} />

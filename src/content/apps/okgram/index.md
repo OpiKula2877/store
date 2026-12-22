@@ -1,6 +1,7 @@
 ---
 name: OKgram
 type: app
+developers: [opikula]
 color: '#ff6fae'
 tagline:
   en: 'Photo and video library with albums'

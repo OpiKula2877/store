@@ -1,0 +1,64 @@
+// The window. Everything it shows comes from server.ts.
+import { BrowserWindow, Menu, app, dialog, shell } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const repo = path.join(import.meta.dirname, '..');
+let window;
+const front = () => {
+  if (!window) return;
+  if (window.isMinimized()) window.restore();
+  window.focus();
+};
+
+if (!app.requestSingleInstanceLock()) app.quit();
+else {
+  app.on('second-instance', front);
+  app.on('window-all-closed', () => app.quit());
+  // Not awaited here: Electron is only ready once this file has finished loading.
+  app.whenReady().then(start);
+}
+
+async function start() {
+  Menu.setApplicationMenu(null);
+  try {
+    const { startReview } = await import('./server.ts');
+    const file = path.join(app.getPath('userData'), 'approved.json');
+    const review = await startReview({
+      repo,
+      reveal: (folder) => shell.openPath(folder),
+      memory: {
+        load() {
+          try {
+            return JSON.parse(fs.readFileSync(file, 'utf8'));
+          } catch {
+            return [];
+          }
+        },
+        save: (approved) => fs.writeFileSync(file, JSON.stringify(approved)),
+      },
+    });
+    window = new BrowserWindow({
+      width: 1180,
+      height: 860,
+      minWidth: 420,
+      minHeight: 500,
+      title: 'Kontrola obchodu',
+      backgroundColor: '#0d0d0f',
+      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+    });
+    // Links from submissions open in the normal browser, never in this window.
+    window.webContents.setWindowOpenHandler(({ url }) => {
+      if (url.startsWith('https://')) shell.openExternal(url);
+      return { action: 'deny' };
+    });
+    window.webContents.on('will-navigate', (e) => {
+      if (!e.url.startsWith(`${review.origin}/`)) e.preventDefault();
+    });
+    window.on('closed', () => (window = undefined));
+    await window.loadURL(review.url);
+  } catch (error) {
+    dialog.showErrorBox('Kontrola obchodu se nespustila', String(error?.stack ?? error));
+    app.quit();
+  }
+}

@@ -2,6 +2,7 @@
 name: PlayMaker Turbo
 type: tool
 developers: [spagy69]
+added: 2026-12-22
 color: '#4fe0ff'
 tagline:
   en: 'Makes My Winter Car run faster'

@@ -1,6 +1,7 @@
 ---
 name: Fetch
 type: app
+developers: [opikula]
 color: '#b39dfa'
 tagline:
   en: 'Private messages, calls and servers without a company in the middle'

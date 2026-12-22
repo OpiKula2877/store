@@ -4,7 +4,7 @@ import Developers from './Developers.astro';
 import DownloadButton from './DownloadButton.astro';
 import Panels from './Panels.astro';
 import type { StoreApp } from '../lib/apps';
-import { GENRES, PLATFORM_LABELS } from '../data/taxonomy';
+import { FEATURE_GROUPS, GENRES, GENRE_GROUPS, PLATFORM_GROUPS, PLATFORM_LABELS, TYPE_GROUPS } from '../data/taxonomy';
 import { useT } from '../i18n/ui';
 import { localePath, type Lang } from '../site';
 
@@ -14,8 +14,9 @@ interface Props {
 }
 const { app, lang } = Astro.props;
 const t = useT(lang);
-const first = app.versions.at(-1)!.date;
-const last = app.versions[0].date;
+/** Picking a whole subchapter in the filter finds everything inside it. */
+const withGroups = (keys: readonly string[], groups: Record<string, { items: object }>) =>
+  [...keys, ...Object.entries(groups).flatMap(([id, g]) => (keys.some((k) => k in g.items) ? [`in-${id}`] : []))].join(' ');
 ---
 
 <article
@@ -24,12 +25,12 @@ const last = app.versions[0].date;
   data-card
   data-slug={app.slug}
   data-name={app.name}
-  data-first={first.toISOString().slice(0, 10)}
-  data-last={last.toISOString().slice(0, 10)}
-  data-platform={app.platforms.join(' ')}
-  data-type={app.type}
-  data-genre={app.genres.join(' ')}
-  data-feature={app.features.join(' ')}
+  data-first={app.since.toISOString().slice(0, 10)}
+  data-last={app.changed.toISOString().slice(0, 10)}
+  data-platform={withGroups(app.platforms, PLATFORM_GROUPS)}
+  data-type={withGroups([app.type], TYPE_GROUPS)}
+  data-genre={withGroups(app.genres, GENRE_GROUPS)}
+  data-feature={withGroups(app.features, FEATURE_GROUPS)}
   data-collection={app.collections.join(' ')}
   data-developer={app.developers.join(' ')}
 >
@@ -45,7 +46,7 @@ const last = app.versions[0].date;
         <span class="badge" data-badge data-new={t('app.new')} data-updated={t('app.updated')} hidden></span>
       </h3>
       <p>{app.tagline[lang]}</p>
-      <Developers app={app} />
+      <Developers app={app} lang={lang} />
     </div>
   </div>
   <div class="card-foot">

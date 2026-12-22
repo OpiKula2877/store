@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from './data/taxonomy';
-import { DEVELOPERS, OWNER } from './data/developers';
+import people from './data/developers.json';
 
 // Each app is a folder in src/content/apps. The folder name is its address: /app/<folder>/.
 const base = './src/content/apps';
@@ -15,7 +15,9 @@ const apps = defineCollection({
   schema: z.strictObject({
     name: z.string(),
     type: z.enum(keys(TYPES)),
-    developers: z.array(z.enum(keys(DEVELOPERS))).min(1).default([OWNER]),
+    developers: z.array(z.enum(keys(people))).min(1),
+    /** The day it came to the store, when that is later than its first version. */
+    added: z.coerce.date().optional(),
     color: z.string().regex(/^#[0-9a-f]{6}$/i, 'color must look like #19d3ae'),
     tagline: both,
     highlights: z.object({ en: z.array(z.string()).length(3), cs: z.array(z.string()).length(3) }),
@@ -23,7 +25,6 @@ const apps = defineCollection({
     features: z.array(z.enum(keys(FEATURES))).default([]),
     collections: z.array(z.enum(keys(COLLECTIONS))).default([]),
     fromSource: z.array(platform).default([]),
-    stage: z.number().int().min(1).max(6).optional(),
     repo: z.url().optional(),
   }),
 });

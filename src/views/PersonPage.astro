@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import AppCard from '../components/AppCard.astro';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { getPeople } from '../lib/apps';
+import { formatDate } from '../lib/format';
+import { SITE, localePath, type Lang } from '../site';
+import { appCount, useT } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const t = useT(lang);
+const person = (await getPeople()).find((p) => p.key === id)!;
+const path = `/dev/${id}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL(localePath(lang, path), SITE.url).href,
+  mainEntity: { '@type': 'Person', name: person.name, url: person.url },
+};
+---
+
+<Base lang={lang} title={person.name} description={t('person.metaDescription', { name: person.name })} path={path} color={person.apps[0].color} jsonLd={jsonLd}>
+  <div class="page">
+    <a class="back" href={localePath(lang, '/news/')}><Icon name="left" size={18} />{t('person.back')}</a>
+    <header class="person">
+      <Image src={person.picture} alt="" width={148} height={148} densities={[1, 2]} loading="eager" />
+      <div>
+        <h1>{person.name}</h1>
+        <p>
+          <span>{appCount(person.apps.length, t)}</span>
+          <span>{t('person.last', { date: formatDate(person.apps[0].changed, lang) })}</span>
+        </p>
+        <a class="btn btn-quiet" href={person.url} target="_blank" rel="noopener">{t('person.github')}</a>
+      </div>
+    </header>
+    <div class="grid">{person.apps.map((app) => <AppCard app={app} lang={lang} />)}</div>
+  </div>
+</Base>

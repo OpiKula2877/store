@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import AppCard from './AppCard.astro';
 import Icon from './Icon.astro';
-import type { StoreApp } from '../lib/apps';
-import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
-import { DEVELOPERS } from '../data/developers';
-import { plain } from '../lib/format';
+import Finder, { type FinderChapter } from './Finder.astro';
+import { getPeople, type StoreApp } from '../lib/apps';
+import { COLLECTIONS, FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, keys, type Label } from '../data/taxonomy';
 import { useT } from '../i18n/ui';
 import type { Lang } from '../site';
 
@@ -16,16 +14,37 @@ interface Props {
 const { apps, lang } = Astro.props;
 const t = useT(lang);
 
-const groups = ([
-  { key: 'platform', items: keys(PLATFORM_LABELS).map((k) => ({ k, label: PLATFORM_LABELS[k][lang], n: apps.filter((a) => a.platforms.includes(k)).length })) },
-  { key: 'type', items: keys(TYPES).map((k) => ({ k, label: TYPES[k][lang], n: apps.filter((a) => a.type === k).length })) },
-  { key: 'genre', items: keys(GENRES).map((k) => ({ k, label: GENRES[k][lang], n: apps.filter((a) => a.genres.includes(k)).length })) },
-  { key: 'feature', items: keys(FEATURES).map((k) => ({ k, label: FEATURES[k][lang], n: apps.filter((a) => a.features.includes(k)).length })) },
-  { key: 'collection', items: keys(COLLECTIONS).map((k) => ({ k, label: COLLECTIONS[k][lang], n: apps.filter((a) => a.collections.includes(k)).length })) },
-] as const).map((g) => ({ key: g.key, items: g.items.filter((item) => item.n > 0) }));
-const developers = keys(DEVELOPERS)
-  .map((k) => ({ k, ...DEVELOPERS[k], n: apps.filter((a) => a.developers.includes(k)).length }))
-  .filter((d) => d.n > 0);
+/** Items somebody uses go first, both inside a subchapter and among the subchapters. */
+function chapter(key: 'platform' | 'type' | 'genre' | 'feature', groups: Record<string, Label & { items: Record<string, readonly [string, string]> }>, has: (a: StoreApp) => readonly string[]) {
+  const subs = Object.entries(groups).map(([id, g]) => ({
+    id: `in-${id}`,
+    label: g[lang],
+    items: Object.entries(g.items)
+      .map(([k, [en, cs]]) => ({ k, label: lang === 'cs' ? cs : en, also: `${en} ${cs} ${g.en} ${g.cs}`, n: apps.filter((a) => has(a).includes(k)).length }))
+      .sort((a, b) => Number(b.n > 0) - Number(a.n > 0)),
+  }));
+  const used = (s: (typeof subs)[number]) => s.items.reduce((sum, i) => sum + i.n, 0);
+  return { key, label: t(`filter.${key}`), subs: subs.sort((a, b) => Number(used(b) > 0) - Number(used(a) > 0)) };
+}
+const people = await getPeople();
+const chapters: FinderChapter[] = [
+  chapter('platform', PLATFORM_GROUPS, (a) => a.platforms),
+  chapter('type', TYPE_GROUPS, (a) => [a.type]),
+  chapter('genre', GENRE_GROUPS, (a) => a.genres),
+  chapter('feature', FEATURE_GROUPS, (a) => a.features),
+  {
+    key: 'collection',
+    label: t('filter.collection'),
+    subs: [
+      {
+        items: keys(COLLECTIONS)
+          .map((k) => ({ k, label: COLLECTIONS[k][lang], also: `${COLLECTIONS[k].en} ${COLLECTIONS[k].cs}`, n: apps.filter((a) => a.collections.includes(k)).length }))
+          .sort((a, b) => Number(b.n > 0) - Number(a.n > 0)),
+      },
+    ],
+  },
+  { key: 'developer', label: t('filter.developer'), subs: [{ items: people.map((d) => ({ k: d.key, label: d.name, also: d.url, n: d.apps.length, picture: d.picture })) }] },
+];
 ---
 
 <section class="catalog" id="apps" data-catalog>
@@ -35,36 +54,12 @@ const developers = keys(DEVELOPERS)
   </dialog>
 
   <div data-filter-home>
-    <div class="filters" data-filters>
-      {
-        groups.map((g) => (
-          <fieldset class:list={[g.items.length > 6 && 'wide']}>
-            <legend>{t(`filter.${g.key}`)}</legend>
-            {g.items.map((item) => (
-              <button type="button" data-group={g.key} data-value={item.k} aria-pressed="false">
-                {item.label}
-                <span data-count>{item.n}</span>
-              </button>
-            ))}
-          </fieldset>
-        ))
-      }
-      <fieldset class="dev-filter" data-dev-filter>
-        <legend>{t('filter.developer')}</legend>
-        <input type="search" data-dev-search placeholder={t('filter.developerSearch')} aria-label={t('filter.developerSearch')} autocomplete="off" spellcheck="false" />
-        <div class="dev-list" data-dev-list>
-          {developers.map((d) => (
-            <button type="button" data-group="developer" data-value={d.k} data-find={plain(d.name)} aria-pressed="false">
-              <Image src={d.picture} alt="" width={28} height={28} densities={[1, 2]} loading="lazy" />
-              {d.name}
-              <span data-count>{d.n}</span>
-            </button>
-          ))}
-          <p data-dev-none hidden>{t('filter.developerNone')}</p>
-        </div>
-      </fieldset>
+    <div data-filters>
+      <Finder chapters={chapters} placeholder={t('filter.find')} label={t('filter.label')} lang={lang} wholeSubs />
     </div>
   </div>
+
+  <div class="picked" data-picked role="group" aria-label={t('filter.picked')} data-remove={t('filter.remove')} hidden></div>
 
   <div class="catalog-bar">
     <div class="sorts" role="group" aria-label={t('sort.label')}>

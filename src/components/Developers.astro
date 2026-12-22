@@ -1,22 +1,24 @@
 ---
-// Who made the app, with a link to their GitHub. Nothing for the store owner's own apps.
+// Who made the app. Leads to everything else they have in the store.
 import { Image } from 'astro:assets';
 import type { StoreApp } from '../lib/apps';
-import { DEVELOPERS, OWNER } from '../data/developers';
+import { DEVELOPERS } from '../data/developers';
+import { localePath, type Lang } from '../site';
 
-const { app } = Astro.props as { app: StoreApp };
-const others = app.developers.some((d) => d !== OWNER);
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+}
+const { app, lang } = Astro.props;
 ---
 
-{
-  others && (
-    <span class="devs">
-      {app.developers.map((d) => (
-        <a class="dev" href={DEVELOPERS[d].url} target="_blank" rel="noopener">
-          <Image src={DEVELOPERS[d].picture} alt="" width={24} height={24} densities={[1, 2, 3]} loading="lazy" />
-          {DEVELOPERS[d].name}
-        </a>
-      ))}
-    </span>
-  )
-}
+<span class="devs">
+  {
+    app.developers.map((d) => (
+      <a class="dev" href={localePath(lang, `/dev/${d}/`)}>
+        <Image src={DEVELOPERS[d].picture} alt="" width={24} height={24} densities={[1, 2, 3]} loading="lazy" />
+        {DEVELOPERS[d].name}
+      </a>
+    ))
+  }
+</span>

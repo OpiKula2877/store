@@ -100,6 +100,9 @@ const here = (p: string) => (path === p ? 'page' : undefined);
       <nav>
         <a href={`${localePath(lang)}#apps`}>{t('nav.apps')}</a>
         <a href={localePath(lang, '/news/')} aria-current={here('/news/')}>{t('nav.news')}</a>
+        <a class="nav-add" href={localePath(lang, '/submit/')} aria-current={here('/submit/')} aria-label={t('nav.add')}
+          ><Icon name="plus" size={18} /><span class="wide-only">{t('nav.add')}</span><span class="narrow-only">{t('nav.addShort')}</span></a
+        >
         <a href={localePath(other, path)} hreflang={other} lang={other}>{t('nav.language')}</a>
       </nav>
       <button type="button" class="top-search" data-palette-open>

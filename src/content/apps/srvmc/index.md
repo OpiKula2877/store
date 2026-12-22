@@ -1,6 +1,7 @@
 ---
 name: srvMC
 type: app
+developers: [opikula]
 color: '#21c8f6'
 tagline:
   en: 'Run Minecraft servers on your own PC'
@@ -11,7 +12,6 @@ highlights:
 genres: [gaming, tools]
 features: []
 collections: [players]
-stage: 1
 repo: https://github.com/OpiKula2877/srvMC
 ---
 

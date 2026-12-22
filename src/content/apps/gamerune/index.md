@@ -1,6 +1,7 @@
 ---
 name: GameRune
 type: app
+developers: [opikula]
 color: '#f2b544'
 tagline:
   en: 'Voice and text chat for playing with friends'
@@ -11,7 +12,6 @@ highlights:
 genres: [communication]
 features: [noAccount, encrypted]
 collections: [players]
-stage: 6
 repo: https://github.com/OpiKula2877/GameRune
 ---
 

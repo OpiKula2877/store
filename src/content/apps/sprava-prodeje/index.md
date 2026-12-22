@@ -1,6 +1,7 @@
 ---
 name: Správa prodeje
 type: app
+developers: [opikula]
 color: '#e8294a'
 tagline:
   en: 'Tabs, orders and stock'

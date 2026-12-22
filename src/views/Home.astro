@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Catalog from '../components/Catalog.astro';
 import Stage from '../components/Stage.astro';
-import { getApps, stageApps } from '../lib/apps';
+import { getApps } from '../lib/apps';
 import { COLLECTIONS, keys } from '../data/taxonomy';
 import { SITE, localePath, type Lang } from '../site';
 import { useT } from '../i18n/ui';
@@ -11,7 +11,6 @@ import { useT } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 const apps = await getApps();
-const featured = stageApps(apps);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,8 +29,8 @@ const jsonLd = {
 };
 ---
 
-<Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" color={featured[0].color} jsonLd={jsonLd}>
-  <Stage apps={featured} lang={lang} />
+<Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" color={apps[0].color} jsonLd={jsonLd}>
+  <Stage apps={apps} lang={lang} />
   <Catalog apps={apps} lang={lang} />
   <section class="shelves">
     <h2>{t('collection.title')}</h2>

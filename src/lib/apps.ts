@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { DEVELOPERS } from '../data/developers';
 import { PLATFORM_LABELS, keys, type Platform } from '../data/taxonomy';
 
 type Data = CollectionEntry<'apps'>['data'];
@@ -13,10 +14,15 @@ export interface StoreApp extends Data {
   /** Systems with a file in any version, then systems it can be built for. */
   platforms: Platform[];
   versions: Version[];
+  /** When it came to the store and when anything about it last changed there. */
+  since: Date;
+  changed: Date;
   /** Newest stable version, or the newest pre-release if there is no stable one. */
   latest: Version;
   icon: ImageMetadata;
+  iconFile: string;
   shots: ImageMetadata[];
+  shotFiles: string[];
   video?: string;
   /** Phone-shaped panels instead of wide ones. */
   portrait: boolean;
@@ -31,11 +37,12 @@ const videos: Record<string, string> = import.meta.glob('../content/apps/*/previ
   import: 'default',
 });
 
-const inFolder = <T>(files: Record<string, T>, slug: string) =>
+const sorted = <T>(files: Record<string, T>, slug: string) =>
   Object.entries(files)
     .filter(([path]) => path.includes(`/apps/${slug}/`))
-    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
-    .map(([, file]) => file);
+    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }));
+const inFolder = <T>(files: Record<string, T>, slug: string) => sorted(files, slug).map(([, file]) => file);
+const fileNames = (files: Images, slug: string) => sorted(files, slug).map(([path]) => path.split('/').pop()!);
 
 function inkOn(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -59,36 +66,43 @@ async function load(): Promise<StoreApp[]> {
     const has = new Set<Platform>([...versions.flatMap((v) => v.files.map((f) => f.platform)), ...data.fromSource]);
     const platforms = keys(PLATFORM_LABELS).filter((p) => has.has(p));
     const images = inFolder(shots, slug).map((m) => m.default);
+    const since = data.added ?? versions.at(-1)!.date;
     return {
       ...data,
+      since,
+      changed: new Date(Math.max(since.valueOf(), versions[0].date.valueOf())),
       slug,
       ink: inkOn(data.color),
       platforms,
       versions,
       latest: versions.find((v) => !v.prerelease) ?? versions[0],
       icon,
+      iconFile: fileNames(icons, slug)[0],
       shots: images,
+      shotFiles: fileNames(shots, slug),
       video: inFolder(videos, slug)[0],
       portrait: images.length ? images[0].height > images[0].width : platforms.every((p) => p === 'android' || p === 'ios'),
     };
   });
 
-  const stage = apps.flatMap((a) => (a.stage ? [a.stage] : []));
-  const twice = stage.find((n, i) => stage.indexOf(n) !== i);
-  if (twice) throw new Error(`Two apps have "stage: ${twice}". Each place on the stage (1 to 6) can hold one app.`);
-
-  return apps.sort((a, b) => b.versions[0].date.valueOf() - a.versions[0].date.valueOf() || a.name.localeCompare(b.name));
+  return apps.sort((a, b) => b.changed.valueOf() - a.changed.valueOf() || a.name.localeCompare(b.name));
 }
 
 let cache: Promise<StoreApp[]> | undefined;
-/** All apps, most recently updated first. */
+/** All apps, whatever was added or updated last comes first. Everybody's apps follow the same order. */
 export const getApps = () => (import.meta.env.DEV ? load() : (cache ??= load()));
 
-/** Every app, the ones with a place on the stage first. */
-export const stageApps = (apps: StoreApp[]) => apps.toSorted((a, b) => (a.stage ?? 99) - (b.stage ?? 99));
+/** Everybody with an app in the store, whoever added or updated something last comes first. */
+export async function getPeople() {
+  const apps = await getApps();
+  return Object.values(DEVELOPERS)
+    .map((dev) => ({ ...dev, apps: apps.filter((a) => (a.developers as string[]).includes(dev.key)) }))
+    .filter((p) => p.apps.length > 0)
+    .sort((a, b) => b.apps[0].changed.valueOf() - a.apps[0].changed.valueOf() || a.name.localeCompare(b.name));
+}
 
 /** Some versions are not a file but a page: a website, a package on npm or a mod on Nexus Mods. */
-export const isPage = (url: string) => !/\.(exe|msi|zip|apk|dmg|appimage|deb)$/i.test(url);
+export const isPage = (url: string) => !/\.(exe|msi|msix|zip|7z|rar|apk|xapk|aab|ipa|dmg|pkg|appimage|deb|rpm|flatpak|flatpakref|snap|tar|gz|tgz|xz|zst|jar|vsix|xpi|crx|love|pck|iso|img|bin|hex|uf2|rom|nes|sfc|gb|gbc|gba|nds|3ds|cia|n64|z64|d64|adf|tap|p8|mcpack|mcaddon|mcworld|rbxl|rbxm|unitypackage|blend|stl|3mf|ttf|otf|pdf|epub|mp3|ogg|flac|wav)$/i.test(url);
 export function pageLabel(url: string) {
   const { hostname } = new URL(url);
   if (hostname.endsWith('npmjs.com')) return 'app.openNpm';

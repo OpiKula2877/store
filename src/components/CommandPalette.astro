@@ -1,16 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { getApps } from '../lib/apps';
+import { getApps, getPeople } from '../lib/apps';
 import { plain } from '../lib/format';
 import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
 import { DEVELOPERS } from '../data/developers';
-import { useT } from '../i18n/ui';
+import { appCount, useT } from '../i18n/ui';
 import { localePath, type Lang } from '../site';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
 const apps = await getApps();
+const people = await getPeople();
 const both = (l: { en: string; cs: string }) => `${l.en} ${l.cs}`;
 ---
 
@@ -63,11 +64,25 @@ const both = (l: { en: string; cs: string }) => `${l.en} ${l.cs}`;
     <a role="option" id="p-surprise" tabindex="-1" href={`${localePath(lang)}?surprise`} data-find="prekvap me surprise nahodna random"
       ><i><Icon name="dice" /></i><span><b>{t('stage.surprise')}</b></span></a
     >
+    <a role="option" id="p-add" tabindex="-1" href={localePath(lang, '/submit/')} data-find="pridat nahrat aplikaci hru add submit upload app game github"
+      ><i><Icon name="plus" /></i><span><b>{t('nav.add')}</b></span></a
+    >
     <a role="option" id="p-news" tabindex="-1" href={localePath(lang, '/news/')} data-find="novinky news verze versions aktualizace updates"
       ><i><Icon name="right" /></i><span><b>{t('nav.news')}</b></span></a
     >
     {
-      keys(COLLECTIONS).map((c) => (
+      people.map((d) => (
+        <a role="option" id={`p-d-${d.key}`} tabindex="-1" href={localePath(lang, `/dev/${d.key}/`)} data-find={plain(`vyvojar clovek developer person ${d.name}`)}>
+          <Image class="round" src={d.picture} alt="" width={36} height={36} densities={[1, 2]} loading="lazy" />
+          <span>
+            <b>{d.name}</b>
+            <small>{appCount(d.apps.length, t)}</small>
+          </span>
+        </a>
+      ))
+    }
+    {
+      keys(COLLECTIONS).filter((c) => apps.some((a) => a.collections.includes(c))).map((c) => (
         <a role="option" id={`p-c-${c}`} tabindex="-1" href={localePath(lang, `/collection/${c}/`)} data-find={plain(`kolekce collection ${both(COLLECTIONS[c])}`)}>
           <i>
             <Icon name="right" />

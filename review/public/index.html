@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontrola obchodu</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <h1>Kontrola obchodu</h1>
+      <button type="button" id="refresh" class="quiet">Načíst znovu</button>
+      <ul id="list" aria-label="Čeká na kontrolu"></ul>
+      <div id="changed" hidden>
+        <h2>Čeká na commit</h2>
+        <ul></ul>
+        <p>Teď dej v repozitáři commit a push, a bude to na webu.</p>
+        <button type="button" id="copy" hidden>Zkopírovat popis commitu</button>
+        <p id="copy-note" hidden>S tímhle popisem se žádosti na GitHubu po pushi samy zavřou.</p>
+      </div>
+      <div id="unclosed" hidden>
+        <h2>Schválené, ale otevřené</h2>
+        <ul></ul>
+        <p>Jestli už jsi dal push, zavři je na GitHubu.</p>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1"></main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

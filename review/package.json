@@ -1,0 +1,16 @@
+{
+  "name": "store-review",
+  "productName": "Kontrola obchodu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "electron": "^45.8.2",
+    "yaml": "^2.9.1"
+  }
+}

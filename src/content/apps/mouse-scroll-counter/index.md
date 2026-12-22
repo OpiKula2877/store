@@ -2,6 +2,7 @@
 name: Mouse Scroll Counter
 type: app
 developers: [spagy69]
+added: 2026-12-22
 color: '#e5231b'
 tagline:
   en: 'Counts your scroll wheel, right over the game'

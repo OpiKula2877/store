@@ -1,6 +1,7 @@
 ---
 name: Letáčkomat
 type: app
+developers: [opikula]
 color: '#ffd83a'
 tagline:
   en: 'Czech store discounts in one place'
@@ -11,7 +12,6 @@ highlights:
 genres: [shopping]
 features: [openSource]
 collections: []
-stage: 4
 repo: https://github.com/OpiKula2877/letackomat
 ---
 

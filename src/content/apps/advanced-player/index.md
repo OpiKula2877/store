@@ -1,6 +1,7 @@
 ---
 name: Advanced Player
 type: app
+developers: [opikula]
 color: '#1fc75f'
 tagline:
   en: 'Offline music player with vinyl and cassettes'
@@ -11,7 +12,6 @@ highlights:
 genres: [media]
 features: [offline, noAccount, noAds]
 collections: []
-stage: 3
 repo: https://github.com/OpiKula2877/Advanced-Player
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: OKpass
 type: app
+developers: [opikula]
 color: '#ff8a4c'
 tagline:
   en: 'Encrypted passwords and notes'
@@ -12,7 +13,6 @@ genres: [security]
 features: [encrypted, offline, openSource]
 collections: [ok-apps]
 fromSource: [linux, macos]
-stage: 5
 repo: https://github.com/OpiKula2877/OKpass
 ---
 

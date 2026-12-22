@@ -1,4 +1,4 @@
-import { plain } from '../lib/format';
+import { startFinder } from './finder';
 import { setShown } from './shown';
 
 const root = document.querySelector<HTMLElement>('[data-catalog]')!;
@@ -16,6 +16,9 @@ const GROUPS: Group[] = ['platform', 'type', 'genre', 'feature', 'collection', '
 const picked = Object.fromEntries(GROUPS.map((g) => [g, new Set<string>()])) as Record<Group, Set<string>>;
 let sort = 'last';
 
+const countPicked = startFinder(filters.querySelector<HTMLElement>('[data-finder]')!);
+const chips = root.querySelector<HTMLElement>('[data-picked]')!;
+
 const values = new Map(cards.map((c) => [c, Object.fromEntries(GROUPS.map((g) => [g, c.dataset[g]!.split(' ')])) as Record<Group, string[]>]));
 
 /** An app needs every picked feature, but only one of the picked systems, genres and so on. */
@@ -26,6 +29,25 @@ function fits(card: HTMLElement, group: Group, set: Set<string>) {
 }
 
 const passing = () => cards.filter((c) => GROUPS.every((g) => fits(c, g, picked[g])));
+
+/** What is picked, as buttons that take it away again. */
+function showPicked() {
+  chips.replaceChildren(
+    ...buttons
+      .filter((b) => picked[b.dataset.group as Group].has(b.dataset.value!))
+      .map((b) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = b.dataset.label!;
+        chip.ariaLabel = chips.dataset.remove!.replace('{name}', b.dataset.label!);
+        chip.dataset.group = b.dataset.group;
+        chip.dataset.value = b.dataset.value;
+        return chip;
+      }),
+  );
+  chips.hidden = !chips.childElementCount;
+  countPicked((g) => picked[g as Group].size);
+}
 
 let latest: ViewTransition | undefined;
 function apply(animate = true) {
@@ -40,6 +62,7 @@ function apply(animate = true) {
     );
     none.hidden = visible.length > 0;
     clear.hidden = GROUPS.every((g) => !picked[g].size);
+    showPicked();
     for (const b of buttons) {
       const group = b.dataset.group as Group;
       const value = b.dataset.value!;
@@ -88,14 +111,16 @@ function restore() {
   if (sorts.some((s) => s.dataset.sort === wanted)) sort = wanted!;
 }
 
-filters.addEventListener('click', (e) => {
+function toggle(e: Event) {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-group]');
   if (!b) return;
   const set = picked[b.dataset.group as Group];
   if (!set.delete(b.dataset.value!)) set.add(b.dataset.value!);
   apply(!sheet.open);
   remember();
-});
+}
+filters.addEventListener('click', toggle);
+chips.addEventListener('click', toggle);
 for (const s of sorts) {
   s.addEventListener('click', () => {
     sort = s.dataset.sort!;
@@ -116,37 +141,6 @@ root.querySelector('[data-filter-open]')!.addEventListener('click', () => {
 });
 sheet.addEventListener('close', () => root.querySelector('[data-filter-home]')!.append(filters));
 matchMedia('(min-width: 900px)').addEventListener('change', () => sheet.close());
-
-// Developers: the list slides out under the search field, as long as the window allows.
-const devs = filters.querySelector<HTMLElement>('[data-dev-filter]')!;
-const devSearch = devs.querySelector<HTMLInputElement>('[data-dev-search]')!;
-const devList = devs.querySelector<HTMLElement>('[data-dev-list]')!;
-const devButtons = [...devList.querySelectorAll<HTMLElement>('[data-group]')];
-function searchDevs() {
-  const wanted = plain(devSearch.value.trim());
-  for (const b of devButtons) b.hidden = !b.dataset.find!.includes(wanted);
-  devList.querySelector<HTMLElement>('[data-dev-none]')!.hidden = devButtons.some((b) => !b.hidden);
-}
-function openDevs(open: boolean) {
-  if (open) devList.style.setProperty('--room-below', `${innerHeight - devSearch.getBoundingClientRect().bottom - 24}px`);
-  else {
-    devSearch.value = '';
-    searchDevs();
-  }
-  devs.classList.toggle('open', open);
-}
-devs.addEventListener('focusin', () => !devs.classList.contains('open') && openDevs(true));
-devs.addEventListener('focusout', (e) => !devs.contains(e.relatedTarget as Node) && openDevs(false));
-devSearch.addEventListener('click', () => openDevs(true));
-devSearch.addEventListener('input', searchDevs);
-// Picking a name keeps the field focused, so the list stays open.
-devList.addEventListener('mousedown', (e) => devs.classList.contains('open') && e.preventDefault());
-devs.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || !devs.classList.contains('open')) return;
-  e.preventDefault();
-  devSearch.focus();
-  openDevs(false);
-});
 
 restore();
 apply(false);

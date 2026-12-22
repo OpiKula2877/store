@@ -1,6 +1,7 @@
 ---
 name: Financer
 type: app
+developers: [opikula]
 color: '#5b8def'
 tagline:
   en: 'Track sales, payments and debts'
@@ -11,7 +12,6 @@ highlights:
 genres: [finance]
 features: [offline, noAccount, noAds, openSource]
 collections: [sellers]
-stage: 2
 repo: https://github.com/OpiKula2877/Financer
 ---
 

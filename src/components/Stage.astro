@@ -20,7 +20,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
 ---
 
 <section class="stage" data-stage aria-roledescription="carousel" aria-label={t('stage.label')}>
-  <h1>{t('home.title')}</h1>
+  <h1 class="sr-only">{t('home.title')}</h1>
   <div class="stage-floor" aria-hidden="true"></div>
   <div class="slides" data-slides>
     {
@@ -44,7 +44,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
             <div>
               <DownloadButton app={app} lang={lang} />
               <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>
-              <Developers app={app} />
+              <Developers app={app} lang={lang} />
             </div>
           </div>
         </article>
