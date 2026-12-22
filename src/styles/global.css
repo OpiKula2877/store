@@ -546,6 +546,7 @@ button {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  container-type: size;
   perspective: 1500px;
   touch-action: pan-y;
   cursor: grab;
@@ -555,7 +556,9 @@ button {
   user-select: none;
 }
 .slide {
-  --h: clamp(210px, 41svh, 440px);
+  /* What the tagline and buttons leave free. The name and the pictures share it, so nothing is cut off. */
+  --free: calc(100cqh - 160px);
+  --h: min(var(--free) * 0.67, 440px);
   position: absolute;
   inset: 0;
   display: flex;
@@ -586,7 +589,7 @@ button {
 }
 .slide-name {
   font-weight: 800;
-  font-size: min(calc(min(94vw, 1240px) / var(--len) / 0.54), 23svh, 13.5rem);
+  font-size: min(calc(min(94vw, 1240px) / var(--len) / 0.54), var(--free) * 0.36, 13.5rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
   white-space: nowrap;
@@ -609,7 +612,6 @@ button {
   transition: transform 0.35s ease-out;
 }
 .slide-tall .fan {
-  --h: clamp(230px, 45svh, 440px);
   width: calc(var(--h) * 0.52);
 }
 .fan .panel {
@@ -1453,13 +1455,14 @@ dialog::backdrop {
     padding: 0;
   }
   .stage {
-    height: clamp(560px, calc(100svh - 72px), 760px);
+    height: clamp(620px, calc(100svh - 72px), 760px);
   }
   .slide {
-    --h: clamp(170px, 48vw, 300px);
+    --free: calc(100cqh - 222px);
+    --h: min(var(--free) * 0.67, 48vw, 300px);
   }
-  .slide-tall .fan {
-    --h: clamp(230px, 40svh, 340px);
+  .slide-tall {
+    --h: min(var(--free) * 0.7, 340px);
   }
   .fan-icon {
     left: -10px;

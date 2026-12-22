@@ -1,0 +1,22 @@
+versions:
+  - version: '0.1.0'
+    date: 2026-12-22
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/GameRune/releases/download/v0.1.0/gamerune_0.1.0_x64-setup.exe, sizeMB: 8.8 }
+    notes:
+      en: |
+        First version of GameRune for Windows.
+
+        - Host a server or join one with a short code
+        - Voice rooms with push-to-talk or voice activation
+        - Text chat
+        - Private rooms, sealed so that only the people inside can read or hear them
+        - English and Czech
+      cs: |
+        První verze GameRune pro Windows.
+
+        - Hostování serveru nebo připojení krátkým kódem
+        - Hlasové místnosti s mluvením na tlačítko nebo podle hlasu
+        - Textový chat
+        - Soukromé místnosti, které čtou a slyší jen lidé uvnitř
+        - Angličtina a čeština

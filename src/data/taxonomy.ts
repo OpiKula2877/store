@@ -54,14 +54,6 @@ export const COLLECTIONS = {
       cs: 'Kdo zaplatil, kdo dluží a co zbývá na skladě.',
     },
   },
-  remember: {
-    en: 'So you don’t forget',
-    cs: 'Ať nezapomeneš',
-    text: {
-      en: 'Reminders for school and everything else.',
-      cs: 'Připomínky do školy i na všechno ostatní.',
-    },
-  },
   players: {
     en: 'For players',
     cs: 'Pro hráče',
