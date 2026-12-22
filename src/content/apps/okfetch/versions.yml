@@ -1,0 +1,62 @@
+versions:
+  - version: '1.1.2'
+    date: 2026-10-28
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.2/OKfetch-Setup.exe, sizeMB: 119.7 }
+      - { platform: android, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.2/OKfetch.apk, sizeMB: 65.9 }
+    notes:
+      en: |
+        - **Mute and pin chats.** From the contact or group menu (gear on the phone, right-click on the PC) you can mute a chat, so it sends no notifications, or pin it to the top. The other side does not know about it.
+        - **Jump to the newest message.** When you are scrolled up in a chat, a button brings you back to the newest messages and shows how many arrived meanwhile.
+        - **Message font.** In the appearance settings you can show messages in the system font instead of monospace. The default is unchanged.
+        - **Phone selection bar.** The count sits on its own line, Reply and Copy have equal widths, and the delete buttons share one grid with equal gaps.
+      cs: |
+        - **Ztlumit a připnout chat.** V nabídce kontaktu nebo skupiny (ozubené kolečko na telefonu, pravé tlačítko na PC) můžeš chat ztlumit, takže k němu nepřijdou upozornění, nebo připnout nahoru. Je to jen tvoje volba, druhá strana o ní neví.
+        - **Na nejnovější zprávu.** Když jsi v chatu nahoře, objeví se tlačítko, které tě vrátí k nejnovějším zprávám. Ukazuje, kolik zpráv mezitím přišlo.
+        - **Font zpráv.** V nastavení vzhledu můžeš zprávy zobrazit běžným fontem systému místo monospace. Výchozí zůstává jako dřív.
+        - **Výběr zpráv na telefonu.** Počet vybraných je na vlastním řádku, Odpovědět a Kopírovat mají stejnou šířku a tlačítka pro smazání jsou ve stejné mřížce se stejnými mezerami.
+  - version: '1.1.1'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.1/OKfetch-Setup.exe, sizeMB: 120.6 }
+      - { platform: android, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.1/OKfetch.apk, sizeMB: 65.9 }
+    notes: |
+      ### OKfetch 1.1.1
+
+      - **Automatic updates.** When GitHub has a newer version, the app downloads it in the background, on PC and on the phone. You start the installation yourself (Settings, Updates section). On Android the first update asks you to allow installs from OKfetch.
+      - **Transfers with the window closed.** Closing the window (X) hides the app to the tray while a transfer runs or waits for the other side, so the transfer goes on.
+      - **A lost connection is not an error.** When the connection drops or the computer switches off, the transfer pauses. **Try to connect again** resumes it from where it stopped.
+      - **Phone: new signing key.** Version 1.1.1 is signed with a new key. If 1.0.0 is installed, the APK cannot update it in place: make a backup in Settings, uninstall the app, install 1.1.1 and restore the backup.
+
+      ### Files
+      - `OKfetch-Setup.exe`: Windows installer (not code-signed yet).
+      - `OKfetch.apk`: Android. Certificate SHA-256: 764de5645dcc3ddf364ca2af2e514c3ffd6bad80f4877dca5ac5442c6f6354d7.
+  - version: '1.1.0'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.0/OKfetch-Setup.exe, sizeMB: 114.0 }
+      - { platform: android, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.1.0/OKfetch.apk, sizeMB: 65.9 }
+    notes: |
+      ### OKfetch 1.1.0.
+
+      ### What is new:
+      - A file transfer that is interrupted (for example by a dropped connection) pauses and goes on when the other side is back. Nothing is marked as failed and there is no time limit. Images you send also show in your own chat.
+      - Replies: select a message and choose Reply, or on Android drag a bubble to the right. The reply quotes the message it answers; a click on the quote jumps to it.
+      - Addresses you type become links straight away, in the colour of your theme.
+      - Android: a gear button beside each contact and group (the long-press menu is gone), copy of the selected messages, a neater selection bar.
+      - A peer that comes back online is reached within about a minute (it was up to five minutes).
+      - The "?" help button was removed.
+
+      ### Downloads:
+      Windows: download OKfetch-Setup.exe and run it, you do not need to install anything else. The installer is not code-signed yet, so Windows may show a warning.
+      Android: download OKfetch.apk and install it (Android 10 and newer). Allow installation from unknown sources.
+      Important: this version is signed with a new key, so it cannot update version 1.0.0 in place. Before you update, open version 1.0.0 → Settings → Background, notifications and backup → Backup and restore → Back up, and keep the backup file with its password. Then uninstall 1.0.0, install this version, and open Backup and restore → Restore, choose the backup file and enter its password. Do not use the restored backup on two phones at the same time.
+  - version: '1.0.0'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.0.0/OKfetch-Setup.exe, sizeMB: 114.0 }
+      - { platform: android, url: https://github.com/OpiKula2877/OKfetch/releases/download/v1.0.0/OKfetch.apk, sizeMB: 65.9 }
+    notes: |
+      Here are the installers for OKfetch.
+      Windows: download OKfetch-Setup.exe and run it, you do not need to install anything else.
+      Android: download OKfetch.apk to your phone (Android 10 and newer) and install it. Allow installation from unknown sources.

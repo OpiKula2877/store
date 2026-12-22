@@ -1,0 +1,47 @@
+---
+// Stands in for a missing screenshot: the icon blown up, three short phrases, or the facts.
+import { Image } from 'astro:assets';
+import type { StoreApp } from '../lib/apps';
+import { PLATFORM_LABELS } from '../data/taxonomy';
+import { formatSize } from '../lib/format';
+import type { Lang } from '../site';
+
+export type PosterKind = 'icon' | 'words' | 'facts';
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+  kind: PosterKind;
+}
+const { app, lang, kind } = Astro.props;
+const words = app.highlights[lang];
+const longest = Math.max(...words.map((w) => w.length));
+const systems = app.platforms.filter((p) => !app.fromSource.includes(p));
+// With more systems each file has its own size, so none of them would be the right one here.
+const size = systems.length === 1 && app.latest.files[0].sizeMB;
+---
+
+<div class:list={['poster', `poster-${kind}`]}>
+  {kind === 'icon' && <Image src={app.icon} alt="" width={640} quality={80} loading="lazy" draggable="false" />}
+  {
+    kind === 'words' && (
+      <p style={`--fit:${Math.min(26, 150 / longest).toFixed(1)}cqw`}>
+        {words.map((w) => (
+          <span>{w}</span>
+        ))}
+      </p>
+    )
+  }
+  {
+    kind === 'facts' && (
+      <>
+        <strong style={`--fit:${Math.min(44, 135 / app.latest.version.length).toFixed(1)}cqw`}>{app.latest.version}</strong>
+        <ul>
+          {size && <li>{formatSize(size, lang)}</li>}
+          {systems.map((p) => (
+            <li>{PLATFORM_LABELS[p][lang]}</li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</div>

@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import DownloadButton from './DownloadButton.astro';
+import Panels from './Panels.astro';
+import type { StoreApp } from '../lib/apps';
+import { GENRES, PLATFORM_LABELS } from '../data/taxonomy';
+import { useT } from '../i18n/ui';
+import { localePath, type Lang } from '../site';
+
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+}
+const { app, lang } = Astro.props;
+const t = useT(lang);
+const first = app.versions.at(-1)!.date;
+const last = app.versions[0].date;
+---
+
+<article
+  class="card"
+  style={`--app:${app.color};--ink:${app.ink}`}
+  data-card
+  data-slug={app.slug}
+  data-name={app.name}
+  data-first={first.toISOString().slice(0, 10)}
+  data-last={last.toISOString().slice(0, 10)}
+  data-platform={app.platforms.join(' ')}
+  data-type={app.type}
+  data-genre={app.genres.join(' ')}
+  data-feature={app.features.join(' ')}
+  data-collection={app.collections.join(' ')}
+>
+  <div class:list={['deck', app.portrait && 'deck-tall']} data-deck>
+    <Panels app={app} lang={lang} sizes="(max-width: 720px) 70vw, 320px" />
+    {app.video && <video class="deck-video" data-src={app.video} muted loop playsinline preload="none" aria-hidden="true" />}
+  </div>
+  <div class="card-head">
+    <Image class="card-icon" src={app.icon} alt="" width={76} height={76} densities={[1, 2]} />
+    <div>
+      <h3>
+        <a href={localePath(lang, `/app/${app.slug}/`)}>{app.name}</a>
+        <span class="badge" data-badge data-new={t('app.new')} data-updated={t('app.updated')} hidden></span>
+      </h3>
+      <p>{app.tagline[lang]}</p>
+    </div>
+  </div>
+  <div class="card-foot">
+    <ul class="tags">
+      {app.platforms.map((p) => <li>{PLATFORM_LABELS[p][lang]}</li>)}
+      <li>{GENRES[app.genres[0]][lang]}</li>
+    </ul>
+    <DownloadButton app={app} lang={lang} round />
+  </div>
+</article>

@@ -1,0 +1,21 @@
+versions:
+  - version: '0.2-beta'
+    date: 2026-10-12
+    prerelease: true
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/BubbleVerse/releases/download/v0.2-beta/BubbleVerse_0.2.0-beta_x64-setup.exe, sizeMB: 6.2 }
+    notes: |
+      First public beta of BubbleVerse for Windows 10/11 (x64).
+
+      Download `BubbleVerse_0.2.0-beta_x64-setup.exe` and run it. The installer is not code-signed, so Windows SmartScreen may ask for confirmation ("More info" → "Run anyway"). SHA-256 checksums are in `SHA256SUMS.txt`.
+
+      ### Fixed in this beta
+      - The search shortcut always opens a visible search: from outside the app it brings up the universe (or the search bar) instead of searching in a hidden or covered window, and it keeps working after Esc or after running something.
+      - Running a bubble from the search closes the search and the bubbles.
+      - The mouse pointer no longer stays invisible over the desktop after typing in the search (the live wallpaper now runs in its own process).
+      - Ctrl+F on the desktop also works when nothing is clicked.
+      - Search camera: `:` zooms out to the whole world; a chosen folder stays in view while its bubbles orbit.
+      - Orbit editor: "All orbits" shows every orbit with its bubble; hold Ctrl while dragging the handle for 0°, 45°, 90°… angles.
+      - Choosing a shortcut no longer freezes the app; Windows shortcuts are blocked while you press the new keys.
+
+      This is a beta: please report problems in the issues.

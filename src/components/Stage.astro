@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import DownloadButton from './DownloadButton.astro';
+import Icon from './Icon.astro';
+import Panels from './Panels.astro';
+import type { StoreApp } from '../lib/apps';
+import { useT } from '../i18n/ui';
+import { localePath, type Lang } from '../site';
+
+interface Props {
+  apps: StoreApp[];
+  lang: Lang;
+}
+const { apps, lang } = Astro.props;
+const t = useT(lang);
+const n = apps.length;
+const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+---
+
+<section class="stage" data-stage aria-roledescription="carousel" aria-label={t('stage.label')}>
+  <h1>{t('home.title')}</h1>
+  <div class="stage-floor" aria-hidden="true"></div>
+  <div class="slides" data-slides>
+    {
+      apps.map((app, i) => (
+        <article
+          class:list={['slide', app.portrait && 'slide-tall', i === 0 && 'on']}
+          style={`--app:${app.color};--ink:${app.ink};--o:${offset(i)};--a:${Math.abs(offset(i))}`}
+          data-slide
+          data-slug={app.slug}
+          data-color={app.color}
+          aria-hidden={i === 0 ? undefined : 'true'}
+          inert={i !== 0}
+        >
+          <h2 class="slide-name" style={`--len:${Math.max(7, app.name.length)}`}>{app.name}</h2>
+          <div class="fan" data-fan>
+            <Panels app={app} lang={lang} max={3} sizes="(max-width: 720px) 80vw, 620px" eager={i === 0} />
+            <Image class="fan-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+          </div>
+          <div class="slide-foot">
+            <p>{app.tagline[lang]}</p>
+            <div>
+              <DownloadButton app={app} lang={lang} />
+              <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="stage-bar">
+    <button type="button" class="icon-btn" data-prev aria-label={t('stage.prev')}><Icon name="left" /></button>
+    <div class="stage-dots">
+      {
+        apps.map((app, i) => (
+          <button type="button" data-go={i} aria-label={t('stage.show', { name: app.name })} aria-current={i === 0 ? 'true' : undefined} style={`--app:${app.color}`}>
+            <Image src={app.icon} alt="" width={38} height={38} densities={[1, 2]} loading="eager" />
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="icon-btn" data-next aria-label={t('stage.next')}><Icon name="right" /></button>
+    <button type="button" class="btn btn-quiet surprise" data-surprise><Icon name="dice" />{t('stage.surprise')}</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/stage';
+</script>

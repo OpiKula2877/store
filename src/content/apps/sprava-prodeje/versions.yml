@@ -1,0 +1,24 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-10-14
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Sprava-prodeje/releases/download/v1.0.0/sprava-prodeje.apk, sizeMB: 10.9 }
+    notes: |
+      První verze aplikace Správa prodeje: účty se zůstatkem, objednávky se skladem a správa uživatelů a produktů.
+
+      ### Ke stažení
+
+      Stáhněte soubor `sprava-prodeje.apk` níže a nainstalujte ho do telefonu s Androidem 8.0 nebo novějším. Telefon se při instalaci zeptá na povolení instalace z neznámého zdroje.
+
+      APK je podepsaný debug klíčem, release podpis zatím není nastavený. Data se ukládají jen v telefonu (SQLite), **odinstalace aplikace je smaže**. Po instalaci je aplikace prázdná.
+
+      ### Co umí
+
+      * **Účty**: seznam uživatelů se zůstatkem v Kč. Mínus je dluh (červeně), plus kredit (zeleně), nula šedě. Karta „Celkem dluží“ shrnuje součet.
+      * **Objednávka**: výběr uživatele a produkty s tlačítky − a +. „+“ se zastaví na stavu skladu, „−“ na nule, produkty s nulou na skladě se nezobrazují. „Zapsat na účet“ v jedné transakci odečte ze skladu a sníží zůstatek.
+      * **Nastavení**: vytvoření, úprava a smazání uživatelů a produktů (smazání s potvrzením) a historie objednávek uživatele.
+
+      ### Známé omezení
+
+      * Ověřeno na emulátoru Androidu, na reálném telefonu zatím ne.
+      * Smazání uživatele smaže i jeho historii objednávek.

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import { getApps } from '../lib/apps';
+import { formatDate, formatMonth } from '../lib/format';
+import { PLATFORM_LABELS, keys } from '../data/taxonomy';
+import { localePath, type Lang } from '../site';
+import { useT } from '../i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const apps = await getApps();
+const all = apps
+  .flatMap((app) => app.versions.map((v) => ({ app, v, first: v === app.versions.at(-1) })))
+  .sort((a, b) => b.v.date.valueOf() - a.v.date.valueOf());
+const months = Object.entries(Object.groupBy(all, (x) => formatMonth(x.v.date, lang)));
+---
+
+<Base lang={lang} title={t('news.title')} description={t('news.metaDescription')} path="/news/" color={all[0].app.color}>
+  <div class="page news">
+    <h1>{t('news.title')}</h1>
+    <p class="lead">{t('news.lead')}</p>
+    {
+      months.map(([month, items]) => (
+        <section>
+          <h2>{month}</h2>
+          <div>
+            {items!.map(({ app, v, first }) => {
+              const notes = typeof v.notes === 'object' ? v.notes[lang] : v.notes;
+              const systems = keys(PLATFORM_LABELS).filter((p) => v.files.some((f) => f.platform === p));
+              return (
+                <article style={`--app:${app.color}`}>
+                  <Image src={app.icon} alt="" width={52} height={52} densities={[1, 2]} />
+                  <div>
+                    <h3>
+                      <a href={localePath(lang, `/app/${app.slug}/?v=${v.version}`)}>
+                        {app.name} {v.version}
+                      </a>
+                      {first && <span class="badge">{t('news.first')}</span>}
+                    </h3>
+                    <p>
+                      <time datetime={v.date.toISOString().slice(0, 10)}>{formatDate(v.date, lang)}</time>
+                      {systems.map((p) => <span>{PLATFORM_LABELS[p][lang]}</span>)}
+                    </p>
+                    {notes && (
+                      <div class="clip">
+                        <div class="prose prose-small" set:html={marked.parse(notes)} />
+                      </div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

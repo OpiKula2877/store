@@ -1,0 +1,17 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/OKpass/releases/download/v1.0.0/OKpass-Setup.exe, sizeMB: 107.2 }
+      - { platform: android, url: https://github.com/OpiKula2877/OKpass/releases/download/v1.0.0/OKpass.apk, sizeMB: 4.3 }
+    notes:
+      en: |
+        Here are the installers for OKpass.
+        Windows: download OKpass-Setup.exe and run it, you do not need to install anything else.
+        Android: download OKpass.apk to your phone (Android 7.0 or newer with Google Play services) and install it. Allow installation from unknown sources.
+      cs: |
+        Tady jsou instalačky OKpass.
+        Windows: stačí stáhnout OKpass-Setup.exe a spustit ho, nic dalšího instalovat nemusíte.
+        Android: stáhněte OKpass.apk do telefonu (Android 7.0 nebo novější se službami Google Play) a nainstalujte ho. Povolte instalaci z neznámých zdrojů.
+
+        Free code signing provided by SignPath.io, certificate by SignPath Foundation. ( [https://signpath.org/](url) )

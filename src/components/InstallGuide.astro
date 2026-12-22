@@ -1,0 +1,24 @@
+---
+import { useT, type UiKey } from '../i18n/ui';
+import type { Lang } from '../site';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+
+{
+  (['windows', 'android'] as const).map((p) => (
+    <dialog class="sheet guide" data-guide={p} aria-labelledby={`guide-${p}`}>
+      <h2 id={`guide-${p}`}>{t(`guide.${p}Title`)}</h2>
+      <ol>
+        {[1, 2, 3].map((n) => (
+          <li>{t(`guide.${p}${n}` as UiKey)}</li>
+        ))}
+      </ol>
+      <p>{t(`guide.${p}Why`)}</p>
+      <form method="dialog">
+        <button class="btn btn-main">{t('guide.close')}</button>
+      </form>
+    </dialog>
+  ))
+}

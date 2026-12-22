@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { getApps } from '../lib/apps';
+import { plain } from '../lib/format';
+import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
+import { useT } from '../i18n/ui';
+import { localePath, type Lang } from '../site';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const apps = await getApps();
+const both = (l: { en: string; cs: string }) => `${l.en} ${l.cs}`;
+---
+
+<dialog class="palette" data-palette aria-label={t('search.open')}>
+  <div class="palette-field">
+    <Icon name="search" />
+    <input
+      type="search"
+      data-palette-input
+      placeholder={t('search.placeholder')}
+      aria-label={t('search.open')}
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button type="button" class="icon-btn" data-palette-close aria-label={t('search.close')}><Icon name="close" /></button>
+  </div>
+  <div class="palette-list" id="palette-list" role="listbox" aria-label={t('search.open')}>
+    {
+      apps.map((app) => (
+        <a
+          role="option"
+          id={`p-${app.slug}`}
+          href={localePath(lang, `/app/${app.slug}/`)}
+          tabindex="-1"
+          data-find={plain(
+            [
+              app.name,
+              app.slug,
+              app.tagline.en,
+              app.tagline.cs,
+              both(TYPES[app.type]),
+              ...app.platforms.map((p) => PLATFORM_LABELS[p].en),
+              ...app.genres.map((g) => both(GENRES[g])),
+              ...app.features.map((f) => both(FEATURES[f])),
+            ].join(' '),
+          )}
+        >
+          <Image src={app.icon} alt="" width={36} height={36} densities={[1, 2]} loading="lazy" />
+          <span>
+            <b>{app.name}</b>
+            <small>{app.tagline[lang]}</small>
+          </span>
+        </a>
+      ))
+    }
+    <a role="option" id="p-surprise" tabindex="-1" href={`${localePath(lang)}?surprise`} data-find="prekvap me surprise nahodna random"
+      ><i><Icon name="dice" /></i><span><b>{t('stage.surprise')}</b></span></a
+    >
+    <a role="option" id="p-news" tabindex="-1" href={localePath(lang, '/news/')} data-find="novinky news verze versions aktualizace updates"
+      ><i><Icon name="right" /></i><span><b>{t('nav.news')}</b></span></a
+    >
+    {
+      keys(COLLECTIONS).map((c) => (
+        <a role="option" id={`p-c-${c}`} tabindex="-1" href={localePath(lang, `/collection/${c}/`)} data-find={plain(`kolekce collection ${both(COLLECTIONS[c])}`)}>
+          <i>
+            <Icon name="right" />
+          </i>
+          <span>
+            <b>{COLLECTIONS[c][lang]}</b>
+            <small>{COLLECTIONS[c].text[lang]}</small>
+          </span>
+        </a>
+      ))
+    }
+    <p data-palette-empty hidden>{t('search.empty')}</p>
+  </div>
+</dialog>

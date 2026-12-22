@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import CommandPalette from '../components/CommandPalette.astro';
+import Icon from '../components/Icon.astro';
+import InstallGuide from '../components/InstallGuide.astro';
 import { SITE, localePath, type Lang } from '../site';
 import { useT } from '../i18n/ui';
 
@@ -9,83 +12,113 @@ interface Props {
   description: string;
   /** Path without the language prefix, e.g. '/' or '/app/financer/'. */
   path: string;
+  /** Colour that lights the page. */
+  color?: string;
+  image?: string;
   jsonLd?: object;
   noindex?: boolean;
-  query?: string;
 }
 
-const { lang, title, description, path, jsonLd, noindex = false, query = '' } = Astro.props;
+const { lang, title, description, path, color, image, jsonLd, noindex = false } = Astro.props;
 const t = useT(lang);
 const other: Lang = lang === 'en' ? 'cs' : 'en';
-const canonical = new URL(localePath(lang, path), SITE.url).href;
-const alternate = (l: Lang) => new URL(localePath(l, path), SITE.url).href;
+const absolute = (l: Lang) => new URL(localePath(l, path), SITE.url).href;
 const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const here = (p: string) => (path === p ? 'page' : undefined);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} style={color ? `--room:${color}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    {!noindex && <link rel="alternate" hreflang="en" href={alternate('en')} />}
-    {!noindex && <link rel="alternate" hreflang="cs" href={alternate('cs')} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={alternate('en')} />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={absolute(lang)} />
+          <link rel="alternate" hreflang="en" href={absolute('en')} />
+          <link rel="alternate" hreflang="cs" href={absolute('cs')} />
+          <link rel="alternate" hreflang="x-default" href={absolute('en')} />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0d0e" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={absolute(lang)} />
     <meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_US'} />
+    {image && <meta property="og:image" content={new URL(image, SITE.url).href} />}
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..600&display=swap"
     />
-    <link rel="preconnect" href="https://api.github.com" crossorigin />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+    <link rel="expect" href="#main" blocking="render" />
+    <style is:inline>
+      /* Has to be known before the first paint, so it isn't in the stylesheet. */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script is:inline>
+      // Card icon and app page icon share a name, so the browser moves one into the other.
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return;
+        let slug;
+        try {
+          slug = sessionStorage.getItem('last-app');
+        } catch {}
+        const icon = slug && !document.querySelector('[data-app-icon]') && document.querySelector(`[data-slug="${slug}"] .card-icon`);
+        if (!icon) return;
+        icon.style.viewTransitionName = 'app-icon';
+        e.viewTransition.finished.finally(() => (icon.style.viewTransitionName = ''));
+      });
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href={localePath(lang)}>
-          <img src="/favicon.svg" alt="" width="28" height="28" />
-          <span>{SITE.name}</span>
-        </a>
-        <form class="search" role="search" action={localePath(lang)} method="get">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"
-            ><path
-              fill="currentColor"
-              d="M10 4a6 6 0 1 0 3.75 10.69l4.28 4.28 1.41-1.41-4.28-4.28A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"
-            ></path></svg
-          >
-          <label class="sr-only" for="q">{t('search.label')}</label>
-          <input id="q" name="q" type="search" placeholder={t('search.placeholder')} value={query} autocomplete="off" />
-        </form>
-        <a class="lang" href={localePath(other, path)} hreflang={other} lang={other}>{t('lang.switch')}</a>
-      </div>
+    <a class="skip" href="#main">{t('nav.skip')}</a>
+    <header class="top">
+      <a class="brand" href={localePath(lang)}>
+        <img src="/favicon.svg" alt="" width="30" height="30" />
+        <span>{SITE.name}</span>
+      </a>
+      <nav>
+        <a href={`${localePath(lang)}#apps`}>{t('nav.apps')}</a>
+        <a href={localePath(lang, '/news/')} aria-current={here('/news/')}>{t('nav.news')}</a>
+        <a href={localePath(other, path)} hreflang={other} lang={other}>{t('nav.language')}</a>
+      </nav>
+      <button type="button" class="top-search" data-palette-open>
+        <Icon name="search" size={18} />
+        <span>{t('search.open')}</span>
+        <kbd data-shortcut>Ctrl K</kbd>
+      </button>
     </header>
     <main id="main">
       <slot />
     </main>
-    <footer class="footer">
-      <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE.author}</span>
-        <span>{t('footer.source')}</span>
-        <a href={SITE.github} rel="me">GitHub</a>
-      </div>
+    <footer class="foot">
+      <span>© {new Date().getFullYear()} {SITE.author}</span>
+      <a href={SITE.github} rel="me">GitHub</a>
     </footer>
+    <CommandPalette lang={lang} />
+    <InstallGuide lang={lang} />
+    <script>
+      import '../scripts/global';
+    </script>
   </body>
 </html>

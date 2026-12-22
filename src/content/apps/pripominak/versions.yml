@@ -1,0 +1,29 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-10-28
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Pripominak/releases/download/v1.0.0/Pripominak-1.0.0.apk, sizeMB: 38.5 }
+    notes: |
+      První verze Připomínáku: připomínky, které ovládáš hlasem úplně offline.
+
+      ### Instalace
+      1. Stáhni **Pripominak-1.0.0.apk** níže a otevři ho v telefonu (povol instalaci z neznámých zdrojů).
+      2. Projdi průvodce: mikrofon, notifikace, stažení offline modelu (~44 MB, jednou), „Zobrazit přes jiné aplikace“ a baterie.
+      3. Řekni **„OK připomínáku“**, pak kategorii a co ti má připomenout.
+
+      ### Co umí
+      - Hlasový povel (dá se změnit v nastavení), offline rozpoznávání řeči v češtině nebo angličtině
+      - Hlasové příkazy: přidat připomínku, `smaž …`, `seznam`, `zrušit`
+      - Vlastní mp3 odpovědi libovolné délky, jinak mluví systémový hlas
+      - Přidávání, úpravy a mazání v aplikaci, kategorie s barvami
+      - Výchozí interval + vlastní u každé připomínky
+      - Notifikace s tlačítky Hotovo / Odložit 15 min + přečtení nahlas
+      - Tichý režim v noci, záloha do souboru
+      - Po restartu telefonu se samo zapne poslouchání i připomínky
+
+      ### Tip
+      Když povel nereaguje, otevři **Nastavení → Povel a jazyk → Test povelu**, podívej se, co aplikace slyší, a přidej to jako variantu.
+
+      Požadavky: Android 8.0 nebo novější.
+
+      SHA-256: `b6aa221b5c4e3f4485b27a81d8097dddc4e0647e7e111d9db1dab19d2329e904`

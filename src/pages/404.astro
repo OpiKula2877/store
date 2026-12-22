@@ -1,16 +1,31 @@
 ---
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { getApps } from '../lib/apps';
 import { useT } from '../i18n/ui';
 
-const t = useT('en');
+// GitHub Pages serves this one file for both languages, so the script switches to Czech under /cs/.
+const en = useT('en');
 const cs = useT('cs');
+const apps = await getApps();
+const icons = await Promise.all(apps.map(async (a) => (await getImage({ src: a.icon, width: 112, height: 112 })).src));
+const T = (['404.title', '404.lead', '404.start', '404.score', '404.help', '404.home'] as const).map((k) => ({ en: en(k), cs: cs(k) }));
 ---
 
-<Base lang="en" title={t('notFound.title')} description={t('notFound.body')} path="/" noindex>
-  <section class="not-found wrap">
-    <h1>{t('notFound.title')}</h1>
-    <p>{t('notFound.body')}</p>
-    <a class="btn btn-primary" href="/"><span>{t('notFound.cta')}</span></a>
-    <p class="muted" lang="cs">{cs('notFound.title')}. <a href="/cs/">{cs('notFound.cta')}</a></p>
-  </section>
+<Base lang="en" title={en('404.title')} description={en('404.lead')} path="/" noindex>
+  <div class="page lost">
+    <h1 data-cs={T[0].cs}>{T[0].en}</h1>
+    <p class="lead" data-cs={T[1].cs}>{T[1].en}</p>
+    <div class="game" data-game data-icons={JSON.stringify(icons)}>
+      <canvas data-canvas aria-hidden="true"></canvas>
+      <p class="game-score"><span data-cs={T[3].cs}>{T[3].en}</span> <b data-score role="status">0</b></p>
+      <button type="button" class="btn btn-main" data-start data-cs={T[2].cs} data-again={en('404.again')} data-again-cs={cs('404.again')}>{T[2].en}</button>
+    </div>
+    <p class="game-help" data-cs={T[4].cs}>{T[4].en}</p>
+    <a class="btn btn-quiet" href="/" data-home data-cs={T[5].cs}>{T[5].en}</a>
+  </div>
 </Base>
+
+<script>
+  import '../scripts/game';
+</script>

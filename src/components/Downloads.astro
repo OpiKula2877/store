@@ -1,0 +1,98 @@
+---
+import QRCode from 'qrcode';
+import { newestFiles, type StoreApp } from '../lib/apps';
+import { PLATFORM_LABELS } from '../data/taxonomy';
+import { formatSize } from '../lib/format';
+import { useT } from '../i18n/ui';
+import type { Lang } from '../site';
+
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+}
+const { app, lang } = Astro.props;
+const t = useT(lang);
+const newest = newestFiles(app);
+const isZip = (url: string) => /\.zip$/i.test(url);
+
+const rows = app.platforms.map((p) => {
+  const versions = app.versions
+    .map((v) => ({
+      version: v.version,
+      prerelease: v.prerelease,
+      files: v.files
+        .filter((f) => f.platform === p)
+        .map((f) => ({ url: f.url, zip: isZip(f.url), size: f.sizeMB ? formatSize(f.sizeMB, lang) : '' })),
+    }))
+    .filter((v) => v.files.length);
+  return { p, versions, chosen: versions.find((v) => v.version === newest[p]?.version) };
+});
+const tag = `v${app.latest.version}`;
+const apk = newest.android?.url;
+const qr = apk && (await QRCode.toString(apk, { type: 'svg', margin: 2, errorCorrectionLevel: 'L', color: { dark: '#0b0b0c', light: '#ffffff' } }));
+---
+
+<section class="downloads" id="download">
+  <h2>{t('app.downloads')}</h2>
+  <div class="dl">
+    <div class="dl-rows" data-rows>
+      {
+        rows.map(({ p, versions, chosen }) => (
+          <div class="dl-row" data-row={p}>
+            <h3>{PLATFORM_LABELS[p][lang]}</h3>
+            {chosen ? (
+              <>
+                <select aria-label={t('app.versionFor', { platform: PLATFORM_LABELS[p][lang] })} data-version>
+                  {versions.map((v) => (
+                    <option value={v.version} selected={v === chosen} data-list={JSON.stringify(v.files)}>
+                      {v.version}
+                      {v.prerelease ? ` ${t('app.prerelease')}` : ''}
+                    </option>
+                  ))}
+                </select>
+                <div class="dl-files" data-files data-label={t('app.download')} data-zip={t('app.zip')}>
+                  {chosen.files.map((f, i) => (
+                    <a class:list={['btn', i ? 'btn-quiet' : 'btn-main']} href={f.url} data-platform={p}>
+                      {i && f.zip ? t('app.zip') : t('app.download')}
+                      <small>{f.size}</small>
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <p>{t('app.source')}</p>
+                <div class="dl-files">
+                  <a class="btn btn-quiet" href={`${app.repo}/archive/refs/tags/${tag}.zip`}>{t('app.sourceZip')}</a>
+                  <a class="btn btn-quiet" href={`${app.repo}/archive/refs/tags/${tag}.tar.gz`}>{t('app.sourceTar')}</a>
+                </div>
+              </>
+            )}
+          </div>
+        ))
+      }
+      <p class="dl-help">
+        {newest.windows && <button type="button" class="link-btn" data-guide-open="windows">{t('app.howto')}: Windows</button>}
+        {newest.android && <button type="button" class="link-btn" data-guide-open="android">{t('app.howto')}: Android</button>}
+        {app.repo && <a href={app.repo}>{t('app.repo')}</a>}
+      </p>
+    </div>
+    {
+      qr && (
+        <figure class="qr">
+          <div set:html={qr} />
+          <figcaption>{t('app.qr')}</figcaption>
+        </figure>
+      )
+    }
+  </div>
+</section>
+<script is:inline>
+  // The visitor's own system goes first, before the page is painted.
+  {
+    const ua = navigator.userAgent;
+    const mine = /android/i.test(ua) ? 'android' : /windows/i.test(ua) ? 'windows' : /mac/i.test(ua) ? 'macos' : 'linux';
+    const row = document.querySelector(`[data-row="${mine}"]`);
+    if (row) row.parentElement.prepend(row);
+  }
+</script>

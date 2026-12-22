@@ -1,0 +1,232 @@
+versions:
+  - version: '1.5.2'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.2/Letackomat-Setup-1.5.2.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.2/letackomat-v1.5.2.zip, sizeMB: 0.2 }
+    notes: |
+      Stáhni **Letackomat-Setup-1.5.2.exe** a spusť ho. Aplikace z dřívější verze ti nabídne aktualizaci sama, v záhlaví u tlačítka Nová verze.
+
+      - stahování akcí běží na pozadí: průběh je v pruhu nad seznamem a akce se objevují, jak se stahují, po obchodech
+      - seznam a pásek dnů se sami obnoví, když přibude obchod; po dokončení pruh zmizí, prohlížet akce jde po celou dobu
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.5.2.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.5.1'
+    date: 2026-10-27
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.1/Letackomat-Setup-1.5.1.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.1/letackomat-v1.5.1.zip, sizeMB: 0.2 }
+    notes: |
+      Stáhni **Letackomat-Setup-1.5.1.exe** a spusť ho. Aplikace z dřívější verze ti nabídne aktualizaci sama, v záhlaví u tlačítka Nová verze.
+
+      - při přihlášení do Windows se spouští jen server na pozadí, aby chodila oznámení
+      - když Edge při přihlášení otevírá okno Letáčkomat, panel Upozornění to ukáže a napíše, jak to vypnout
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.5.1.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.5.0'
+    date: 2026-10-26
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.0/Letackomat-Setup-1.5.0.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.5.0/letackomat-v1.5.0.zip, sizeMB: 0.2 }
+    notes: |
+      Stáhni **Letackomat-Setup-1.5.0.exe** a spusť ho. Aplikace z dřívější verze ti nabídne aktualizaci sama, v záhlaví u tlačítka Nová verze.
+
+      - ve filtru přibyl výběr podkategorie z kupi.cz (třeba Alkohol › Vodka); Všechny podkategorie vrátí celou kategorii
+      - podkategorie se doplní při dalším stahování akcí; první stažení po aktualizaci trvá o něco déle, protože se projdou všechny podkategorie
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.5.0.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.6'
+    date: 2026-10-26
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.6/Letackomat-Setup-1.4.6.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.6/letackomat-v1.4.6.zip, sizeMB: 0.2 }
+    notes: |
+      Stáhni **Letackomat-Setup-1.4.6.exe** a spusť ho. Aplikace z dřívější verze ti nabídne aktualizaci sama, v záhlaví u tlačítka Nová verze.
+
+      - aplikace nainstalovaná instalátorem už tlačítko Nainstalovat appku v záhlaví nemá, zástupce na ploše už máš
+      - přenosná verze ze zipu tlačítko ukazuje jako dřív
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.4.6.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.5'
+    date: 2026-10-26
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.5/Letackomat-Setup-1.4.5.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.5/letackomat-v1.4.5.zip, sizeMB: 0.2 }
+    notes: |
+      Stáhni **Letackomat-Setup-1.4.5.exe** a spusť ho. Aplikace z dřívější verze ti nabídne aktualizaci sama, v záhlaví u tlačítka Nová verze.
+
+      - panel Upozornění je uprostřed obrazovky
+      - nová záložka Nastavení: vybrané obchody se uloží a zůstanou i po restartu počítače
+      - seznam akcí ukazuje jen vybrané obchody a nová pravidla upozornění je mají předvybrané
+      - výběr obchodů z dřívějšího prohlížeče se přenese na server automaticky
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.4.5.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.4'
+    date: 2026-10-26
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.4/Letackomat-Setup-1.4.4.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.4/letackomat-v1.4.4.zip, sizeMB: 0.2 }
+    notes: |
+      Opravený instalátor, finální verze. Stáhni **Letackomat-Setup-1.4.4.exe** a spusť ho.
+
+      - v záhlaví je vidět tlačítko Nová verze 1.4.4; klik otevře kartu s tlačítkem Aktualizovat, takže instalátor znovu nemusíš spouštět
+      - instalátor po dokončení otevře Letáčkomat jako okno aplikace (bez adresního řádku) a zástupce na ploše vytvoří sám
+      - ukazatel prvního stahování, opakování po chybě a okno aplikace z 1.4.3 zůstávají
+
+      Windows může ukázat „Neznámý vydavatel“ (instalátor není podepsaný). Klikni na Další informace a Přesto spustit.
+      Zip letackomat-v1.4.4.zip zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.3'
+    date: 2026-10-25
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.3/Letackomat-Setup-1.4.3.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.3/letackomat-v1.4.3.zip, sizeMB: 0.2 }
+    notes: |
+      - Při prvním stahování akcí se místo textu ukáže ukazatel: kolik obchodů je hotových z kolika, který se právě stahuje a kolik akcí už je. Po dokončení se objeví tlačítko Obnovit
+      - Aplikace se otevírá jako samostatné okno (Edge nebo Chrome bez adresního řádku), takže už není potřeba instalovat web z prohlížeče a na ploše nezůstane odkaz na web vedle aplikace
+      - Instalátor vytvoří zástupce na ploše sám (jde odškrtnout), i při aktualizaci z aplikace
+      - Když se stahování nepovede, ukazatel to napíše a za pár minut to zkusí znovu. Tlačítko Stáhnout akce spustí stažení ručně
+
+      **Instalace:** stáhni `Letackomat-Setup-1.4.3.exe` a spusť ho. Windows může ukázat "Neznámý vydavatel" (instalátor není podepsaný), klikni na Další informace a Přesto spustit. Zip `letackomat-v1.4.3.zip` zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.2'
+    date: 2026-10-24
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.2/Letackomat-Setup-1.4.2.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.2/letackomat-v1.4.2.zip, sizeMB: 0.2 }
+    notes: |
+      - Oprava: po instalaci se mohly akce nenačíst. Když stahování selhalo (výpadek sítě), aplikace si zapsala, že je hotovo, a další pokus přišel až druhý den
+      - Neúspěšné obchody se teď po 10 minutách zkusí znovu (až pětkrát), a přerušené stahování uloží, co už stihlo
+      - Oprava: když v nové datové složce už ležela prázdná databáze, nepřevzala se data ze starší instalace. Prázdná databáze se teď uschová vedle a data se převezmou. Databáze s tvými daty se nikdy nepřepíše
+      - Aplikace po startu stáhne akce, i když je databáze prázdná
+
+      **Instalace:** stáhni `Letackomat-Setup-1.4.2.exe` a spusť ho. Windows může ukázat "Neznámý vydavatel" (instalátor není podepsaný), klikni na Další informace a Přesto spustit. Zip `letackomat-v1.4.2.zip` zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.1'
+    date: 2026-10-24
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.1/Letackomat-Setup-1.4.1.exe, sizeMB: 26.1 }
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.1/letackomat-v1.4.1.zip, sizeMB: 0.2 }
+    notes: |
+      - Nový instalátor: aplikace se instaluje jako běžný program do C:\Program Files (nebo jen pro tebe bez správce), s Node.js uvnitř
+      - Zástupce ve Start menu, odinstalace v Nastavení, Aplikace
+      - Data jsou ve složce %LocalAppData%\Letackomat, aktualizace ani odinstalace je nesmažou
+      - Data ze starší instalace ze zipu se převezmou sama
+      - Aktualizace z aplikace od teď stáhne a spustí nový instalátor
+
+      **Instalace:** stáhni `Letackomat-Setup-1.4.1.exe` a spusť ho. Windows může ukázat "Neznámý vydavatel" (instalátor není podepsaný), klikni na Další informace a Přesto spustit. Zip `letackomat-v1.4.1.zip` zůstává pro přenosnou verzi bez instalace.
+  - version: '1.4.0'
+    date: 2026-10-23
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.4.0/letackomat-v1.4.0.zip, sizeMB: 0.1 }
+    notes: |
+      **Novinky ve verzi 1.4.0**
+
+      - Oznámení o slevách přijdou rychle: hlídaná slova a produkty se zjišťují přímo na kupi.cz, takže oznámení se ukáže zhruba do 10 sekund po spuštění aplikace, ne po stažení všech obchodů (dříve asi 10 minut)
+      - Kontrola běží po startu, každých 30 minut a hned po probuzení počítače ze spánku; bez internetu to po startu zkusí znovu
+      - Kliknutí na oznámení otevře záložku Upozornění, u jednoho pravidla rovnou rozbalenou
+      - U každého pravidla je šipka, která rozbalí všechny akce odpovídající jeho filtru
+      - Ikony pravidel jsou jednoduché žluté jednobarevné
+      - Nová verze se ukáže hned při otevření aplikace (kontrola aktualizací se cachuje jen 15 minut)
+
+      **Aktualizace z 1.2.x a novějších:** v aplikaci klikni na kulaté tlačítko aktualizace v záhlaví. Starší verze (1.0.0, 1.1.0) stáhnou zip níže ručně a zkopírují do něj složku `data`.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+  - version: '1.3.1'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.3.1/letackomat-v1.3.1.zip, sizeMB: 0.1 }
+    notes: |
+      **Opravy ve verzi 1.3.1**
+
+      - Tlačítko **Spustit server** (a skript pro oznámení na pozadí po přihlášení do Windows) mělo uloženou pevnou cestu ke složce. Po přejmenování nebo přesunu složky ukázalo chybu Windows Script Host, že soubor nebyl nalezen. Teď se cesta při startu serveru sama opraví, ale jen když původní složka už neexistuje.
+      - Když složku přejmenuješ nebo přesuneš, stačí jednou spustit `start.bat` z nového místa.
+
+      **Aktualizace z 1.2.x a 1.3.0:** v aplikaci klikni na kulaté tlačítko aktualizace v záhlaví. Starší verze (1.0.0, 1.1.0) stáhnou zip níže ručně a zkopírují do něj složku `data`.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+  - version: '1.3.0'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.3.0/letackomat-v1.3.0.zip, sizeMB: 0.1 }
+    notes: |
+      **Novinky ve verzi 1.3.0: upozornění na slevy**
+
+      - Nová záložka **Upozornění**: přidej slovo v názvu (třeba Jägermeister) nebo konkrétní produkt a přijde ti Windows oznámení, až bude ve slevě
+      - Volitelně sleva od, cena do a vybrané obchody; při zadávání vidíš, kolik akcí pravidlu teď odpovídá
+      - Přepínač **Oznámení na pozadí**: aplikace se po přihlášení do Windows sama spustí na pozadí a po každém stažení dat pošle souhrnné oznámení, i po delším vypnutí počítače
+      - Zvonek u produktu na kartě i v nákupním seznamu
+      - Tlačítko Poslat zkušební oznámení a kontrola teď
+
+      **Aktualizace z 1.2.x:** v aplikaci klikni na kulaté tlačítko aktualizace v záhlaví. Starší verze (1.0.0, 1.1.0) stáhnou zip níže ručně a zkopírují do něj složku `data`.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+  - version: '1.2.1'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.2.1/letackomat-v1.2.1.zip, sizeMB: 0.1 }
+    notes: |
+      **Opravy ve verzi 1.2.1**
+
+      - start.bat teď pozná, že na portu už běží Letáčkomat z jiné složky nebo ze starší verze. Vypne ho a spustí kopii, ze které jsi start.bat zavolal. Dříve se místo tvé kopie otevřela cizí instance.
+      - Aktualizace z aplikace funguje stejně jako ve verzi 1.2.0.
+
+      **Aktualizace z 1.2.0:** v aplikaci klikni na kulaté tlačítko aktualizace v záhlaví. Starší verze (1.0.0, 1.1.0) stáhnou zip níže ručně a zkopírují do něj složku `data`.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+  - version: '1.2.0'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.2.0/letackomat-v1.2.0.zip, sizeMB: 0.1 }
+    notes: |
+      **Novinky ve verzi 1.2.0**
+
+      - Aplikace se aktualizuje sama: při spuštění zkontroluje GitHub a nabídne novou verzi tlačítkem Aktualizovat nebo Později
+      - V záhlaví je nenápadné kulaté tlačítko se symbolem aktualizace, které nepřekáží
+      - Aktualizace zachová tvoje data a nákupní seznam a při chybě vrátí původní verzi
+      - Po aktualizaci se stránka sama obnoví
+
+      **Důležité:** verze 1.0.0 a 1.1.0 aktualizaci z aplikace neumí. Stáhni zip níže, rozbal ho a zkopíruj do něj složku `data` ze staré verze (je v ní tvůj nákupní seznam). Od 1.2.0 už se aktualizuje z aplikace.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+  - version: '1.1.0'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.1.0/letackomat-v1.1.0.zip, sizeMB: 0.1 }
+    notes: |
+      **Novinky ve verzi 1.1.0**
+
+      - **Porovnání cen:** u každého produktu (tlačítko "Porovnat ceny" na kartě i v nákupním seznamu) ceny ve všech obchodech vedle sebe. Přepočítáno na 1 kg / 1 l / 1 ks, takže různě velká balení jdou srovnat. Nejlevnější varianta je označená, ostatní mají "o X % dražší". K tomu historie cen z našich dat (graf, nejnižší, medián, nejvyšší).
+      - **Řazení "Nejlevnější za jednotku"** v seznamu akcí a cena za jednotku přímo na kartách.
+      - **Nákupní seznam:** přepínač **Všechny / Jen v akci** podle zvoleného období.
+      - Licence MIT.
+
+      **Aktualizace z verze 1.0.0:** stáhni zip níže, rozbal ho a zkopíruj do něj složku `data` ze staré verze (je v ní tvůj nákupní seznam). Databáze se při prvním spuštění sama doplní.
+
+      **Nová instalace (Windows):** nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13), stáhni a rozbal zip a spusť `start.bat`. Podrobnosti v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+
+      Historie cen se plní od prvního stažení dat, takže zpočátku je krátká a s časem se prodlužuje.
+  - version: '1.0.0'
+    date: 2026-10-20
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/letackomat/releases/download/v1.0.0/letackomat-v1.0.0.zip, sizeMB: 0.1 }
+    notes: |
+      První verze Letáčkomatu: akční ceny ze všech českých obchodů na jednom místě.
+
+      **Co umí**
+      - akce platné v zvolený den nebo období od–do (vlastní kalendář)
+      - výběr obchodů (Albert, Lidl, Kaufland, Penny, Billa, Tesco a další), hledání, kategorie, minimální sleva
+      - nákupní seznam se sekcemi a odškrtáváním, zůstává do ručního smazání
+      - webová aplikace (PWA), kterou jde nainstalovat
+      - `start.bat` a `end.bat` pro spuštění na pozadí, tlačítko Vypnout server přímo v aplikaci
+
+      **Jak na to (Windows)**
+      1. Nainstaluj [Node.js](https://nodejs.org/) (LTS, minimálně 22.13).
+      2. Stáhni `letackomat-v1.0.0.zip` níže a rozbal ho.
+      3. Spusť `start.bat`. Při prvním spuštění se stáhnou závislosti a data (pár minut).
+
+      Podrobný postup je v [README](https://github.com/OpiKula2877/letackomat#stažení-a-spuštění-windows).
+
+      Data pocházejí z kupi.cz. Původní cena je dopočtená ze slevy v procentech. Před nákupem ověř akci v letáku.

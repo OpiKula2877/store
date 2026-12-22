@@ -1,0 +1,84 @@
+versions:
+  - version: '1.1.0'
+    date: 2026-10-22
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v1.1.0/srvMC-Setup-1.1.0.exe, sizeMB: 79.4 }
+    notes: |
+      Windows 10/11 installer (x64). Download `srvMC-Setup-1.1.0.exe` and run it; it will install over any older version.
+
+      ### What's new:
+
+      * Authentication for both premium and cracked accounts on every Java server, even on vanilla: `/register`, `/login`, `/changepassword`, `/autologin on|off`. Before logging in, players wait in an empty dimension, then return to their original location. Replaces AuthMe and EasyAuth.
+      * Datapacks in the Worlds tab: upload `.zip`, enable, disable, delete
+      * Logs can now be deleted (red trash can button)
+      * Files: Download via the ⋯ menu, folders and multiple selected files as a zip
+      * Player statistics now track correctly on 26.x and Forge
+      * BlueMap prompts to accept downloading game assets (`accept-download`) upon startup; no need to manually edit `core.conf` anymore
+      * CurseForge: downloading with an API key (required by CurseForge as of July 2026), mods from Modrinth when available there, retry on rate limit
+
+      The installer is not digitally signed with a certificate, so Windows SmartScreen may prompt a warning – click **More info** → **Run anyway**.
+  - version: '1.0.1'
+    date: 2026-10-22
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v1.0.1/srvMC-Setup-1.0.1.exe, sizeMB: 79.4 }
+    notes: |
+      Instalátor pro Windows 10/11 (x64). Stáhni srvMC-Setup-1.0.1.exe a spusť; nainstaluje se přes starší verzi.
+
+      Novinky:
+      - Panel na telefonu: horní lišta s menu, grafy a tabulky se vejdou na šířku obrazovky
+      - Panel jde přidat na plochu telefonu jako aplikace (plná instalace jen přes https)
+      - Tlačítko Restartovat aplikaci; běžící servery se po restartu samy spustí
+      - Náhled serveru v seznamu s fontem Minecraft
+
+      Instalátor není podepsaný certifikátem, Windows SmartScreen se může zeptat – Další informace → Přesto spustit.
+  - version: '1.0.0'
+    date: 2026-10-22
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v1.0.0/srvMC-Setup-1.0.0.exe, sizeMB: 78.9 }
+    notes: |
+      Instalátor pro Windows 10/11 (x64). Stáhni srvMC-Setup-1.0.0.exe a spusť; přes starší verzi se nainstaluje sám. Servery, světy a zálohy zůstávají v %USERPROFILE%\srvMC.
+
+      Novinky od 0.9.0:
+      - CurseForge: mody pro Fabric, Quilt, Forge a NeoForge, Bukkit pluginy a modpacky. Potřebuje tvůj API klíč z console.curseforge.com (vložíš ho v panelu, uloží se zašifrovaně).
+      - Technic: modpacky (server pack, klientský balík i Solder).
+      - Ruční stažení: mody, které autor dovolí stahovat jen na CurseForge, otevřeš tlačítkem Stáhnout a srvMC si je sám vezme ze složky Stažené soubory.
+      - Server pack má přednost před klientskými soubory; mody jen pro hráče se odloží do koše.
+      - Náhled serveru v seznamu s pozadím z dlaždice hlíny.
+
+      Instalátor není podepsaný certifikátem, Windows SmartScreen se může zeptat – Další informace → Přesto spustit.
+  - version: '0.9.0'
+    date: 2026-10-22
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v0.9.0/srvMC-Setup-0.9.0.exe, sizeMB: 78.9 }
+    notes: |
+      Instalátor pro Windows 10/11 (x64). Stáhni srvMC-Setup-0.9.0.exe a spusť. Servery, světy a zálohy zůstávají v %USERPROFILE%\srvMC i po odinstalaci.
+
+      Novinky od 0.4.1:
+      - Grafy s historií, plánovač, crash hlídač, spánek s probuzením při připojení, limit disku
+      - Síť a doména: UPnP, playit.gg, DuckDNS, vlastní doména
+      - Bedrock, Bedrock Preview a Hytale (experimentální)
+      - Discord oznámení, statistiky hráčů, crossplay Geyser (NetherNet), BlueMap, Velocity proxy
+      - Účty panelu s rolemi a přístup z domácí sítě
+
+      Instalátor není podepsaný certifikátem, Windows SmartScreen se může zeptat – Další informace → Přesto spustit.
+  - version: '0.4.1'
+    date: 2026-10-21
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v0.4.1/srvMC-Setup-0.4.1.exe, sizeMB: 78.8 }
+    notes: |
+      Instalátor pro Windows (x64). Spusť **srvMC-Setup-0.4.1.exe**, vyber složku (výchozí Program Files) a aplikace vytvoří zástupce na ploše a ve Start menu.
+
+      Opravy proti 0.4.0:
+      - instalátor 0.4.0 byl nefunkční (jádro se v zabalené aplikaci nespustilo) – opraveno
+      - Spigot/CraftBukkit se kompiluje s vlastním JDK (první sestavení 10–30 minut)
+      - Quilt na Minecraftu 26.x používá nejnovější Quilt Loader
+      - Forge 26.x se spouští správně
+
+      Windows ukáže varování „Neznámý vydavatel“, protože aplikace není podepsaná – pokračuj přes Další informace → Přesto spustit.
+  - version: '0.4.0'
+    date: 2026-10-21
+    prerelease: true
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/srvMC/releases/download/v0.4.0/srvMC-Setup-0.4.0.exe, sizeMB: 78.7 }
+    notes: |
+      ⚠️ Tento instalátor je nefunkční – jádro se v něm nespustí. Použij **v0.4.1**.

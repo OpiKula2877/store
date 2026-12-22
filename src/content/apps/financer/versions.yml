@@ -1,0 +1,52 @@
+versions:
+  - version: '1.2.3'
+    date: 2026-10-13
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Financer/releases/download/v1.2.3/financer.apk, sizeMB: 17.9 }
+    notes: |
+      Verze 1.2.3 přidává e-účtenky.
+
+      ### Ke stažení
+
+      Stáhněte soubor `financer.apk` níže a nainstalujte ho do telefonu s Androidem 8.0 nebo novějším. Telefon se při instalaci zeptá na povolení instalace z neznámého zdroje.
+
+      APK je podepsaný debug klíčem, release podpis zatím není nastavený. Instalace přes verzi 1.0 zachová data, databáze se při prvním spuštění sama převede.
+
+      **Před odinstalací aplikace nebo přechodem na nový telefon si exportujte zálohu.** Odinstalace smaže všechna data uložená v telefonu.
+
+      ### Co je nového
+
+      * Černobílá e-účtenka po každé platbě, dluhu a splacení dluhu: číslo, datum a čas, položky, částka, typ, BKP a QR kód.
+      * BKP má 44 znaků ve tvaru 8-8-8-8-8. Identifikační klíč (50 znaků) se vytvoří při prvním spuštění a najdete ho v nastavení projektu.
+      * Úprava účtenky („Upravit e-účtenku“) a údaje poplatníka v nastavení projektu. Prázdné údaje se na účtence nezobrazí.
+      * Účtenku z minulosti otevřete klepnutím na záznam v záložce Platby.
+      * Ověření účtenky zadáním BKP a klíče, nebo naskenováním QR kódu. Kamera se žádá jen při skenování.
+      * Záloha obsahuje účtenky i identifikační klíč, takže soubor zálohy chraňte jako heslo.
+
+      ### Známé omezení
+
+      * Účtenka není registrace do EET.
+      * Celá účtenka se vejde do QR kódu jen u menších účtenek. U větší obsahuje QR kód jen BKP.
+      * Skenování QR kódu kamerou zatím není ověřené na reálném telefonu.
+  - version: '1.0'
+    date: 2026-10-13
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Financer/releases/download/v1.0/financer-1.0.apk, sizeMB: 17.5 }
+    notes: |
+      První veřejná verze Financeru.
+
+      ### Ke stažení
+
+      Stáhněte soubor `financer-1.0.apk` níže a nainstalujte ho do telefonu s Androidem 8.0 nebo novějším. Telefon se při instalaci zeptá na povolení instalace z neznámého zdroje.
+
+      APK je podepsaný debug klíčem, takže jde o testovací sestavení. Release podpis zatím není nastavený.
+
+      **Před odinstalací aplikace nebo přechodem na nový telefon si exportujte zálohu.** Odinstalace smaže všechna data uložená v telefonu.
+
+      ### Co je nového
+
+      * Projekty, klienti s osobními vlastnostmi, produkty s fotkou a páskou „Vyprodáno“
+      * Nová platba, přidání dluhu a splacení dluhu
+      * Vyhledávání klientů a produktů
+      * Účtárna s archivem, grafy a tabulkou dlužníků
+      * PDF výpisy a export a import zálohy

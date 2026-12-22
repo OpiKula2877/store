@@ -1,0 +1,39 @@
+---
+// Points at the downloads on the app's page; scripts/download.ts swaps in the file for the visitor's system.
+import Icon from './Icon.astro';
+import { newestFiles, type StoreApp } from '../lib/apps';
+import { PLATFORM_LABELS } from '../data/taxonomy';
+import { useT } from '../i18n/ui';
+import { formatSize } from '../lib/format';
+import { localePath, type Lang } from '../site';
+
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+  round?: boolean;
+}
+const { app, lang, round = false } = Astro.props;
+const t = useT(lang);
+const files = Object.fromEntries(
+  Object.entries(newestFiles(app)).map(([p, f]) => [
+    p,
+    {
+      url: f.url,
+      label: t('app.downloadFor', { platform: PLATFORM_LABELS[p as keyof typeof PLATFORM_LABELS][lang] }),
+      size: f.sizeMB ? formatSize(f.sizeMB, lang) : '',
+    },
+  ]),
+);
+---
+
+<a
+  class:list={['get', round ? 'get-round' : 'btn btn-main']}
+  href={`${localePath(lang, `/app/${app.slug}/`)}#download`}
+  data-get={JSON.stringify(files)}
+  aria-label={round ? t('app.downloadName', { name: app.name }) : undefined}
+  title={round ? t('app.download') : undefined}
+>
+  <Icon name="download" size={round ? 22 : 20} />
+  {!round && <span data-get-label>{t('app.download')}</span>}
+  {!round && <small data-get-size />}
+</a>

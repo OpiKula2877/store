@@ -1,0 +1,42 @@
+---
+// Screenshots of an app, filled up to three panels with posters.
+import { Image } from 'astro:assets';
+import Poster, { type PosterKind } from './Poster.astro';
+import type { StoreApp } from '../lib/apps';
+import type { Lang } from '../site';
+
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+  max?: number;
+  /** Width the first panel is shown at, for picking the image file. */
+  sizes: string;
+  eager?: boolean;
+}
+const { app, lang, max = 5, sizes, eager = false } = Astro.props;
+const shots = app.shots.slice(0, max);
+const posters = (['icon', 'words', 'facts'] satisfies PosterKind[]).slice(Math.min(3, shots.length));
+---
+
+{
+  shots.map((shot, i) => (
+    <div class="panel" style={`--k:${i}`}>
+      <Image
+        src={shot}
+        alt=""
+        widths={app.portrait ? [270, 540] : [480, 800, 1200]}
+        sizes={sizes}
+        quality={82}
+        loading={eager && i < 3 ? 'eager' : 'lazy'}
+        draggable="false"
+      />
+    </div>
+  ))
+}
+{
+  posters.map((kind, i) => (
+    <div class="panel" style={`--k:${shots.length + i}`}>
+      <Poster app={app} lang={lang} kind={kind} />
+    </div>
+  ))
+}

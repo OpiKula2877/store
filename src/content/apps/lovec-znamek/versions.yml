@@ -1,0 +1,16 @@
+versions:
+  - version: '1.0.1'
+    date: 2026-10-18
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Lovec-znamek/releases/download/v1.0.1/Lovec-znamek-1.0.1.apk, sizeMB: 7.1 }
+    notes: |
+      ### Co je nového ve verzi 1.0.1
+
+      - **Focení místo skeneru**: tlačítko dole otevře fotoaparát. Vyfotíš známku v kruhu a pak vybereš **Vybrat**, **Vytvořit vlastní známku** nebo **Zrušit**.
+      - **Bez automatického rozpoznávání**: aplikace je menší a nic nehádá. Známku vybereš ručně z katalogu.
+      - **Výběr z katalogu**: pokud máš zapnutou polohu, nahoře jsou nejbližší známky. Nahoře vidíš svou fotku pro porovnání.
+      - Upravené texty v Nastavení.
+
+      ### Instalace
+
+      Stáhni `Lovec-znamek-1.0.1.apk` a nainstaluj ho do telefonu. Přes starou verzi se nainstaluje jako aktualizace a sbírka zůstane.

@@ -1,0 +1,6 @@
+versions:
+  - version: '0.2.2'
+    date: 2025-09-01
+    prerelease: true
+    files:
+      - { platform: windows, url: https://github.com/OpiKula2877/Batch-Hra/archive/refs/heads/main.zip }

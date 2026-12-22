@@ -1,31 +1,22 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import AppIcon from '../components/AppIcon.astro';
-import { SITE, apps, localePath, type Lang } from '../site';
+import Catalog from '../components/Catalog.astro';
+import Stage from '../components/Stage.astro';
+import { getApps, stageApps } from '../lib/apps';
+import { COLLECTIONS, keys } from '../data/taxonomy';
+import { SITE, localePath, type Lang } from '../site';
 import { useT } from '../i18n/ui';
 
-interface Props {
-  lang: Lang;
-}
-
-const { lang } = Astro.props;
+const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
-const home = new URL(localePath(lang), SITE.url).href;
+const apps = await getApps();
+const featured = stageApps(apps);
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: home,
-      inLanguage: lang,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${home}?q={search_term_string}` },
-        'query-input': 'required name=search_term_string',
-      },
-    },
+    { '@type': 'WebSite', name: SITE.name, url: new URL(localePath(lang), SITE.url).href, inLanguage: lang },
     {
       '@type': 'ItemList',
       itemListElement: apps.map((app, i) => ({
@@ -37,83 +28,32 @@ const jsonLd = {
     },
   ],
 };
-
-const shelf = apps.filter((app) => app.shelf).sort((a, b) => Number(b.featured) - Number(a.featured));
 ---
 
-<Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" jsonLd={jsonLd}>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <h1>{t('home.title')}</h1>
-      <p class="lead">{t('home.lead')}</p>
-    </div>
-    <ul class="shelf" aria-label={t('list.heading')}>
+<Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" color={featured[0].color} jsonLd={jsonLd}>
+  <Stage apps={featured} lang={lang} />
+  <Catalog apps={apps} lang={lang} />
+  <section class="shelves">
+    <h2>{t('collection.title')}</h2>
+    <div>
       {
-        shelf.map((app, i) => (
-          <li style={`--i:${i}`}>
-            <a href={localePath(lang, `/app/${app.slug}/`)}>
-              <AppIcon app={app} size={88} />
-              <span>{app.name}</span>
-            </a>
-          </li>
-        ))
+        keys(COLLECTIONS).map((c) => {
+          const inside = apps.filter((a) => a.collections.includes(c));
+          return (
+            inside.length > 0 && (
+              <a href={localePath(lang, `/collection/${c}/`)} style={`--app:${inside[0].color}`}>
+                <span class="pile">
+                  {inside.slice(0, 3).map((a) => (
+                    <Image src={a.icon} alt="" width={64} height={64} densities={[1, 2]} />
+                  ))}
+                </span>
+                <strong>{COLLECTIONS[c][lang]}</strong>
+                <span>{COLLECTIONS[c].text[lang]}</span>
+              </a>
+            )
+          );
+        })
       }
-    </ul>
-  </section>
-
-  <section class="catalog wrap" aria-labelledby="list-heading">
-    <div class="catalog-head">
-      <h2 id="list-heading">{t('list.heading')}</h2>
-      <div class="toolbar">
-        <div class="chips" role="group" aria-label={t('filter.label')} data-chips>
-          <button type="button" class="chip" aria-pressed="true" data-group="">{t('filter.all')}</button>
-        </div>
-        <label class="sort">
-          <span>{t('sort.label')}</span>
-          <select data-sort>
-            <option value="updated">{t('sort.updated')}</option>
-            <option value="name">{t('sort.name')}</option>
-            <option value="stars">{t('sort.stars')}</option>
-          </select>
-        </label>
-      </div>
-    </div>
-    <p class="notice" data-notice hidden></p>
-    <ul class="app-list" data-list>
-      {
-        apps.map((app) => (
-          <li
-            class="app-item"
-            data-slug={app.slug}
-            data-owner={app.owner}
-            data-repo={app.repo}
-            data-name={app.name}
-            data-description={app.description ?? ''}
-            data-declared={app.platforms.join(' ')}
-          >
-            <a href={localePath(lang, `/app/${app.slug}/`)}>
-              <AppIcon app={app} size={64} />
-              <div class="app-text">
-                <h3>{app.name}</h3>
-                <p class="app-desc" data-field="desc">
-                  {app.description ?? <span class="skeleton" style="width:80%" />}
-                </p>
-                <div class="app-meta" data-field="meta">
-                  <span class="skeleton" style="width:40%" />
-                </div>
-              </div>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="empty" data-empty hidden>
-      <p data-empty-text></p>
-      <button type="button" class="btn btn-quiet" data-clear>{t('list.clear')}</button>
     </div>
   </section>
 </Base>
-
-<script>
-  import '../scripts/home';
-</script>

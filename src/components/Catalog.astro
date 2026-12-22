@@ -1,0 +1,67 @@
+---
+import AppCard from './AppCard.astro';
+import Icon from './Icon.astro';
+import type { StoreApp } from '../lib/apps';
+import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
+import { useT } from '../i18n/ui';
+import type { Lang } from '../site';
+
+interface Props {
+  apps: StoreApp[];
+  lang: Lang;
+}
+const { apps, lang } = Astro.props;
+const t = useT(lang);
+
+const groups = [
+  { key: 'platform', items: keys(PLATFORM_LABELS).map((k) => ({ k, label: PLATFORM_LABELS[k][lang], n: apps.filter((a) => a.platforms.includes(k)).length })) },
+  { key: 'type', items: keys(TYPES).map((k) => ({ k, label: TYPES[k][lang], n: apps.filter((a) => a.type === k).length })) },
+  { key: 'genre', items: keys(GENRES).map((k) => ({ k, label: GENRES[k][lang], n: apps.filter((a) => a.genres.includes(k)).length })) },
+  { key: 'feature', items: keys(FEATURES).map((k) => ({ k, label: FEATURES[k][lang], n: apps.filter((a) => a.features.includes(k)).length })) },
+  { key: 'collection', items: keys(COLLECTIONS).map((k) => ({ k, label: COLLECTIONS[k][lang], n: apps.filter((a) => a.collections.includes(k)).length })) },
+] as const;
+---
+
+<section class="catalog" id="apps" data-catalog>
+  <dialog class="sheet filter-sheet" data-filter-sheet aria-label={t('filter.open')}>
+    <div data-filter-slot></div>
+    <form method="dialog"><button class="btn btn-main">{t('filter.done')}</button></form>
+  </dialog>
+
+  <div data-filter-home>
+    <div class="filters" data-filters>
+      {
+        groups.map((g) => (
+          <fieldset class:list={[g.items.length > 5 && 'wide']}>
+            <legend>{t(`filter.${g.key}`)}</legend>
+            {g.items.map((item) => (
+              <button type="button" data-group={g.key} data-value={item.k} aria-pressed="false" disabled={item.n === 0}>
+                {item.label}
+                <span data-count>{item.n}</span>
+              </button>
+            ))}
+          </fieldset>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="catalog-bar">
+    <div class="sorts" role="group" aria-label={t('sort.label')}>
+      <button type="button" data-sort="last" aria-pressed="true">{t('sort.updated')}</button>
+      <button type="button" data-sort="first" aria-pressed="false">{t('sort.new')}</button>
+      <button type="button" data-sort="name" aria-pressed="false">{t('sort.name')}</button>
+    </div>
+    <button type="button" class="link-btn" data-clear hidden>{t('filter.clear')}</button>
+    <button type="button" class="btn btn-quiet filter-open" data-filter-open><Icon name="filter" />{t('filter.open')}</button>
+  </div>
+
+  <div class="grid" data-grid>
+    {apps.map((app) => <AppCard app={app} lang={lang} />)}
+  </div>
+  <p class="none" data-none role="status" hidden>{t('filter.none')}</p>
+</section>
+
+<script>
+  import '../scripts/catalog';
+</script>

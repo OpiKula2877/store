@@ -1,0 +1,5 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-10-31
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/School-Reminder/releases/download/v1.0.0/School-Reminder-v1.0.0.apk, sizeMB: 33.8 }

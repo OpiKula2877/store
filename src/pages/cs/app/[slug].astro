@@ -1,12 +1,10 @@
 ---
 import AppPage from '../../../views/AppPage.astro';
-import { apps, type App } from '../../../site';
+import { getApps } from '../../../lib/apps';
 
-export function getStaticPaths() {
-  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+export async function getStaticPaths() {
+  return (await getApps()).map((app) => ({ params: { slug: app.slug } }));
 }
-
-const { app } = Astro.props as { app: App };
 ---
 
-<AppPage lang="cs" app={app} />
+<AppPage lang="cs" slug={Astro.params.slug!} />
