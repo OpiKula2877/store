@@ -833,7 +833,6 @@ button {
 
 /* Catalogue */
 .catalog,
-.shelves,
 .related,
 .page,
 .app {
@@ -1055,31 +1054,12 @@ button.finder-sub-name {
   text-align: center;
 }
 
-.shelves,
 .related {
   padding-top: 110px;
 }
-.shelves h2,
 .related h2 {
   margin-bottom: 26px;
   font-size: clamp(1.7rem, 3vw, 2.4rem);
-}
-.shelves > div {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 16px;
-}
-.shelves a {
-  display: flex;
-  flex-direction: column;
-  padding: 22px;
-  border-radius: 22px;
-  background: color-mix(in oklab, var(--app) 15%, #131315);
-  text-decoration: none;
-  transition: background-color 0.3s;
-}
-.shelves a:hover {
-  background: color-mix(in oklab, var(--app) 28%, #131315);
 }
 .pile {
   display: flex;
@@ -1094,16 +1074,6 @@ button.finder-sub-name {
 }
 .pile img + img {
   margin-left: -24px;
-}
-.shelves a:hover .pile img + img {
-  margin-left: -6px;
-}
-.shelves strong {
-  font: 700 1.3rem/1.2 var(--display);
-}
-.shelves a > span:last-child {
-  margin-top: 4px;
-  color: #c0bebc;
 }
 
 /* Plain pages */
@@ -2114,7 +2084,6 @@ dialog::backdrop {
   .dl-row p {
     grid-column: 1 / -1;
   }
-  .shelves,
   .related {
     padding-top: 80px;
   }

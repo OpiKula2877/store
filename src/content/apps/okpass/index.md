@@ -11,7 +11,6 @@ highlights:
   cs: ['Jeden klíč', 'Tvoje data', 'Tvůj Disk']
 genres: [security]
 features: [encrypted, offline, openSource]
-collections: [ok-apps]
 fromSource: [linux, macos]
 repo: https://github.com/OpiKula2877/OKpass
 ---

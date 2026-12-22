@@ -12,7 +12,6 @@ highlights:
   cs: ['Nahoru', 'Dolů', 'Vynulovat']
 genres: [tools]
 features: [offline, noAccount, noAds, openSource]
-collections: [players]
 repo: https://github.com/Spagy69/Mouse-Scroll-Counter
 ---
 

@@ -11,7 +11,6 @@ highlights:
   en: ['Louder', 'Deeper', 'Yours']
   cs: ['Hlasitěji', 'Hlouběji', 'Po svém']
 genres: [mods]
-collections: [my-summer-car]
 repo: https://github.com/Spagy69/SatsumaSoundCustomizer
 ---
 

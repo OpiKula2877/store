@@ -11,7 +11,6 @@ highlights:
   cs: ['Otevři mail', 'Získej kredit', 'Napiš 1']
 genres: [text]
 features: [offline]
-collections: [players]
 repo: https://github.com/OpiKula2877/Batch-Hra
 ---
 

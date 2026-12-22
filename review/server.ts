@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { FEATURES, GENRES, COLLECTIONS, PLATFORM_LABELS, TYPES } from '../src/data/taxonomy.ts';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES } from '../src/data/taxonomy.ts';
 import { pictureKind } from '../src/lib/submission.ts';
 import { SITE } from '../src/site.ts';
 import { Told, openInbox, type Entry } from './inbox.ts';
@@ -88,7 +88,7 @@ export async function startReview(options: Options) {
       commit: approved.filter((a) => apps.includes(a.slug)).map((a) => `${a.update ? 'Update' : 'Add'} ${a.name} (closes #${a.number})`).join('\n'),
       unclosed: approved.filter((a) => !apps.includes(a.slug)),
       submissions: known.map((s) => ('data' in s ? { ...s, now: s.update ? current(repo, s.slug) : undefined } : s)),
-      labels: { type: TYPES, genres: GENRES, features: FEATURES, collections: COLLECTIONS, platforms: PLATFORM_LABELS },
+      labels: { type: TYPES, genres: GENRES, features: FEATURES, platforms: PLATFORM_LABELS },
     };
   }
 

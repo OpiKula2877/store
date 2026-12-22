@@ -11,7 +11,6 @@ highlights:
   cs: ['Účty', 'Objednávky', 'Sklad']
 genres: [finance]
 features: [offline]
-collections: [sellers]
 repo: https://github.com/OpiKula2877/Sprava-prodeje
 ---
 

@@ -11,7 +11,6 @@ highlights:
   cs: ['Tvůj server', 'Tvoje PC', 'Dvě kliknutí']
 genres: [gaming, tools]
 features: []
-collections: [players]
 repo: https://github.com/OpiKula2877/srvMC
 ---
 

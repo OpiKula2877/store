@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from './data/taxonomy';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from './data/taxonomy';
 import people from './data/developers.json';
 
 // Each app is a folder in src/content/apps. The folder name is its address: /app/<folder>/.
@@ -23,7 +23,6 @@ const apps = defineCollection({
     highlights: z.object({ en: z.array(z.string()).length(3), cs: z.array(z.string()).length(3) }),
     genres: z.array(z.enum(keys(GENRES))).min(1),
     features: z.array(z.enum(keys(FEATURES))).default([]),
-    collections: z.array(z.enum(keys(COLLECTIONS))).default([]),
     fromSource: z.array(platform).default([]),
     repo: z.url().optional(),
   }),

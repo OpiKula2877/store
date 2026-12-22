@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Document, Scalar, parseDocument, type ToStringOptions } from 'yaml';
-import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, type Label } from '../src/data/taxonomy.ts';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, type Label } from '../src/data/taxonomy.ts';
 import { checkSubmission, pictureKind, slugOf, type Both, type NewVersion, type Submission } from '../src/lib/submission.ts';
 
 export interface Author {
@@ -83,7 +83,7 @@ function setHead(doc: Document, data: Submission) {
   doc.set('type', plain(data.type));
   doc.set('color', data.color);
   doc.set('tagline', doc.createNode(filled(data.tagline)));
-  for (const key of ['genres', 'features', 'collections'] as const) {
+  for (const key of ['genres', 'features'] as const) {
     const list = inline(doc, data[key].map(plain));
     doc.set(key, list);
   }
@@ -150,8 +150,6 @@ export async function writeSubmission(repo: string, sent: Sent, getPicture: GetP
   let head: Document;
   if (now && sent.update) {
     head = split(path.join(folder, 'index.md')).head;
-    const own = now.collections?.filter((c) => 'own' in COLLECTIONS[c]) ?? [];
-    data.collections = [...own, ...data.collections];
     setHead(head, data);
   } else {
     head = new Document({});

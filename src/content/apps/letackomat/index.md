@@ -11,7 +11,6 @@ highlights:
   cs: ['Porovnej', 'Naplánuj', 'Ušetři']
 genres: [shopping]
 features: [openSource]
-collections: []
 repo: https://github.com/OpiKula2877/letackomat
 ---
 

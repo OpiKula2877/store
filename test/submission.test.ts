@@ -38,7 +38,6 @@ test('problems are reported where they are', () => {
   assert.deepEqual(p({ icon: 'keep:icon.png' }), { icon: 'badPicture' });
   assert.deepEqual(p({ icon: 'keep:../../x.png', slug: 'a' }), { icon: 'badPicture' });
   assert.deepEqual(p({ slug: '../x' }), { slug: 'badChoice' });
-  assert.deepEqual(p({ collections: ['ok-apps'] }), { collections: 'badChoice' });
   assert.deepEqual(p({ version: undefined }), { version: 'noVersion' });
   assert.deepEqual(p({ version: { version: '../1', files: [{ platform: 'windows', url: 'http://a.cz/x' }] } }), { 'version.version': 'badVersion', 'version.files.0.url': 'badUrl' });
 });

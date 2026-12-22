@@ -11,7 +11,6 @@ highlights:
   cs: ['Vinyl', 'Kazeta', 'Offline']
 genres: [media]
 features: [offline, noAccount, noAds]
-collections: []
 repo: https://github.com/OpiKula2877/Advanced-Player
 ---
 

@@ -11,7 +11,6 @@ highlights:
   cs: ['Platby', 'Dluhy', 'Účtenky']
 genres: [finance]
 features: [offline, noAccount, noAds, openSource]
-collections: [sellers]
 repo: https://github.com/OpiKula2877/Financer
 ---
 

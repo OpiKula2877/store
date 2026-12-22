@@ -31,7 +31,6 @@ const withGroups = (keys: readonly string[], groups: Record<string, { items: obj
   data-type={withGroups([app.type], TYPE_GROUPS)}
   data-genre={withGroups(app.genres, GENRE_GROUPS)}
   data-feature={withGroups(app.features, FEATURE_GROUPS)}
-  data-collection={app.collections.join(' ')}
   data-developer={app.developers.join(' ')}
 >
   <div class:list={['deck', app.portrait && 'deck-tall']} data-deck>

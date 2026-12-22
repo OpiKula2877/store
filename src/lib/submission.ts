@@ -1,6 +1,6 @@
 // What people send in the form, and the rules it has to follow. The form packs it into a ZIP that travels
 // in a GitHub issue. The review app checks it again with the same function, because a ZIP can be changed by hand.
-import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, type AppType, type Collection, type Feature, type Genre, type Platform } from '../data/taxonomy.ts';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, type AppType, type Feature, type Genre, type Platform } from '../data/taxonomy.ts';
 
 export type Both = { en: string; cs: string };
 export interface NewVersion {
@@ -19,7 +19,6 @@ export interface Submission {
   about: Both;
   genres: Genre[];
   features: Feature[];
-  collections: Collection[];
   repo?: string;
   /** "keep:icon.png" for a picture that is already in the store, otherwise the name of a file in the ZIP. */
   icon: string;
@@ -40,7 +39,6 @@ export const LIMITS = {
   url: 600,
   genres: 5,
   features: 15,
-  collections: 3,
   // With all of them the ZIP still fits into the 25 MB GitHub allows.
   shots: 12,
   files: 12,
@@ -158,7 +156,6 @@ export function checkSubmission(input: unknown): { data: Submission; problems: P
   if (shots.length > LIMITS.shots) problems.shots = 'tooMany';
   else if (!shots.every(picture) || new Set(shots).size !== shots.length) problems.shots = 'badPicture';
 
-  const own = Object.fromEntries(Object.entries(COLLECTIONS).filter(([, c]) => !('own' in c)));
   const data: Submission = {
     slug,
     name,
@@ -168,7 +165,6 @@ export function checkSubmission(input: unknown): { data: Submission; problems: P
     about: both('about', raw.about, text, LIMITS.about, true),
     genres: choices('genres', raw.genres, GENRES, LIMITS.genres, true),
     features: choices('features', raw.features, FEATURES, LIMITS.features),
-    collections: choices('collections', raw.collections, own as typeof COLLECTIONS, LIMITS.collections),
     repo: repo || undefined,
     icon,
     shots,

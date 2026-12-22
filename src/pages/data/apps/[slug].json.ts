@@ -21,7 +21,6 @@ export const GET: APIRoute = async ({ params }) => {
     },
     genres: app.genres,
     features: app.features,
-    collections: app.collections,
     repo: app.repo ?? '',
     icon: { keep: `keep:${app.iconFile}`, url: await small(app.icon, 208) },
     shots: await Promise.all(app.shots.map(async (s, i) => ({ keep: `keep:${app.shotFiles[i]}`, url: await small(s, 480) }))),

@@ -2,7 +2,7 @@
 import Finder, { type FinderChapter } from '../components/Finder.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
-import { COLLECTIONS, FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, keys, type Label } from '../data/taxonomy';
+import { FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, type Label } from '../data/taxonomy';
 import { LIMITS } from '../lib/submission';
 import { type Lang } from '../site';
 import { ui, useT, type UiKey } from '../i18n/ui';
@@ -16,17 +16,6 @@ const options = (groups: Groups) =>
 const chapters: FinderChapter[] = [
   { key: 'genres', label: t('filter.genre'), subs: options(GENRE_GROUPS) },
   { key: 'features', label: t('filter.feature'), subs: options(FEATURE_GROUPS) },
-  {
-    key: 'collections',
-    label: t('filter.collection'),
-    subs: [
-      {
-        items: keys(COLLECTIONS)
-          .filter((k) => !('own' in COLLECTIONS[k]))
-          .map((k) => ({ k, label: COLLECTIONS[k][lang], also: `${COLLECTIONS[k].en} ${COLLECTIONS[k].cs}` })),
-      },
-    ],
-  },
 ];
 const texts = Object.fromEntries((Object.keys(ui.en) as UiKey[]).filter((k) => /^(add|problem|filter\.remove)/.test(k)).map((k) => [k, ui[lang][k]]));
 // The reader's own language goes first.
@@ -148,7 +137,7 @@ const inLang = (l: Lang) => t(l === 'cs' ? 'add.inCs' : 'add.inEn');
         <fieldset>
           <legend>{t('add.tags')}</legend>
           <div class="field" data-field="genres">
-            <p class="hint">{t('add.tagsHint', { genres: LIMITS.genres, features: LIMITS.features, collections: LIMITS.collections })}</p>
+            <p class="hint">{t('add.tagsHint', { genres: LIMITS.genres, features: LIMITS.features })}</p>
             <Finder chapters={chapters} placeholder={t('add.tagsFind')} label={t('add.tags')} lang={lang} />
             <div class="picked" data-tags-picked hidden></div>
           </div>

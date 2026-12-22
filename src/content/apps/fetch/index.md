@@ -11,7 +11,6 @@ highlights:
   cs: ['Šifrované chaty', 'Vlastní server', 'Videohovory']
 genres: [communication]
 features: [noAccount, encrypted]
-collections: [ok-apps]
 repo: https://github.com/OpiKula2877/Fetch
 ---
 

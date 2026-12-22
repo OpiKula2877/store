@@ -11,7 +11,6 @@ highlights:
   cs: ['Fotky', 'Videa', 'Alba']
 genres: [media]
 features: [offline, openSource]
-collections: [ok-apps]
 fromSource: [linux, macos]
 repo: https://github.com/OpiKula2877/OKgram
 ---

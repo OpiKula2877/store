@@ -37,7 +37,6 @@ highlights: # tři krátká hesla na plakát, když chybí screenshoty
 # Možné hodnoty jsou v src/data/taxonomy.ts
 genres: [tools]
 features: []
-collections: []
 repo: https://github.com/OpiKula2877/${name.replace(/\s+/g, '-')}
 ---
 

@@ -114,7 +114,6 @@ function detail() {
     const to = { cs: data[key].cs || data[key].en, en: data[key].en || data[key].cs };
     return [row(`${label} česky`, s.update ? to.cs : data[key].cs, was(now?.[key]?.cs)), row(`${label} anglicky`, s.update ? to.en : data[key].en, was(now?.[key]?.en))];
   };
-  const own = (keys) => (keys ?? []).filter((k) => !state.labels.collections[k]?.own);
   const v = data.version;
   const samePictures = now && data.icon === `keep:${now.icon}` && data.shots.join() === now.shots.map((f) => `keep:${f}`).join();
 
@@ -169,7 +168,6 @@ function detail() {
         row('Typ', names('type', [data.type]), was(names('type', [now?.type]))),
         row('Žánry', names('genres', data.genres), was(names('genres', now?.genres))),
         row('Štítky', names('features', data.features), was(names('features', now?.features))),
-        row('Kolekce', names('collections', data.collections), was(names('collections', own(now?.collections)))),
         row('Barva', data.color, was(now?.color), (color) => {
           const swatch = el('span', { className: 'swatch' });
           swatch.style.background = color;

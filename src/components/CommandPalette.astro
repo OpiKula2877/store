@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { getApps, getPeople } from '../lib/apps';
 import { plain } from '../lib/format';
-import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
+import { FEATURES, GENRES, PLATFORM_LABELS, TYPES } from '../data/taxonomy';
 import { DEVELOPERS } from '../data/developers';
 import { appCount, useT } from '../i18n/ui';
 import { localePath, type Lang } from '../site';
@@ -77,19 +77,6 @@ const both = (l: { en: string; cs: string }) => `${l.en} ${l.cs}`;
           <span>
             <b>{d.name}</b>
             <small>{appCount(d.apps.length, t)}</small>
-          </span>
-        </a>
-      ))
-    }
-    {
-      keys(COLLECTIONS).filter((c) => apps.some((a) => a.collections.includes(c))).map((c) => (
-        <a role="option" id={`p-c-${c}`} tabindex="-1" href={localePath(lang, `/collection/${c}/`)} data-find={plain(`kolekce collection ${both(COLLECTIONS[c])}`)}>
-          <i>
-            <Icon name="right" />
-          </i>
-          <span>
-            <b>{COLLECTIONS[c][lang]}</b>
-            <small>{COLLECTIONS[c].text[lang]}</small>
           </span>
         </a>
       ))

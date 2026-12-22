@@ -4,7 +4,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { parse } from 'yaml';
-import { COLLECTIONS } from '../../src/data/taxonomy.ts';
 import { checkSubmission } from '../../src/lib/submission.ts';
 import { current, writeSubmission, type Sent } from '../writer.ts';
 
@@ -36,7 +35,6 @@ const app = (more: object = {}, user = OCTO, slug = 'yes-it-s-a-hra'): Sent => (
     about: { en: '', cs: '---\nname: x\n---\n\n- jedna\n- dvě' },
     genres: ['blocks', 'arcade'],
     features: [],
-    collections: ['players'],
     icon: ID(1),
     shots: [ID(2), ID(3)],
     version: { version: '1.0', prerelease: true, files: [{ platform: 'windows', url: 'https://example.com/a.exe', sizeMB: 3 }], notes: { en: '  - x: y\n#ne', cs: '' } },
@@ -67,15 +65,14 @@ test('a new app from a new author', async () => {
   assert.equal(file('content/apps/yes-it-s-a-hra/index.md'), before);
 });
 
-test('an update keeps old versions, own collections and phrases', async () => {
+test('an update keeps old versions and phrases', async () => {
   const me = { id: 229726063, login: 'OpiKula2877', name: 'OpiKula' };
-  const update = { slug: 'fetch', name: 'Fetch', type: 'app', collections: [], icon: 'keep:icon.png', shots: ['keep:12.webp', ID(1), 'keep:1.webp'], version: { version: '1.1.0', prerelease: false, files: [{ platform: 'android', url: 'https://example.com/b.apk' }], notes: { en: 'a\nb', cs: 'c' } } };
+  const update = { slug: 'fetch', name: 'Fetch', type: 'app', icon: 'keep:icon.png', shots: ['keep:12.webp', ID(1), 'keep:1.webp'], version: { version: '1.1.0', prerelease: false, files: [{ platform: 'android', url: 'https://example.com/b.apk' }], notes: { en: 'a\nb', cs: 'c' } } };
   const twelve = fs.readFileSync(path.join(repo, 'src/content/apps/fetch/12.webp'));
   await writeSubmission(repo, app(update, me, 'fetch'), pictures, avatar, '2026-12-24');
   assert.deepEqual(list('fetch'), ['1.webp', '2.png', '3.webp', 'icon.png', 'index.cs.md', 'index.md', 'versions.yml']);
   assert.deepEqual(fs.readFileSync(path.join(repo, 'src/content/apps/fetch/1.webp')), twelve);
   const now = current(repo, 'fetch')!;
-  assert.deepEqual(now.collections, ['ok-apps']);
   assert.deepEqual((now as unknown as { highlights: { cs: string[] } }).highlights.cs, ['Šifrované chaty', 'Vlastní server', 'Videohovory']);
   assert.equal(now.repo, undefined);
   const { versions } = parse(file('content/apps/fetch/versions.yml'));
@@ -107,7 +104,7 @@ test('nothing is written when something is wrong', async () => {
 test('every app in the store can be sent as an update of itself', () => {
   for (const slug of fs.readdirSync(path.join(REAL, 'src/content/apps'))) {
     const now = current(REAL, slug)!;
-    const { problems } = checkSubmission({ ...now, slug, icon: `keep:${now.icon}`, shots: now.shots.map((s) => `keep:${s}`), collections: now.collections?.filter((c) => !('own' in COLLECTIONS[c])) });
+    const { problems } = checkSubmission({ ...now, slug, icon: `keep:${now.icon}`, shots: now.shots.map((s) => `keep:${s}`) });
     assert.deepEqual(problems, {}, slug);
   }
 });

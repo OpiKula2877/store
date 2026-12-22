@@ -11,8 +11,8 @@ const clear = root.querySelector<HTMLElement>('[data-clear]')!;
 const none = root.querySelector<HTMLElement>('[data-none]')!;
 const sheet = root.querySelector<HTMLDialogElement>('[data-filter-sheet]')!;
 
-type Group = 'platform' | 'type' | 'genre' | 'feature' | 'collection' | 'developer';
-const GROUPS: Group[] = ['platform', 'type', 'genre', 'feature', 'collection', 'developer'];
+type Group = 'platform' | 'type' | 'genre' | 'feature' | 'developer';
+const GROUPS: Group[] = ['platform', 'type', 'genre', 'feature', 'developer'];
 const picked = Object.fromEntries(GROUPS.map((g) => [g, new Set<string>()])) as Record<Group, Set<string>>;
 let sort = 'last';
 

@@ -1,10 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Catalog from '../components/Catalog.astro';
 import Stage from '../components/Stage.astro';
 import { getApps } from '../lib/apps';
-import { COLLECTIONS, keys } from '../data/taxonomy';
 import { SITE, localePath, type Lang } from '../site';
 import { useT } from '../i18n/ui';
 
@@ -32,27 +30,4 @@ const jsonLd = {
 <Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" color={apps[0].color} jsonLd={jsonLd}>
   <Stage apps={apps} lang={lang} />
   <Catalog apps={apps} lang={lang} />
-  <section class="shelves">
-    <h2>{t('collection.title')}</h2>
-    <div>
-      {
-        keys(COLLECTIONS).map((c) => {
-          const inside = apps.filter((a) => a.collections.includes(c));
-          return (
-            inside.length > 0 && (
-              <a href={localePath(lang, `/collection/${c}/`)} style={`--app:${inside[0].color}`}>
-                <span class="pile">
-                  {inside.slice(0, 3).map((a) => (
-                    <Image src={a.icon} alt="" width={64} height={64} densities={[1, 2]} />
-                  ))}
-                </span>
-                <strong>{COLLECTIONS[c][lang]}</strong>
-                <span>{COLLECTIONS[c].text[lang]}</span>
-              </a>
-            )
-          );
-        })
-      }
-    </div>
-  </section>
 </Base>

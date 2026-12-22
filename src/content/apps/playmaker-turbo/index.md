@@ -12,7 +12,6 @@ highlights:
   cs: ['Víc FPS', 'Míň sekání', 'Jeden klik']
 genres: [mods, tools]
 features: [openSource]
-collections: [my-summer-car]
 repo: https://github.com/Spagy69/PlayMakerTurbo
 ---
 

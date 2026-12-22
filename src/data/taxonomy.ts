@@ -1,4 +1,4 @@
-// Every system, type, genre, feature and collection an app can use, with its label in both languages.
+// Every system, type, genre and feature an app can use, with its label in both languages.
 // The website, the form for adding apps, the server and the review app all read this one file.
 // To add a new one, add a line here. A key that some app already uses must not be renamed.
 
@@ -692,105 +692,9 @@ export const TYPES = flat(TYPE_GROUPS);
 export const GENRES = flat(GENRE_GROUPS);
 export const FEATURES = flat(FEATURE_GROUPS);
 
-/** "own" collections belong to the store owner and are not offered in the form. */
-export const COLLECTIONS = {
-  'ok-apps': {
-    en: 'OK apps',
-    cs: 'OK aplikace',
-    own: true,
-    text: { en: 'Chat, passwords and photos that stay on your side.', cs: 'Chat, hesla a fotky, které zůstanou u tebe.' },
-  },
-  sellers: {
-    en: 'For sellers',
-    cs: 'Pro prodejce',
-    text: { en: 'Who paid, who owes and what is left in stock.', cs: 'Kdo zaplatil, kdo dluží a co zbývá na skladě.' },
-  },
-  'my-summer-car': {
-    en: 'My Summer Car and My Winter Car',
-    cs: 'My Summer Car a My Winter Car',
-    text: { en: 'Mods and tools for both games.', cs: 'Mody a nástroje pro obě hry.' },
-  },
-  players: {
-    en: 'For players',
-    cs: 'Pro hráče',
-    text: { en: 'Something to play and somewhere to play it.', cs: 'Něco na hraní a kde si zahrát s ostatními.' },
-  },
-  'first-games': {
-    en: 'First games',
-    cs: 'První hry',
-    text: { en: 'The first game somebody ever finished.', cs: 'První hra, kterou kdy někdo dokončil.' },
-  },
-  'with-friends': {
-    en: 'With friends',
-    cs: 'S kamarády',
-    text: { en: 'Better when there are more of you.', cs: 'Ve více lidech je to lepší.' },
-  },
-  minecraft: {
-    en: 'Around Minecraft',
-    cs: 'Kolem Minecraftu',
-    text: { en: 'Mods, maps, servers and tools.', cs: 'Mody, mapy, servery a nástroje.' },
-  },
-  roblox: {
-    en: 'Around Roblox',
-    cs: 'Kolem Robloxu',
-    text: { en: 'Games and tools for making them.', cs: 'Hry a nástroje na jejich tvorbu.' },
-  },
-  'five-minutes': {
-    en: 'For five minutes',
-    cs: 'Na pět minut',
-    text: { en: 'Quick to start, easy to put down.', cs: 'Rychle spustíš, snadno odložíš.' },
-  },
-  scary: {
-    en: 'For brave people',
-    cs: 'Pro odvážné',
-    text: { en: 'Best played in the dark.', cs: 'Nejlepší je to po tmě.' },
-  },
-  retro: {
-    en: 'Like in the old days',
-    cs: 'Jako za starých časů',
-    text: { en: 'Pixels, beeps and old machines.', cs: 'Pixely, pípání a staré stroje.' },
-  },
-  students: {
-    en: 'For school',
-    cs: 'Do školy',
-    text: { en: 'Learning, timetables and homework.', cs: 'Učení, rozvrhy a úkoly.' },
-  },
-  creators: {
-    en: 'For creators',
-    cs: 'Pro tvůrce',
-    text: { en: 'For drawing, filming, composing and building.', cs: 'Na kreslení, natáčení, skládání a stavění.' },
-  },
-  coders: {
-    en: 'For people who code',
-    cs: 'Pro ty, co programují',
-    text: { en: 'Libraries, tools and everything around code.', cs: 'Knihovny, nástroje a všechno kolem kódu.' },
-  },
-  'own-server': {
-    en: 'On your own server',
-    cs: 'Na vlastním serveru',
-    text: { en: 'Things you run at home yourself.', cs: 'Věci, které ti běží doma.' },
-  },
-  'private-life': {
-    en: 'Nobody’s watching',
-    cs: 'Nikdo se nedívá',
-    text: { en: 'Apps that keep your data to yourself.', cs: 'Aplikace, které nechají tvoje data jen tobě.' },
-  },
-  families: {
-    en: 'For families',
-    cs: 'Pro rodiny',
-    text: { en: 'For children and for everyone at home.', cs: 'Pro děti i pro všechny doma.' },
-  },
-  'czech-made': {
-    en: 'Made in Czechia and Slovakia',
-    cs: 'Z Česka a Slovenska',
-    text: { en: 'Made by people from around here.', cs: 'Od lidí odsud.' },
-  },
-} satisfies Record<string, Label & { text: Label; own?: boolean }>;
-
 export const keys = <T extends object>(o: T) => Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 
 export type Platform = KeysIn<typeof PLATFORM_GROUPS>;
 export type AppType = KeysIn<typeof TYPE_GROUPS>;
 export type Genre = KeysIn<typeof GENRE_GROUPS>;
 export type Feature = KeysIn<typeof FEATURE_GROUPS>;
-export type Collection = keyof typeof COLLECTIONS;

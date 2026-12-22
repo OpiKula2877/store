@@ -31,7 +31,7 @@ let editing: InStore | undefined;
 let icon: Picture | undefined;
 let shots: Picture[] = [];
 let ownColor = false;
-const picked = { genres: new Set<string>(), features: new Set<string>(), collections: new Set<string>() };
+const picked = { genres: new Set<string>(), features: new Set<string>() };
 type Tags = keyof typeof picked;
 
 const shared = async <T,>(path: string): Promise<T> => {
@@ -124,7 +124,6 @@ function read(): Submission & { mine: boolean } {
     about: both('about'),
     genres: [...picked.genres] as Submission['genres'],
     features: [...picked.features] as Submission['features'],
-    collections: [...picked.collections] as Submission['collections'],
     repo: value('repo').trim(),
     icon: icon?.id ?? '',
     shots: shots.map((s) => s.id ?? ''),
@@ -317,7 +316,7 @@ for (const drop of $$('[data-drop]')) {
   });
 }
 
-/* Genres, tags and collections */
+/* Genres and tags */
 
 const finder = $('[data-finder]');
 const countTags = startFinder(finder);
@@ -434,7 +433,7 @@ function showProblems(problems: Record<string, string>) {
     const file = /^version\.files\.(\d+)\.(\w+)$/.exec(name);
     const field = file
       ? files.children[Number(file[1])]?.querySelector<HTMLElement>(`[data-field="${file[2]}"]`)
-      : $(`[data-field="${name === 'features' || name === 'collections' ? 'genres' : name}"]`, form);
+      : $(`[data-field="${name === 'features' ? 'genres' : name}"]`, form);
     if (field) setProblem(field, problem);
     else elsewhere = problemText(problem);
   }

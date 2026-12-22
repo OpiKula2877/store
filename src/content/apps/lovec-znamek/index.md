@@ -11,7 +11,6 @@ highlights:
   cs: ['Vyraz', 'Vyfoť', 'Sbírej']
 genres: [leisure]
 features: [offline]
-collections: []
 repo: https://github.com/OpiKula2877/Lovec-znamek
 ---
 

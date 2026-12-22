@@ -11,7 +11,6 @@ highlights:
   cs: ['Jeden kód', 'Hlasové místnosti', 'Bez účtu']
 genres: [communication]
 features: [noAccount, encrypted]
-collections: [players]
 repo: https://github.com/OpiKula2877/GameRune
 ---
 

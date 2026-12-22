@@ -3,7 +3,7 @@ import AppCard from './AppCard.astro';
 import Icon from './Icon.astro';
 import Finder, { type FinderChapter } from './Finder.astro';
 import { getPeople, type StoreApp } from '../lib/apps';
-import { COLLECTIONS, FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, keys, type Label } from '../data/taxonomy';
+import { FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, type Label } from '../data/taxonomy';
 import { useT } from '../i18n/ui';
 import type { Lang } from '../site';
 
@@ -32,17 +32,6 @@ const chapters: FinderChapter[] = [
   chapter('type', TYPE_GROUPS, (a) => [a.type]),
   chapter('genre', GENRE_GROUPS, (a) => a.genres),
   chapter('feature', FEATURE_GROUPS, (a) => a.features),
-  {
-    key: 'collection',
-    label: t('filter.collection'),
-    subs: [
-      {
-        items: keys(COLLECTIONS)
-          .map((k) => ({ k, label: COLLECTIONS[k][lang], also: `${COLLECTIONS[k].en} ${COLLECTIONS[k].cs}`, n: apps.filter((a) => a.collections.includes(k)).length }))
-          .sort((a, b) => Number(b.n > 0) - Number(a.n > 0)),
-      },
-    ],
-  },
   { key: 'developer', label: t('filter.developer'), subs: [{ items: people.map((d) => ({ k: d.key, label: d.name, also: d.url, n: d.apps.length, picture: d.picture })) }] },
 ];
 ---

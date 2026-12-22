@@ -127,7 +127,7 @@ export function newestFiles(app: StoreApp) {
 
 export function related(app: StoreApp, apps: StoreApp[], count = 3) {
   const shared = (a: readonly string[], b: readonly string[]) => a.filter((x) => b.includes(x)).length;
-  const score = (o: StoreApp) => shared(o.collections, app.collections) * 3 + shared(o.genres, app.genres) * 2 + shared(o.platforms, app.platforms) * 0.5;
+  const score = (o: StoreApp) => shared(o.genres, app.genres) * 2 + shared(o.platforms, app.platforms) * 0.5;
   return apps
     .filter((o) => o.slug !== app.slug)
     .sort((a, b) => score(b) - score(a))

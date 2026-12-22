@@ -52,7 +52,7 @@ Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplika
 | `color` | barva, která kolem aplikace svítí, například `'#19d3ae'` |
 | `tagline` | jedna věta, anglicky a česky |
 | `highlights` | přesně tři krátká hesla na plakát, anglicky a česky |
-| `genres`, `features`, `collections` | seznamy, možné hodnoty jsou v [`src/data/taxonomy.ts`](src/data/taxonomy.ts) |
+| `genres`, `features` | seznamy, možné hodnoty jsou v [`src/data/taxonomy.ts`](src/data/taxonomy.ts) |
 | `fromSource` | systémy, pro které se aplikace sestavuje ze zdrojového kódu |
 | `repo` | odkaz na repozitář |
 
