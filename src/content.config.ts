@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from './data/taxonomy';
+import { DEVELOPERS, OWNER } from './data/developers';
 
 // Each app is a folder in src/content/apps. The folder name is its address: /app/<folder>/.
 const base = './src/content/apps';
@@ -14,6 +15,7 @@ const apps = defineCollection({
   schema: z.strictObject({
     name: z.string(),
     type: z.enum(keys(TYPES)),
+    developers: z.array(z.enum(keys(DEVELOPERS))).min(1).default([OWNER]),
     color: z.string().regex(/^#[0-9a-f]{6}$/i, 'color must look like #19d3ae'),
     tagline: both,
     highlights: z.object({ en: z.array(z.string()).length(3), cs: z.array(z.string()).length(3) }),

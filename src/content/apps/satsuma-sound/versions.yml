@@ -1,0 +1,6 @@
+# The licence doesn't allow copies elsewhere, so this leads to the mod's own page.
+versions:
+  - version: '2.1'
+    date: 2024-11-17
+    files:
+      - { platform: windows, url: https://www.nexusmods.com/mysummercar/mods/7007 }

@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { getApps } from '../lib/apps';
 import { plain } from '../lib/format';
 import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
+import { DEVELOPERS } from '../data/developers';
 import { useT } from '../i18n/ui';
 import { localePath, type Lang } from '../site';
 
@@ -44,6 +45,7 @@ const both = (l: { en: string; cs: string }) => `${l.en} ${l.cs}`;
               app.tagline.en,
               app.tagline.cs,
               both(TYPES[app.type]),
+              ...app.developers.map((d) => DEVELOPERS[d].name),
               ...app.platforms.map((p) => PLATFORM_LABELS[p].en),
               ...app.genres.map((g) => both(GENRES[g])),
               ...app.features.map((f) => both(FEATURES[f])),

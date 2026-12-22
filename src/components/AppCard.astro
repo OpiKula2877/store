@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Developers from './Developers.astro';
 import DownloadButton from './DownloadButton.astro';
 import Panels from './Panels.astro';
 import type { StoreApp } from '../lib/apps';
@@ -30,6 +31,7 @@ const last = app.versions[0].date;
   data-genre={app.genres.join(' ')}
   data-feature={app.features.join(' ')}
   data-collection={app.collections.join(' ')}
+  data-developer={app.developers.join(' ')}
 >
   <div class:list={['deck', app.portrait && 'deck-tall']} data-deck>
     <Panels app={app} lang={lang} sizes="(max-width: 720px) 70vw, 320px" />
@@ -43,6 +45,7 @@ const last = app.versions[0].date;
         <span class="badge" data-badge data-new={t('app.new')} data-updated={t('app.updated')} hidden></span>
       </h3>
       <p>{app.tagline[lang]}</p>
+      <Developers app={app} />
     </div>
   </div>
   <div class="card-foot">

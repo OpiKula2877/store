@@ -86,6 +86,14 @@ export const getApps = () => (import.meta.env.DEV ? load() : (cache ??= load()))
 
 export const stageApps = (apps: StoreApp[]) => apps.filter((a) => a.stage).sort((a, b) => a.stage! - b.stage!);
 
+/** Some versions are not a file but a page: a website, a package on npm or a mod on Nexus Mods. */
+export const isPage = (url: string) => !/\.(exe|msi|zip|apk|dmg|appimage|deb)$/i.test(url);
+export function pageLabel(url: string) {
+  const { hostname } = new URL(url);
+  if (hostname.endsWith('npmjs.com')) return 'app.openNpm';
+  return hostname.endsWith('nexusmods.com') ? 'app.openNexus' : 'app.openWeb';
+}
+
 /** The newest file for each system: a stable version if there is one. */
 export function newestFiles(app: StoreApp) {
   const order = [...app.versions.filter((v) => !v.prerelease), ...app.versions.filter((v) => v.prerelease)];

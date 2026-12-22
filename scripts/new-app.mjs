@@ -25,7 +25,8 @@ fs.writeFileSync(
   path.join(dir, 'index.md'),
   `---
 name: ${quoted(name)}
-type: app # app nebo game
+type: app # app, game, tool nebo mod
+# developers: [spagy69] # když to není moje, viz src/data/developers.ts
 color: '#6a8dff' # barva, která kolem appky svítí
 tagline:
   en: 'What it does in one sentence'

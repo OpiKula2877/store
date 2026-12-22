@@ -3,7 +3,7 @@ const rows = document.querySelector<HTMLElement>('[data-rows]')!;
 
 interface File {
   url: string;
-  zip: boolean;
+  label: string;
   size: string;
 }
 function fill(select: HTMLSelectElement) {
@@ -18,7 +18,7 @@ function fill(select: HTMLSelectElement) {
       a.dataset.platform = row.dataset.row;
       const size = document.createElement('small');
       size.textContent = f.size;
-      a.append(i && f.zip ? box.dataset.zip! : box.dataset.label!, size);
+      a.append(f.label, size);
       return a;
     }),
   );

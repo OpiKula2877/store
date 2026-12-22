@@ -1,0 +1,22 @@
+---
+// Who made the app, with a link to their GitHub. Nothing for the store owner's own apps.
+import { Image } from 'astro:assets';
+import type { StoreApp } from '../lib/apps';
+import { DEVELOPERS, OWNER } from '../data/developers';
+
+const { app } = Astro.props as { app: StoreApp };
+const others = app.developers.some((d) => d !== OWNER);
+---
+
+{
+  others && (
+    <span class="devs">
+      {app.developers.map((d) => (
+        <a class="dev" href={DEVELOPERS[d].url} target="_blank" rel="noopener">
+          <Image src={DEVELOPERS[d].picture} alt="" width={24} height={24} densities={[1, 2, 3]} loading="lazy" />
+          {DEVELOPERS[d].name}
+        </a>
+      ))}
+    </span>
+  )
+}

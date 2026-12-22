@@ -10,7 +10,7 @@ for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-get]')) {
   const file = mine && JSON.parse(a.dataset.get!)[mine];
   if (!file) continue;
   a.href = file.url;
-  a.dataset.platform = mine;
+  if (!file.page) a.dataset.platform = mine;
   if (a.title) a.title = file.label;
   const label = a.querySelector('[data-get-label]');
   if (label) label.textContent = file.label;
@@ -26,7 +26,7 @@ document.addEventListener('click', (e) => {
   if (opener) return guide(opener.dataset.guideOpen)?.showModal();
 
   const link = target.closest<HTMLAnchorElement>('a[data-platform]');
-  if (link && !/\.zip$/i.test(link.href)) {
+  if (link && /\.(exe|msi|apk)$/i.test(link.href)) {
     const key = `guide-${link.dataset.platform}`;
     try {
       if (localStorage.getItem(key)) return;
@@ -36,7 +36,7 @@ document.addEventListener('click', (e) => {
   }
 
   const app = target.closest<HTMLElement>('[data-slug]');
-  if (app && target.closest('a')) {
+  if (app && target.closest('a:not(.dev)')) {
     try {
       sessionStorage.setItem('last-app', app.dataset.slug!);
     } catch {}

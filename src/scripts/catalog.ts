@@ -1,3 +1,5 @@
+import { plain } from '../lib/format';
+
 const root = document.querySelector<HTMLElement>('[data-catalog]')!;
 const grid = root.querySelector<HTMLElement>('[data-grid]')!;
 const cards = [...grid.querySelectorAll<HTMLElement>('[data-card]')];
@@ -8,8 +10,8 @@ const clear = root.querySelector<HTMLElement>('[data-clear]')!;
 const none = root.querySelector<HTMLElement>('[data-none]')!;
 const sheet = root.querySelector<HTMLDialogElement>('[data-filter-sheet]')!;
 
-type Group = 'platform' | 'type' | 'genre' | 'feature' | 'collection';
-const GROUPS: Group[] = ['platform', 'type', 'genre', 'feature', 'collection'];
+type Group = 'platform' | 'type' | 'genre' | 'feature' | 'collection' | 'developer';
+const GROUPS: Group[] = ['platform', 'type', 'genre', 'feature', 'collection', 'developer'];
 const picked = Object.fromEntries(GROUPS.map((g) => [g, new Set<string>()])) as Record<Group, Set<string>>;
 let sort = 'last';
 
@@ -104,6 +106,37 @@ root.querySelector('[data-filter-open]')!.addEventListener('click', () => {
 });
 sheet.addEventListener('close', () => root.querySelector('[data-filter-home]')!.append(filters));
 matchMedia('(min-width: 900px)').addEventListener('change', () => sheet.close());
+
+// Developers: the list slides out under the search field, as long as the window allows.
+const devs = filters.querySelector<HTMLElement>('[data-dev-filter]')!;
+const devSearch = devs.querySelector<HTMLInputElement>('[data-dev-search]')!;
+const devList = devs.querySelector<HTMLElement>('[data-dev-list]')!;
+const devButtons = [...devList.querySelectorAll<HTMLElement>('[data-group]')];
+function searchDevs() {
+  const wanted = plain(devSearch.value.trim());
+  for (const b of devButtons) b.hidden = !b.dataset.find!.includes(wanted);
+  devList.querySelector<HTMLElement>('[data-dev-none]')!.hidden = devButtons.some((b) => !b.hidden);
+}
+function openDevs(open: boolean) {
+  if (open) devList.style.setProperty('--room-below', `${innerHeight - devSearch.getBoundingClientRect().bottom - 24}px`);
+  else {
+    devSearch.value = '';
+    searchDevs();
+  }
+  devs.classList.toggle('open', open);
+}
+devs.addEventListener('focusin', () => !devs.classList.contains('open') && openDevs(true));
+devs.addEventListener('focusout', (e) => !devs.contains(e.relatedTarget as Node) && openDevs(false));
+devSearch.addEventListener('click', () => openDevs(true));
+devSearch.addEventListener('input', searchDevs);
+// Picking a name keeps the field focused, so the list stays open.
+devList.addEventListener('mousedown', (e) => devs.classList.contains('open') && e.preventDefault());
+devs.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !devs.classList.contains('open')) return;
+  e.preventDefault();
+  devSearch.focus();
+  openDevs(false);
+});
 
 restore();
 apply(false);

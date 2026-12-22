@@ -1,6 +1,6 @@
 # OpiKula Store
 
-Osobní obchod s mými aplikacemi a hrami: **https://store.opikula.dev**
+Osobní obchod s mými aplikacemi a hrami a s pracemi kamarádů: **https://store.opikula.dev**
 
 Web je statický. Každá aplikace má vlastní složku a web se přestaví po každém pushi do `main`. Data z GitHub API se nečtou, takže novou verzi je potřeba přidat ručně.
 
@@ -28,7 +28,8 @@ Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplika
 | pole | význam |
 | --- | --- |
 | `name` | název |
-| `type` | `app` nebo `game` |
+| `type` | `app`, `game`, `tool` (nástroj) nebo `mod` |
+| `developers` | kdo to udělal, klíče z [`src/data/developers.ts`](src/data/developers.ts); když pole chybí, je to `opikula` |
 | `color` | barva, která kolem aplikace svítí, například `'#19d3ae'` |
 | `tagline` | jedna věta, anglicky a česky |
 | `highlights` | přesně tři krátká hesla na plakát, anglicky a česky |
@@ -36,6 +37,10 @@ Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplika
 | `fromSource` | systémy, pro které se aplikace sestavuje ze zdrojového kódu |
 | `stage` | místo na 3D jevišti, 1 až 6; každé číslo jen jednou |
 | `repo` | odkaz na repozitář |
+
+## Nový vývojář
+
+Profilovku ulož do `src/assets/developers/` a přidej řádek do [`src/data/developers.ts`](src/data/developers.ts). U aplikací, které nejsou moje, se jméno s fotkou ukáže samo a vede na GitHub.
 
 ## Nová verze
 
@@ -55,7 +60,8 @@ versions:
         - Co je nového
 ```
 
-- `platform` je `windows`, `android`, `linux`, `macos` nebo `ios`.
+- `platform` je `windows`, `android`, `linux`, `macos`, `ios`, `web` nebo `node`.
+- `url` může vést i na stránku (web, npm, Nexus Mods). Tlačítko pak místo stažení nabídne její otevření.
 - Číslo verze piš do uvozovek. U bety přidej `prerelease: true`.
 - Soubory nahraj do GitHub Releases a vlož přímý odkaz. Do webu se nevejdou, GitHub povolí nejvýš 100 MB na soubor.
 - Tag na GitHubu má být ve tvaru `v1.2.0`, používá se pro odkazy na zdrojový kód.

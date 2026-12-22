@@ -9,18 +9,24 @@ export const PLATFORM_LABELS = {
   linux: { en: 'Linux', cs: 'Linux' },
   macos: { en: 'macOS', cs: 'macOS' },
   ios: { en: 'iOS', cs: 'iOS' },
+  web: { en: 'Web', cs: 'Web' },
+  node: { en: 'Node.js', cs: 'Node.js' },
 } satisfies Record<string, Label>;
 
 export const TYPES = {
   app: { en: 'App', cs: 'Aplikace' },
   game: { en: 'Game', cs: 'Hra' },
+  tool: { en: 'Tool', cs: 'Nástroj' },
+  mod: { en: 'Game mod', cs: 'Mod do hry' },
 } satisfies Record<string, Label>;
 
 export const GENRES = {
   communication: { en: 'Communication', cs: 'Komunikace' },
+  development: { en: 'For developers', cs: 'Pro vývojáře' },
   finance: { en: 'Finance and sales', cs: 'Finance a prodej' },
   gaming: { en: 'Game servers', cs: 'Herní servery' },
   media: { en: 'Music and photos', cs: 'Hudba a fotky' },
+  mods: { en: 'Mods and extras', cs: 'Mody a doplňky' },
   productivity: { en: 'Productivity', cs: 'Organizace' },
   security: { en: 'Security', cs: 'Zabezpečení' },
   shopping: { en: 'Shopping', cs: 'Nakupování' },
@@ -52,6 +58,14 @@ export const COLLECTIONS = {
     text: {
       en: 'Who paid, who owes and what is left in stock.',
       cs: 'Kdo zaplatil, kdo dluží a co zbývá na skladě.',
+    },
+  },
+  'my-summer-car': {
+    en: 'My Summer Car and My Winter Car',
+    cs: 'My Summer Car a My Winter Car',
+    text: {
+      en: 'Mods, tools and patch notes for both games.',
+      cs: 'Mody, nástroje a seznam změn pro obě hry.',
     },
   },
   players: {

@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import AppCard from './AppCard.astro';
 import Icon from './Icon.astro';
 import type { StoreApp } from '../lib/apps';
 import { COLLECTIONS, FEATURES, GENRES, PLATFORM_LABELS, TYPES, keys } from '../data/taxonomy';
+import { DEVELOPERS } from '../data/developers';
+import { plain } from '../lib/format';
 import { useT } from '../i18n/ui';
 import type { Lang } from '../site';
 
@@ -13,13 +16,16 @@ interface Props {
 const { apps, lang } = Astro.props;
 const t = useT(lang);
 
-const groups = [
+const groups = ([
   { key: 'platform', items: keys(PLATFORM_LABELS).map((k) => ({ k, label: PLATFORM_LABELS[k][lang], n: apps.filter((a) => a.platforms.includes(k)).length })) },
   { key: 'type', items: keys(TYPES).map((k) => ({ k, label: TYPES[k][lang], n: apps.filter((a) => a.type === k).length })) },
   { key: 'genre', items: keys(GENRES).map((k) => ({ k, label: GENRES[k][lang], n: apps.filter((a) => a.genres.includes(k)).length })) },
   { key: 'feature', items: keys(FEATURES).map((k) => ({ k, label: FEATURES[k][lang], n: apps.filter((a) => a.features.includes(k)).length })) },
   { key: 'collection', items: keys(COLLECTIONS).map((k) => ({ k, label: COLLECTIONS[k][lang], n: apps.filter((a) => a.collections.includes(k)).length })) },
-] as const;
+] as const).map((g) => ({ key: g.key, items: g.items.filter((item) => item.n > 0) }));
+const developers = keys(DEVELOPERS)
+  .map((k) => ({ k, ...DEVELOPERS[k], n: apps.filter((a) => a.developers.includes(k)).length }))
+  .filter((d) => d.n > 0);
 ---
 
 <section class="catalog" id="apps" data-catalog>
@@ -32,10 +38,10 @@ const groups = [
     <div class="filters" data-filters>
       {
         groups.map((g) => (
-          <fieldset class:list={[g.items.length > 5 && 'wide']}>
+          <fieldset class:list={[g.items.length > 6 && 'wide']}>
             <legend>{t(`filter.${g.key}`)}</legend>
             {g.items.map((item) => (
-              <button type="button" data-group={g.key} data-value={item.k} aria-pressed="false" disabled={item.n === 0}>
+              <button type="button" data-group={g.key} data-value={item.k} aria-pressed="false">
                 {item.label}
                 <span data-count>{item.n}</span>
               </button>
@@ -43,6 +49,20 @@ const groups = [
           </fieldset>
         ))
       }
+      <fieldset class="dev-filter" data-dev-filter>
+        <legend>{t('filter.developer')}</legend>
+        <input type="search" data-dev-search placeholder={t('filter.developerSearch')} aria-label={t('filter.developerSearch')} autocomplete="off" spellcheck="false" />
+        <div class="dev-list" data-dev-list>
+          {developers.map((d) => (
+            <button type="button" data-group="developer" data-value={d.k} data-find={plain(d.name)} aria-pressed="false">
+              <Image src={d.picture} alt="" width={28} height={28} densities={[1, 2]} loading="lazy" />
+              {d.name}
+              <span data-count>{d.n}</span>
+            </button>
+          ))}
+          <p data-dev-none hidden>{t('filter.developerNone')}</p>
+        </div>
+      </fieldset>
     </div>
   </div>
 

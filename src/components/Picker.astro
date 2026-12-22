@@ -1,6 +1,7 @@
 ---
 // What phones get instead of the 3D stage: one app in a frame and a button that picks a random one.
 import { Image } from 'astro:assets';
+import Developers from './Developers.astro';
 import DownloadButton from './DownloadButton.astro';
 import Icon from './Icon.astro';
 import type { StoreApp } from '../lib/apps';
@@ -23,6 +24,7 @@ const t = useT(lang);
           <Image class="pick-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" />
           <h2>{app.name}</h2>
           <p>{app.tagline[lang]}</p>
+          <Developers app={app} />
           <div>
             <DownloadButton app={app} lang={lang} short />
             <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>

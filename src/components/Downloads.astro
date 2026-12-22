@@ -1,6 +1,6 @@
 ---
 import QRCode from 'qrcode';
-import { newestFiles, type StoreApp } from '../lib/apps';
+import { isPage, newestFiles, pageLabel, type StoreApp } from '../lib/apps';
 import { PLATFORM_LABELS } from '../data/taxonomy';
 import { formatSize } from '../lib/format';
 import { useT } from '../i18n/ui';
@@ -22,12 +22,17 @@ const rows = app.platforms.map((p) => {
       prerelease: v.prerelease,
       files: v.files
         .filter((f) => f.platform === p)
-        .map((f) => ({ url: f.url, zip: isZip(f.url), size: f.sizeMB ? formatSize(f.sizeMB, lang) : '' })),
+        .map((f, i) => ({
+          url: f.url,
+          label: t(isPage(f.url) ? pageLabel(f.url) : i && isZip(f.url) ? 'app.zip' : 'app.download'),
+          size: f.sizeMB ? formatSize(f.sizeMB, lang) : '',
+        })),
     }))
     .filter((v) => v.files.length);
   return { p, versions, chosen: versions.find((v) => v.version === newest[p]?.version) };
 });
 const tag = `v${app.latest.version}`;
+const hasExe = app.versions.some((v) => v.files.some((f) => /\.(exe|msi)$/i.test(f.url)));
 const apk = newest.android?.url;
 const qr = apk && (await QRCode.toString(apk, { type: 'svg', margin: 2, errorCorrectionLevel: 'L', color: { dark: '#0b0b0c', light: '#ffffff' } }));
 ---
@@ -50,10 +55,10 @@ const qr = apk && (await QRCode.toString(apk, { type: 'svg', margin: 2, errorCor
                     </option>
                   ))}
                 </select>
-                <div class="dl-files" data-files data-label={t('app.download')} data-zip={t('app.zip')}>
+                <div class="dl-files" data-files>
                   {chosen.files.map((f, i) => (
                     <a class:list={['btn', i ? 'btn-quiet' : 'btn-main']} href={f.url} data-platform={p}>
-                      {i && f.zip ? t('app.zip') : t('app.download')}
+                      {f.label}
                       <small>{f.size}</small>
                     </a>
                   ))}
@@ -72,7 +77,7 @@ const qr = apk && (await QRCode.toString(apk, { type: 'svg', margin: 2, errorCor
         ))
       }
       <p class="dl-help">
-        {newest.windows && <button type="button" class="link-btn" data-guide-open="windows">{t('app.howto')}: Windows</button>}
+        {hasExe && <button type="button" class="link-btn" data-guide-open="windows">{t('app.howto')}: Windows</button>}
         {newest.android && <button type="button" class="link-btn" data-guide-open="android">{t('app.howto')}: Android</button>}
         {app.repo && <a href={app.repo}>{t('app.repo')}</a>}
       </p>

@@ -1,7 +1,7 @@
 ---
 // Points at the downloads on the app's page; scripts/download.ts swaps in the file for the visitor's system.
 import Icon from './Icon.astro';
-import { newestFiles, type StoreApp } from '../lib/apps';
+import { isPage, newestFiles, pageLabel, type StoreApp } from '../lib/apps';
 import { PLATFORM_LABELS } from '../data/taxonomy';
 import { useT } from '../i18n/ui';
 import { formatSize } from '../lib/format';
@@ -16,27 +16,32 @@ interface Props {
 }
 const { app, lang, round = false, short = false } = Astro.props;
 const t = useT(lang);
+const newest = newestFiles(app);
 const files = Object.fromEntries(
-  Object.entries(newestFiles(app)).map(([p, f]) => [
+  Object.entries(newest).map(([p, f]) => [
     p,
     {
       url: f.url,
-      label: t('app.downloadFor', { platform: PLATFORM_LABELS[p as keyof typeof PLATFORM_LABELS][lang] }),
+      page: isPage(f.url),
+      label: isPage(f.url) ? t(pageLabel(f.url)) : t('app.downloadFor', { platform: PLATFORM_LABELS[p as keyof typeof PLATFORM_LABELS][lang] }),
       size: f.sizeMB ? formatSize(f.sizeMB, lang) : '',
     },
   ]),
 );
+// A website or a package works on any system, so it needs no script to find the right file.
+const anywhere = newest.web?.url ?? newest.node?.url;
+const text = anywhere ? t(short ? 'app.open' : pageLabel(anywhere)) : t('app.download');
 ---
 
 <a
   class:list={['get', round ? 'get-round' : 'btn btn-main']}
-  href={`${localePath(lang, `/app/${app.slug}/`)}#download`}
+  href={anywhere ?? `${localePath(lang, `/app/${app.slug}/`)}#download`}
   data-get={JSON.stringify(files)}
-  aria-label={round ? t('app.downloadName', { name: app.name }) : undefined}
-  title={round ? t('app.download') : undefined}
+  aria-label={round ? (anywhere ? `${text}: ${app.name}` : t('app.downloadName', { name: app.name })) : undefined}
+  title={round ? text : undefined}
 >
-  <Icon name="download" size={round ? 22 : 20} />
-  {short && <span>{t('app.download')}</span>}
-  {!round && !short && <span data-get-label>{t('app.download')}</span>}
+  <Icon name={anywhere ? 'right' : 'download'} size={round ? 22 : 20} />
+  {short && <span>{text}</span>}
+  {!round && !short && <span data-get-label>{text}</span>}
   {!round && !short && <small data-get-size />}
 </a>

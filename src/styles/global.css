@@ -285,6 +285,44 @@ button {
   color: var(--soft);
 }
 
+/* Who made it */
+.devs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.1);
+  font: 500 0.9rem/1.3 var(--sans);
+  text-decoration: none;
+}
+.dev:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.dev img,
+.dev-list img {
+  border-radius: 50%;
+}
+.card .devs {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin-top: 10px;
+  pointer-events: auto;
+}
+.pick .devs {
+  justify-content: center;
+  margin: -8px 0 20px;
+}
+.app-head .devs {
+  margin: -4px 0 20px;
+}
+
 /* Posters: what a card shows when an app has no screenshots */
 .poster {
   position: relative;
@@ -795,7 +833,7 @@ button {
 }
 .filters {
   display: grid;
-  grid-template-columns: repeat(5, auto);
+  grid-template-columns: repeat(6, auto);
   justify-content: space-between;
   gap: 32px clamp(24px, 4vw, 72px);
 }
@@ -844,6 +882,60 @@ button {
 }
 .filters .wide button {
   break-inside: avoid;
+}
+.dev-filter {
+  position: relative;
+  align-self: start;
+  width: 200px;
+}
+.dev-filter input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+}
+.dev-filter input::placeholder {
+  color: var(--soft);
+}
+.filters .dev-list button {
+  align-items: center;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 10px;
+}
+.dev-list button span {
+  margin-left: auto;
+}
+.dev-list p {
+  padding: 8px;
+  color: var(--soft);
+}
+/* Closed, it only shows who is picked */
+.dev-filter:not(.open) .dev-list :is(p, button[aria-pressed='false']) {
+  display: none;
+}
+.open .dev-list {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: 45;
+  max-height: clamp(150px, var(--room-below), 420px);
+  margin-top: 6px;
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+}
+.open .dev-list button:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+/* In the sheet on phones it opens in place, the sheet scrolls */
+.filter-sheet .open .dev-list {
+  position: static;
+  max-height: 260px;
+  box-shadow: none;
 }
 .catalog-bar {
   display: flex;

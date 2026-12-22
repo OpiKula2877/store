@@ -1,0 +1,16 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-05-28
+    files:
+      - { platform: node, url: https://www.npmjs.com/package/strava-cz-api }
+    notes:
+      en: |
+        - Complete TypeScript rewrite of the original Python library
+        - Signing in, the menu, orders and user details
+        - Public data without signing in: the list of canteens and their menus
+        - ESM and CommonJS in one package
+      cs: |
+        - Kompletní přepis původní Python knihovny do TypeScriptu
+        - Přihlášení, jídelníček, objednávky a informace o uživateli
+        - Veřejná data bez přihlášení: seznam jídelen a jejich jídelníčky
+        - ESM i CommonJS v jednom balíčku
