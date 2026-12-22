@@ -40,7 +40,7 @@ document.addEventListener('click', (e) => {
     try {
       sessionStorage.setItem('last-app', app.dataset.slug!);
     } catch {}
-    const icon = app.querySelector<HTMLElement>('.card-icon, .slide.on .fan-icon');
+    const icon = app.querySelector<HTMLElement>('.card-icon, .pick-icon, .slide.on .fan-icon');
     if (icon && !document.querySelector('[data-app-icon]')) {
       icon.style.viewTransitionName = 'app-icon';
       setTimeout(() => (icon.style.viewTransitionName = ''), 1500);

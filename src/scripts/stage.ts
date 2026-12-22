@@ -1,4 +1,5 @@
 import { calm } from './motion';
+import { pickRandom } from './picker';
 import { onSwipe } from './swipe';
 
 const stage = document.querySelector<HTMLElement>('[data-stage]')!;
@@ -95,5 +96,5 @@ if (matchMedia('(hover: hover)').matches) {
 
 if (new URLSearchParams(location.search).has('surprise')) {
   history.replaceState(null, '', location.pathname);
-  setTimeout(surprise, 500);
+  setTimeout(matchMedia('(max-width: 720px)').matches ? pickRandom : surprise, 500);
 }

@@ -3,15 +3,18 @@ import { Image } from 'astro:assets';
 import DownloadButton from './DownloadButton.astro';
 import Icon from './Icon.astro';
 import Panels from './Panels.astro';
+import Picker from './Picker.astro';
 import type { StoreApp } from '../lib/apps';
 import { useT } from '../i18n/ui';
 import { localePath, type Lang } from '../site';
 
 interface Props {
   apps: StoreApp[];
+  /** The other apps. On phones the random button can pick them too. */
+  others: StoreApp[];
   lang: Lang;
 }
-const { apps, lang } = Astro.props;
+const { apps, others, lang } = Astro.props;
 const t = useT(lang);
 const n = apps.length;
 const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
@@ -34,8 +37,8 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
         >
           <h2 class="slide-name" style={`--len:${Math.max(7, app.name.length)}`}>{app.name}</h2>
           <div class="fan" data-fan>
-            <Panels app={app} lang={lang} max={3} sizes="(max-width: 720px) 80vw, 620px" eager={i === 0} />
-            <Image class="fan-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading={i === 0 ? 'eager' : 'lazy'} draggable="false" />
+            <Panels app={app} lang={lang} max={3} sizes="620px" />
+            <Image class="fan-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" draggable="false" />
           </div>
           <div class="slide-foot">
             <p>{app.tagline[lang]}</p>
@@ -54,7 +57,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
       {
         apps.map((app, i) => (
           <button type="button" data-go={i} aria-label={t('stage.show', { name: app.name })} aria-current={i === 0 ? 'true' : undefined} style={`--app:${app.color}`}>
-            <Image src={app.icon} alt="" width={38} height={38} densities={[1, 2]} loading="eager" />
+            <Image src={app.icon} alt="" width={38} height={38} densities={[1, 2]} loading="lazy" />
           </button>
         ))
       }
@@ -62,6 +65,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
     <button type="button" class="icon-btn" data-next aria-label={t('stage.next')}><Icon name="right" /></button>
     <button type="button" class="btn btn-quiet surprise" data-surprise><Icon name="dice" />{t('stage.surprise')}</button>
   </div>
+  <Picker apps={[...apps, ...others]} lang={lang} />
 </section>
 
 <script>

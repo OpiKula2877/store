@@ -11,8 +11,10 @@ interface Props {
   app: StoreApp;
   lang: Lang;
   round?: boolean;
+  /** Always says just "Download", without the system and size. */
+  short?: boolean;
 }
-const { app, lang, round = false } = Astro.props;
+const { app, lang, round = false, short = false } = Astro.props;
 const t = useT(lang);
 const files = Object.fromEntries(
   Object.entries(newestFiles(app)).map(([p, f]) => [
@@ -34,6 +36,7 @@ const files = Object.fromEntries(
   title={round ? t('app.download') : undefined}
 >
   <Icon name="download" size={round ? 22 : 20} />
-  {!round && <span data-get-label>{t('app.download')}</span>}
-  {!round && <small data-get-size />}
+  {short && <span>{t('app.download')}</span>}
+  {!round && !short && <span data-get-label>{t('app.download')}</span>}
+  {!round && !short && <small data-get-size />}
 </a>

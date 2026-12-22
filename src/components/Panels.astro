@@ -11,9 +11,8 @@ interface Props {
   max?: number;
   /** Width the first panel is shown at, for picking the image file. */
   sizes: string;
-  eager?: boolean;
 }
-const { app, lang, max = 5, sizes, eager = false } = Astro.props;
+const { app, lang, max = 5, sizes } = Astro.props;
 const shots = app.shots.slice(0, max);
 const posters = (['icon', 'words', 'facts'] satisfies PosterKind[]).slice(Math.min(3, shots.length));
 ---
@@ -27,7 +26,7 @@ const posters = (['icon', 'words', 'facts'] satisfies PosterKind[]).slice(Math.m
         widths={app.portrait ? [270, 540] : [480, 800, 1200]}
         sizes={sizes}
         quality={82}
-        loading={eager && i < 3 ? 'eager' : 'lazy'}
+        loading="lazy"
         draggable="false"
       />
     </div>

@@ -1,0 +1,40 @@
+---
+// What phones get instead of the 3D stage: one app in a frame and a button that picks a random one.
+import { Image } from 'astro:assets';
+import DownloadButton from './DownloadButton.astro';
+import Icon from './Icon.astro';
+import type { StoreApp } from '../lib/apps';
+import { useT } from '../i18n/ui';
+import { localePath, type Lang } from '../site';
+
+interface Props {
+  apps: StoreApp[];
+  lang: Lang;
+}
+const { apps, lang } = Astro.props;
+const t = useT(lang);
+---
+
+<div class="picker" data-picker>
+  <div class="picks">
+    {
+      apps.map((app, i) => (
+        <article class:list={['pick', i === 0 && 'on']} style={`--app:${app.color}`} data-pick data-slug={app.slug} data-color={app.color}>
+          <Image class="pick-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" />
+          <h2>{app.name}</h2>
+          <p>{app.tagline[lang]}</p>
+          <div>
+            <DownloadButton app={app} lang={lang} short />
+            <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <button type="button" class="btn btn-quiet pick-button" data-pick-random><Icon name="dice" />{t('stage.surprise')}</button>
+  <p class="sr-only" role="status" data-pick-status></p>
+</div>
+
+<script>
+  import '../scripts/picker';
+</script>

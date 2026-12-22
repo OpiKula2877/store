@@ -31,7 +31,7 @@ const jsonLd = {
 ---
 
 <Base lang={lang} title={SITE.name} description={t('home.metaDescription')} path="/" color={featured[0].color} jsonLd={jsonLd}>
-  <Stage apps={featured} lang={lang} />
+  <Stage apps={featured} others={apps.filter((a) => !a.stage)} lang={lang} />
   <Catalog apps={apps} lang={lang} />
   <section class="shelves">
     <h2>{t('collection.title')}</h2>

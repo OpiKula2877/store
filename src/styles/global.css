@@ -719,6 +719,69 @@ button {
   }
 }
 
+/* The stage on phones: no 3D and no blur, only one app at a time */
+.picker {
+  display: none;
+}
+.picks {
+  display: grid;
+}
+.pick {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 16px 20px;
+  border: 2px solid var(--app);
+  border-radius: 26px;
+  background: color-mix(in oklab, var(--app) 16%, #121214);
+  text-align: center;
+  visibility: hidden;
+}
+.pick.on {
+  visibility: visible;
+}
+.pick-icon {
+  border-radius: 25%;
+}
+.pick h2 {
+  margin-top: 16px;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.pick p {
+  margin: 6px 0 20px;
+  line-height: 1.4;
+}
+.pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+}
+.pick .btn {
+  flex: 1 0 auto;
+  padding: 0 16px;
+}
+.rolling .pick > div {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.pick-button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+}
+
 /* Catalogue */
 .catalog,
 .shelves,
@@ -1440,8 +1503,7 @@ dialog::backdrop {
 @media (max-width: 720px) {
   .brand span,
   .top-search span,
-  .top-search kbd,
-  .surprise {
+  .top-search kbd {
     font-size: 0;
   }
   .brand span,
@@ -1454,29 +1516,37 @@ dialog::backdrop {
     justify-content: center;
     padding: 0;
   }
+  /* Recolouring the page step by step and blurring are what makes phones stutter. */
+  html {
+    transition: none;
+  }
+  dialog::backdrop {
+    backdrop-filter: none;
+  }
   .stage {
-    height: clamp(620px, calc(100svh - 72px), 760px);
+    height: auto;
+    padding-bottom: 0;
   }
-  .slide {
-    --free: calc(100cqh - 222px);
-    --h: min(var(--free) * 0.67, 48vw, 300px);
+  .stage::before {
+    background: radial-gradient(90% 60% at 50% 0, color-mix(in oklab, var(--room) 34%, transparent), transparent);
+    mask-image: none;
   }
-  .slide-tall {
-    --h: min(var(--free) * 0.7, 340px);
-  }
-  .fan-icon {
-    left: -10px;
-  }
-  .stage-bar > .icon-btn {
+  .stage-floor,
+  .slides,
+  .stage-bar {
     display: none;
   }
-  .stage-dots button {
-    padding: 4px;
+  .picker {
+    display: block;
+    width: min(100%, 480px);
+    margin: 0 auto;
+    padding: 18px var(--gutter) 0;
   }
-  .surprise {
-    margin-left: 0;
-    padding: 0 14px;
-    gap: 0;
+  .deck .panel {
+    filter: none;
+    transition:
+      transform 0.4s var(--out),
+      opacity 0.3s;
   }
   .sorts button {
     padding: 0 11px;
