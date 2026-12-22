@@ -1,0 +1,20 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-12-22
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Fetch/releases/download/v1.0.0/Fetch-1.0.0.apk, sizeMB: 65.7 }
+    notes:
+      en: |
+        The first release of Fetch.
+
+        - End-to-end encrypted chats and groups
+        - Servers hosted on your own phone, with text, voice, forum and private rooms
+        - Voice calls, video calls and screen sharing from phone to phone
+        - Bots built without code, profile effects and server themes
+      cs: |
+        První vydání aplikace Fetch.
+
+        - Koncově šifrované chaty a skupiny
+        - Servery přímo na tvém telefonu, s textovými, hlasovými, diskusními a soukromými místnostmi
+        - Hovory, videohovory a sdílení obrazovky z telefonu do telefonu
+        - Boti bez programování, efekty profilu a motivy serverů
