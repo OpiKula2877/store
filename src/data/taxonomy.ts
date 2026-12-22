@@ -64,8 +64,8 @@ export const COLLECTIONS = {
     en: 'My Summer Car and My Winter Car',
     cs: 'My Summer Car a My Winter Car',
     text: {
-      en: 'Mods, tools and patch notes for both games.',
-      cs: 'Mody, nástroje a seznam změn pro obě hry.',
+      en: 'Mods and tools for both games.',
+      cs: 'Mody a nástroje pro obě hry.',
     },
   },
   players: {

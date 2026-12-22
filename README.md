@@ -35,7 +35,7 @@ Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplika
 | `highlights` | přesně tři krátká hesla na plakát, anglicky a česky |
 | `genres`, `features`, `collections` | seznamy, možné hodnoty jsou v [`src/data/taxonomy.ts`](src/data/taxonomy.ts) |
 | `fromSource` | systémy, pro které se aplikace sestavuje ze zdrojového kódu |
-| `stage` | místo na 3D jevišti, 1 až 6; každé číslo jen jednou |
+| `stage` | pořadí na začátku jeviště, 1 až 6, každé číslo jen jednou; ostatní aplikace jdou za nimi od naposledy aktualizované |
 | `repo` | odkaz na repozitář |
 
 ## Nový vývojář

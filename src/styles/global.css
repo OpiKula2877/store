@@ -618,6 +618,9 @@ button {
   filter: none;
   pointer-events: auto;
 }
+.slide.far {
+  visibility: hidden;
+}
 .dragging .slide,
 .dragging .fan {
   transition: none;
@@ -711,6 +714,7 @@ button {
 .slide-foot > div {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 10px;
 }
@@ -723,9 +727,13 @@ button {
 }
 .stage-dots {
   display: flex;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
   gap: 4px;
 }
 .stage-dots button {
+  flex: none;
   padding: 5px;
   border: 0;
   border-radius: 15px;

@@ -23,4 +23,4 @@ My Winter Car is held back by the processor, because most of its logic runs in P
 
 **This is a beta that changes a core game file. Back up your save first**, it is in `%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car`.
 
-It needs [MSCLoader](/app/mscloader/). Unpack the whole zip into one folder, close the game, run the installer and press Install. Run it again after every game update.
+It needs [MSCLoader](https://github.com/piotrulos/MSCModLoader/releases/latest). Unpack the whole zip into one folder, close the game, run the installer and press Install. Run it again after every game update.

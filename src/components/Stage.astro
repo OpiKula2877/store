@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Developers from './Developers.astro';
 import DownloadButton from './DownloadButton.astro';
 import Icon from './Icon.astro';
 import Panels from './Panels.astro';
@@ -10,11 +11,9 @@ import { localePath, type Lang } from '../site';
 
 interface Props {
   apps: StoreApp[];
-  /** The other apps. On phones the random button can pick them too. */
-  others: StoreApp[];
   lang: Lang;
 }
-const { apps, others, lang } = Astro.props;
+const { apps, lang } = Astro.props;
 const t = useT(lang);
 const n = apps.length;
 const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
@@ -27,7 +26,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
     {
       apps.map((app, i) => (
         <article
-          class:list={['slide', app.portrait && 'slide-tall', i === 0 && 'on']}
+          class:list={['slide', app.portrait && 'slide-tall', i === 0 && 'on', Math.abs(offset(i)) > 2 && 'far']}
           style={`--app:${app.color};--ink:${app.ink};--o:${offset(i)};--a:${Math.abs(offset(i))}`}
           data-slide
           data-slug={app.slug}
@@ -45,6 +44,7 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
             <div>
               <DownloadButton app={app} lang={lang} />
               <a class="btn btn-quiet" href={localePath(lang, `/app/${app.slug}/`)}>{t('app.details')}</a>
+              <Developers app={app} />
             </div>
           </div>
         </article>
@@ -52,20 +52,20 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
     }
   </div>
   <div class="stage-bar">
-    <button type="button" class="icon-btn" data-prev aria-label={t('stage.prev')}><Icon name="left" /></button>
-    <div class="stage-dots">
+    <button type="button" class="icon-btn" data-prev aria-label={t('stage.prev')} data-page-label={t('stage.prevPage')}><Icon name="left" /></button>
+    <div class="stage-dots" data-dots>
       {
         apps.map((app, i) => (
-          <button type="button" data-go={i} aria-label={t('stage.show', { name: app.name })} aria-current={i === 0 ? 'true' : undefined} style={`--app:${app.color}`}>
+          <button type="button" data-go={i} title={app.name} aria-label={t('stage.show', { name: app.name })} aria-current={i === 0 ? 'true' : undefined} style={`--app:${app.color}`}>
             <Image src={app.icon} alt="" width={38} height={38} densities={[1, 2]} loading="lazy" />
           </button>
         ))
       }
     </div>
-    <button type="button" class="icon-btn" data-next aria-label={t('stage.next')}><Icon name="right" /></button>
+    <button type="button" class="icon-btn" data-next aria-label={t('stage.next')} data-page-label={t('stage.nextPage')}><Icon name="right" /></button>
     <button type="button" class="btn btn-quiet surprise" data-surprise><Icon name="dice" />{t('stage.surprise')}</button>
   </div>
-  <Picker apps={[...apps, ...others]} lang={lang} />
+  <Picker apps={apps} lang={lang} />
 </section>
 
 <script>

@@ -38,7 +38,7 @@ highlights: # tři krátká hesla na plakát, když chybí screenshoty
 genres: [tools]
 features: []
 collections: []
-# stage: 1 # místo na 3D jevišti, 1 až 6
+# stage: 1 # pořadí na začátku jeviště, 1 až 6
 repo: https://github.com/OpiKula2877/${name.replace(/\s+/g, '-')}
 ---
 

@@ -6,4 +6,4 @@ My Winter Car brzdí procesor, protože většina logiky hry běží v PlayMaker
 
 **Je to beta, která mění základní soubor hry. Nejdřív si zazálohuj uloženou hru**, najdeš ji v `%USERPROFILE%\AppData\LocalLow\Amistech\My Winter Car`.
 
-Potřebuješ k tomu [MSCLoader](/cs/app/mscloader/). Celý zip rozbal do jedné složky, zavři hru, spusť instalátor a klikni na Install. Po každé aktualizaci hry ho spusť znovu.
+Potřebuješ k tomu [MSCLoader](https://github.com/piotrulos/MSCModLoader/releases/latest). Celý zip rozbal do jedné složky, zavři hru, spusť instalátor a klikni na Install. Po každé aktualizaci hry ho spusť znovu.

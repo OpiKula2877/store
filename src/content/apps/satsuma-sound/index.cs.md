@@ -3,4 +3,4 @@ Mod do My Summer Car, který změní zvuk výfuku Satsumy. Na Nexus Mods se jmen
 - Můžeš použít vlastní zvuky, zapneš je v nastavení modu
 - Výška zvuku se nastavuje zvlášť pro přidání a ubrání plynu
 
-Potřebuješ k němu [MSCLoader](/cs/app/mscloader/). Stahuje se z Nexus Mods, kde musíš mít účet.
+Potřebuješ k němu [MSCLoader](https://github.com/piotrulos/MSCModLoader/releases/latest). Stahuje se z Nexus Mods, kde musíš mít účet.

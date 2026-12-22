@@ -84,7 +84,8 @@ let cache: Promise<StoreApp[]> | undefined;
 /** All apps, most recently updated first. */
 export const getApps = () => (import.meta.env.DEV ? load() : (cache ??= load()));
 
-export const stageApps = (apps: StoreApp[]) => apps.filter((a) => a.stage).sort((a, b) => a.stage! - b.stage!);
+/** Every app, the ones with a place on the stage first. */
+export const stageApps = (apps: StoreApp[]) => apps.toSorted((a, b) => (a.stage ?? 99) - (b.stage ?? 99));
 
 /** Some versions are not a file but a page: a website, a package on npm or a mod on Nexus Mods. */
 export const isPage = (url: string) => !/\.(exe|msi|zip|apk|dmg|appimage|deb)$/i.test(url);

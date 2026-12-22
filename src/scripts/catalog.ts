@@ -1,4 +1,5 @@
 import { plain } from '../lib/format';
+import { setShown } from './shown';
 
 const root = document.querySelector<HTMLElement>('[data-catalog]')!;
 const grid = root.querySelector<HTMLElement>('[data-grid]')!;
@@ -24,9 +25,13 @@ function fits(card: HTMLElement, group: Group, set: Set<string>) {
   return group === 'feature' ? [...set].every((v) => has.includes(v)) : has.some((v) => set.has(v));
 }
 
+const passing = () => cards.filter((c) => GROUPS.every((g) => fits(c, g, picked[g])));
+
+let latest: ViewTransition | undefined;
 function apply(animate = true) {
+  setShown(GROUPS.some((g) => picked[g].size) ? passing().map((c) => c.dataset.slug!) : []);
   const update = () => {
-    const visible = cards.filter((c) => GROUPS.every((g) => fits(c, g, picked[g])));
+    const visible = passing();
     for (const c of cards) c.hidden = !visible.includes(c);
     grid.append(
       ...cards.toSorted((a, b) =>
@@ -51,7 +56,12 @@ function apply(animate = true) {
   // Cards glide to their new places.
   cards.forEach((c) => (c.style.viewTransitionName = `card-${c.dataset.slug}`));
   document.documentElement.classList.add('sorting');
-  document.startViewTransition(update).finished.finally(() => {
+  const gliding = document.startViewTransition(update);
+  latest = gliding;
+  // Another click before this one ends skips it, which is fine.
+  gliding.ready.catch(() => {});
+  gliding.finished.finally(() => {
+    if (latest !== gliding) return;
     cards.forEach((c) => (c.style.viewTransitionName = ''));
     document.documentElement.classList.remove('sorting');
   });

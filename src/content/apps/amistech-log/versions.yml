@@ -1,8 +1,0 @@
-versions:
-  - version: '0.1.0'
-    date: 2026-11-29
-    files:
-      - { platform: web, url: https://amistech-log.spagy.workers.dev/ }
-    notes:
-      en: First public version.
-      cs: První veřejná verze.

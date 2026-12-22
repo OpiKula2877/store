@@ -1,15 +1,17 @@
 import { calm } from './motion';
+import { onShown } from './shown';
 
 const picker = document.querySelector<HTMLElement>('[data-picker]')!;
-const picks = [...picker.querySelectorAll<HTMLElement>('[data-pick]')];
+const all = [...picker.querySelectorAll<HTMLElement>('[data-pick]')];
+let picks = all;
 const status = picker.querySelector<HTMLElement>('[data-pick-status]')!;
-const n = picks.length;
+let n = picks.length;
 const STEPS = 14;
 let at = 0;
 let rolling = false;
 
 function show(index: number) {
-  picks[at].classList.remove('on');
+  picker.querySelector('.pick.on')?.classList.remove('on');
   at = index % n;
   picks[at].classList.add('on');
 }
@@ -41,5 +43,16 @@ export function pickRandom() {
   };
   step();
 }
+
+onShown((slugs) => {
+  const front = picker.querySelector<HTMLElement>('.pick.on')!;
+  picks = all.filter((p) => !slugs || slugs.includes(p.dataset.slug!));
+  n = picks.length;
+  at = picks.indexOf(front);
+  if (at < 0) {
+    show(0);
+    if (!rolling) land();
+  }
+});
 
 picker.querySelector('[data-pick-random]')!.addEventListener('click', pickRandom);
