@@ -70,5 +70,3 @@ npm run dev      # http://localhost:4321
 npm run check    # kontrola typů
 npm run build    # výstup v dist/
 ```
-
-Složka `worker/` obsahuje starý Cloudflare Worker pro GitHub API. Nový web ho nepoužívá.

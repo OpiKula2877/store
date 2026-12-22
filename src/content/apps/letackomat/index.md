@@ -15,9 +15,10 @@ stage: 4
 repo: https://github.com/OpiKula2877/letackomat
 ---
 
-Letáčkomat shows discounts from Czech stores, taken from kupi.cz, in one place. Pick a day or a period, the stores and a category, and build your shopping list.
+Letáčkomat shows discounts from Czech stores, taken from kupi.cz, in one place. Pick a day or a period, the stores, a category and a subcategory, and build your shopping list.
 
-- Compare the price of a product across all stores
+- Compare the price of a product across all stores and see its price history
+- A shopping list with sections that shows the cheapest store
 - Get a Windows notification when a watched product goes on sale
 - Updates install straight from the app
 

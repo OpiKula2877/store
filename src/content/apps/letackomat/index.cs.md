@@ -1,6 +1,7 @@
-Letáčkomat ukazuje akční ceny z českých obchodů, čerpá je z kupi.cz. Vybereš den nebo období, obchody a kategorii a sestavíš si nákupní seznam.
+Letáčkomat ukazuje akční ceny z českých obchodů, čerpá je z kupi.cz. Vybereš den nebo období, obchody, kategorii a podkategorii a sestavíš si nákupní seznam.
 
-- Porovnání ceny produktu ve všech obchodech
+- Porovnání ceny produktu ve všech obchodech a historie cen
+- Nákupní seznam se sekcemi, který ukáže nejlevnější obchod
 - Oznámení ve Windows, když se hlídaný produkt dostane do slevy
 - Aktualizace přímo z aplikace
 
