@@ -1,4 +1,37 @@
 versions:
+  - version: '1.1.1'
+    date: 2026-12-23
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Fetch/releases/download/v1.1.1/Fetch-1.1.1.apk, sizeMB: 66.1 }
+    notes:
+      en: |
+        - The skull in the intro is redrawn: angry eyes, real teeth and a jaw that drops when it laughs
+        - The skull is sharper, made of clean white squares instead of grey stripes
+
+        ### Updating
+
+        In Fetch 1.1.0, use the update button in the app. Otherwise install 1.1.1 over the old version and don't uninstall that one, or your data goes with it. Make a backup first, because updating from 1.1.0 hasn't been tried yet.
+
+        ### Good to know
+
+        - This release build was started on an Android emulator, not yet on a real phone.
+        - What is known from 1.1.0 still applies.
+
+        SHA-256: `f80dffc40179780ec0df2b81a23a1120e409ea19f6d7a38dfccb569e2d215f84`
+      cs: |
+        - Překreslená lebka v úvodu: naštvané oči, opravdové zuby a čelist, která při smíchu padá
+        - Lebka je ostřejší, z čistých bílých čtverečků místo šedých pruhů
+
+        ### Aktualizace
+
+        Ve Fetchi 1.1.0 použij tlačítko aktualizace přímo v aplikaci. Jinak nainstaluj 1.1.1 přes starou verzi a tu neodinstalovávej, jinak přijdeš o data. Nejdřív si udělej zálohu, přechod z 1.1.0 ještě není vyzkoušený.
+
+        ### Dobré vědět
+
+        - Tohle sestavení bylo spuštěné na emulátoru Androidu, zatím ne na skutečném telefonu.
+        - Co je známé u verze 1.1.0, platí i tady.
+
+        SHA-256: `f80dffc40179780ec0df2b81a23a1120e409ea19f6d7a38dfccb569e2d215f84`
   - version: '1.1.0'
     date: 2026-12-22
     files:
