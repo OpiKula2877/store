@@ -4,6 +4,8 @@ Fetch je messenger pro Android bez centrálního serveru. Nepotřebuje telefonn�
 - Celý server přímo na tvém telefonu, s textovými, hlasovými a diskusními místnostmi, rolemi, anketami, vlastními emoji a samolepkami
 - Soukromé místnosti s vlastním klíčem, který dostanou jen vybraní členové
 - Hovory, videohovory a sdílení obrazovky z telefonu do telefonu
+- Efekty zpráv, třeba neviditelný inkoust, zámek na heslo nebo časová kapsle, k tomu hry, události a vlastní samolepky
+- Soubory a videa přímo z telefonu do telefonu
 - Boti bez programování, efekty profilu a motivy serverů
 
 Zprávy putují přes veřejné servery sítě Nostr, které je nedokážou přečíst. Dvacetimístný bezpečnostní kód ukáže, že nikdo neposlouchá.

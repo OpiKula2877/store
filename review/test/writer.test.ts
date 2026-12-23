@@ -67,16 +67,17 @@ test('a new app from a new author', async () => {
 
 test('an update keeps old versions and phrases', async () => {
   const me = { id: 229726063, login: 'OpiKula2877', name: 'OpiKula' };
-  const update = { slug: 'fetch', name: 'Fetch', type: 'app', icon: 'keep:icon.png', shots: ['keep:12.webp', ID(1), 'keep:1.webp'], version: { version: '1.1.0', prerelease: false, files: [{ platform: 'android', url: 'https://example.com/b.apk' }], notes: { en: 'a\nb', cs: 'c' } } };
+  const update = { slug: 'fetch', name: 'Fetch', type: 'app', icon: 'keep:icon.png', shots: ['keep:12.webp', ID(1), 'keep:1.webp'], version: { version: '99.0', prerelease: false, files: [{ platform: 'android', url: 'https://example.com/b.apk' }], notes: { en: 'a\nb', cs: 'c' } } };
   const twelve = fs.readFileSync(path.join(repo, 'src/content/apps/fetch/12.webp'));
+  const numbers = () => parse(file('content/apps/fetch/versions.yml')).versions.map((v: { version: string }) => v.version);
+  const before = numbers();
   await writeSubmission(repo, app(update, me, 'fetch'), pictures, avatar, '2026-12-24');
   assert.deepEqual(list('fetch'), ['1.webp', '2.png', '3.webp', 'icon.png', 'index.cs.md', 'index.md', 'versions.yml']);
   assert.deepEqual(fs.readFileSync(path.join(repo, 'src/content/apps/fetch/1.webp')), twelve);
   const now = current(repo, 'fetch')!;
   assert.deepEqual((now as unknown as { highlights: { cs: string[] } }).highlights.cs, ['Šifrované chaty', 'Vlastní server', 'Videohovory']);
   assert.equal(now.repo, undefined);
-  const { versions } = parse(file('content/apps/fetch/versions.yml'));
-  assert.deepEqual(versions.map((v: { version: string }) => v.version), ['1.1.0', '1.0.0']);
+  assert.deepEqual(numbers(), ['99.0', ...before]);
   assert.equal(JSON.parse(file('data/developers.json'))['octo-cat'], undefined);
 });
 

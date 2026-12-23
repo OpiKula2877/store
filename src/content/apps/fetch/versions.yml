@@ -1,4 +1,47 @@
 versions:
+  - version: '1.1.0'
+    date: 2026-12-22
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Fetch/releases/download/v1.1.0/Fetch-1.1.0.apk, sizeMB: 66.1 }
+    notes:
+      en: |
+        - Message effects: sealed with a password, bomb, invisible ink, time capsule, burns after reading, earthquake and `<NUKE>` with `<SWEEP_TIME>`
+        - Stickers you make yourself, shared chat backgrounds, games, events, search, sending later and nicknames
+        - Servers: rights for each member, an Only members mode, levels, badges, and joining with another name and key
+        - Files and videos straight from phone to phone, round video messages, voice effects and a soundboard
+        - New profile frames, a banner editor, app icons and a home screen widget
+        - Updates from inside the app, starting with the next version
+
+        ### Updating from 1.0.0
+
+        Make a backup first, because this update hasn't been tried yet. Install 1.1.0 over the old version by hand and don't uninstall it, or your data goes with it.
+
+        ### Good to know
+
+        - One-to-one chats stopped delivering between two test emulators. The cause isn't confirmed.
+        - The host and the backup host of a server should both have 1.1.0.
+        - This release build wasn't started before publishing.
+
+        SHA-256: `73335dc38b07ed2bf86a9b2bfe6ffff95de88338751a5c8fa6e6fb092d11d1e5`
+      cs: |
+        - Efekty zpráv: zamčená heslem, bomba, neviditelný inkoust, časová kapsle, shoří po přečtení, zemětřesení a `<NUKE>` s `<SWEEP_TIME>`
+        - Vlastní samolepky, společná pozadí chatu, hry, události, hledání, odeslání na později a přezdívky
+        - Servery: práva pro každého člena, režim jen pro členy, úrovně, odznaky a vstup pod jiným jménem a klíčem
+        - Soubory a videa přímo z telefonu do telefonu, kulaté videozprávy, hlasové efekty a zvuky na tlačítkách
+        - Nové rámečky profilu, úprava banneru, ikony aplikace a widget na plochu
+        - Aktualizace přímo v aplikaci, a to od příští verze
+
+        ### Přechod z 1.0.0
+
+        Nejdřív si udělej zálohu, tahle aktualizace ještě není vyzkoušená. Verzi 1.1.0 nainstaluj ručně přes tu starou a starou neodinstalovávej, jinak přijdeš o data.
+
+        ### Dobré vědět
+
+        - Mezi dvěma testovacími emulátory přestaly chodit zprávy v chatu dvou lidí. Příčina není potvrzená.
+        - Hostitel serveru i záložní hostitel by měli mít verzi 1.1.0.
+        - Tohle sestavení nebylo před vydáním spuštěné.
+
+        SHA-256: `73335dc38b07ed2bf86a9b2bfe6ffff95de88338751a5c8fa6e6fb092d11d1e5`
   - version: '1.0.0'
     date: 2026-12-22
     files:

@@ -20,6 +20,8 @@ Fetch is an Android messenger without a central server. It needs no phone number
 - A whole server hosted on your own phone, with text, voice and forum rooms, roles, polls, custom emoji and stickers
 - Private rooms with a key of their own that only the chosen members get
 - Voice calls, video calls and screen sharing from phone to phone
+- Message effects such as invisible ink, a password lock or a time capsule, plus games, events and your own stickers
+- Files and videos sent straight from phone to phone
 - Bots built without code, profile effects and server themes
 
 Messages travel through public Nostr relays, which can't read them. A 20-character safety code shows that nobody is listening in.
