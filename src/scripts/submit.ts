@@ -1,5 +1,6 @@
 import { GENRES, PLATFORM_LABELS, type Platform } from '../data/taxonomy';
 import { DATA_FILE, LIMITS, MARK, checkSubmission, slugOf, zipName, type Problem, type Submission } from '../lib/submission';
+import { plain } from '../lib/format';
 import { zip } from '../lib/zip';
 import { SITE } from '../site';
 import type { UiKey } from '../i18n/ui';
@@ -67,7 +68,6 @@ function address(app?: string) {
   history.replaceState(history.state, '', url);
 }
 
-const which = $<HTMLSelectElement>('[data-which]');
 async function start() {
   view('loading');
   const wanted = new URLSearchParams(location.search).get('app');
@@ -76,7 +76,6 @@ async function start() {
   } catch {
     return view('offline');
   }
-  which.replaceChildren(...store.toSorted((a, b) => a.name.localeCompare(b.name, lang)).map((a) => new Option(a.name, a.slug)));
   const app = store.find((a) => a.slug === wanted);
   if (app || wanted === '') openForm(app);
   else home();
@@ -84,10 +83,87 @@ async function start() {
 
 function home() {
   editing = undefined;
+  which.value = '';
+  closeList();
   address();
   view('home');
   scrollTo({ top: 0 });
 }
+
+/* ---------- Finding the app to update ---------- */
+
+const which = $<HTMLInputElement>('[data-which] input');
+const whichList = $('.which-list');
+const whichOptions = $$<HTMLAnchorElement>('[role="option"]', whichList);
+const whichClear = $('[data-which-clear]');
+let active: HTMLAnchorElement | undefined;
+
+function setActive(option?: HTMLAnchorElement) {
+  active?.removeAttribute('aria-selected');
+  active = option;
+  active?.setAttribute('aria-selected', 'true');
+  if (active) which.setAttribute('aria-activedescendant', active.id);
+  else which.removeAttribute('aria-activedescendant');
+}
+function showList() {
+  const words = plain(which.value).split(/\s+/).filter(Boolean);
+  for (const o of whichOptions) o.hidden = !words.every((w) => o.dataset.find!.includes(w));
+  const found = whichOptions.filter((o) => !o.hidden);
+  $('[data-which-empty]').hidden = found.length > 0;
+  whichClear.hidden = !which.value;
+  whichList.hidden = false;
+  whichList.scrollTop = 0;
+  which.setAttribute('aria-expanded', 'true');
+  setActive(words.length ? found[0] : undefined);
+  whichList.scrollIntoView({ block: 'nearest' });
+}
+function closeList() {
+  whichList.hidden = true;
+  whichClear.hidden = !which.value;
+  which.setAttribute('aria-expanded', 'false');
+  setActive();
+}
+function choose(option: HTMLAnchorElement) {
+  const app = store.find((a) => a.slug === option.dataset.slug);
+  if (app) openForm(app);
+}
+which.addEventListener('focus', showList);
+which.addEventListener('click', () => whichList.hidden && showList());
+which.addEventListener('input', showList);
+which.addEventListener('blur', closeList);
+which.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (whichList.hidden) showList();
+    const found = whichOptions.filter((o) => !o.hidden);
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    const from = active ? found.indexOf(active) : step > 0 ? -1 : 0;
+    setActive(found.at((from + step) % found.length));
+    active?.scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (active) choose(active);
+  } else if (e.key === 'Escape') closeList();
+});
+// Keeps the cursor in the field, so the list stays open until the click arrives.
+whichList.addEventListener('mousedown', (e) => e.preventDefault());
+whichList.addEventListener('pointermove', (e) => {
+  const option = (e.target as HTMLElement).closest<HTMLAnchorElement>('[role="option"]');
+  if (option && option !== active) setActive(option);
+});
+whichList.addEventListener('click', (e) => {
+  const option = (e.target as HTMLElement).closest<HTMLAnchorElement>('[role="option"]');
+  if (!option || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  choose(option);
+});
+whichClear.addEventListener('mousedown', (e) => e.preventDefault());
+whichClear.addEventListener('click', () => {
+  which.value = '';
+  which.focus();
+  showList();
+});
 
 /* ---------- Form ---------- */
 
@@ -494,7 +570,6 @@ form.addEventListener('submit', async (e) => {
 
 $('[data-retry]').addEventListener('click', start);
 $('[data-new]').addEventListener('click', () => openForm());
-$('[data-update]').addEventListener('click', () => openForm(store.find((a) => a.slug === which.value)));
 $('[data-back]').addEventListener('click', home);
 $('[data-edit]').addEventListener('click', () => view('form'));
 $('[data-finish]').addEventListener('click', () => {

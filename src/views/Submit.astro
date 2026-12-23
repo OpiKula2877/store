@@ -1,14 +1,20 @@
 ---
+import { Image } from 'astro:assets';
 import Finder, { type FinderChapter } from '../components/Finder.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import { FEATURE_GROUPS, GENRE_GROUPS, PLATFORM_GROUPS, TYPE_GROUPS, type Label } from '../data/taxonomy';
+import { DEVELOPERS } from '../data/developers';
+import { getApps } from '../lib/apps';
+import { plain } from '../lib/format';
 import { LIMITS } from '../lib/submission';
-import { type Lang } from '../site';
+import { localePath, type Lang } from '../site';
 import { ui, useT, type UiKey } from '../i18n/ui';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
+const apps = (await getApps()).toSorted((a, b) => a.name.localeCompare(b.name, lang));
+const makers = (app: (typeof apps)[number]) => app.developers.map((d) => DEVELOPERS[d].name).join(', ');
 
 type Groups = Record<string, Label & { items: Record<string, readonly [string, string]> }>;
 const options = (groups: Groups) =>
@@ -47,9 +53,38 @@ const inLang = (l: Lang) => t(l === 'cs' ? 'add.inCs' : 'add.inEn');
       <p class="hint">{t('add.public')}</p>
       <h2><label for="f-which">{t('add.updateTitle')}</label></h2>
       <p class="hint">{t('add.updateHint')}</p>
-      <div class="which">
-        <select id="f-which" data-which></select>
-        <button type="button" class="btn btn-quiet" data-update>{t('add.update')}</button>
+      <div class="which" data-which>
+        <div class="which-field">
+          <Icon name="search" />
+          <input
+            id="f-which"
+            type="text"
+            placeholder={t('add.find')}
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="which-list"
+            aria-autocomplete="list"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="go"
+          />
+          <button type="button" class="icon-btn" data-which-clear aria-label={t('add.findClear')} hidden><Icon name="close" /></button>
+        </div>
+        <div class="palette-list which-list" id="which-list" role="listbox" aria-label={t('add.updateTitle')} hidden>
+          {
+            apps.map((app) => (
+              <a role="option" id={`w-${app.slug}`} tabindex="-1" href={`${localePath(lang, '/submit/')}?app=${app.slug}`} data-slug={app.slug} data-find={plain(`${app.name} ${app.slug} ${makers(app)}`)}>
+                <Image src={app.icon} alt="" width={36} height={36} densities={[1, 2]} loading="lazy" />
+                <span>
+                  <b>{app.name}</b>
+                  <small>{makers(app)}</small>
+                </span>
+              </a>
+            ))
+          }
+          <p role="status" data-which-empty hidden>{t('search.empty')}</p>
+        </div>
       </div>
     </section>
 
