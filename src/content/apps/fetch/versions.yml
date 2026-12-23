@@ -1,4 +1,41 @@
 versions:
+  - version: '1.1.2'
+    date: 2026-12-23
+    files:
+      - { platform: android, url: https://github.com/OpiKula2877/Fetch/releases/download/v1.1.2/Fetch-1.1.2.apk, sizeMB: 66.1 }
+    notes:
+      en: |
+        - Fetch looks for a new version every time you open it, not just once a day
+        - A new version found in the background brings a notification that leads to the Update button
+        - If there was no internet, Fetch looks again as soon as the connection is back
+        - The check uses almost no data while nothing has changed
+
+        ### Updating
+
+        In Fetch 1.1.0 or 1.1.1, open About and tap Update. Otherwise install 1.1.2 over the old version and don't uninstall that one, or your data goes with it. Make a backup first.
+
+        ### Good to know
+
+        - The Update button was tried on an Android emulator, from 1.1.0 to 1.1.1, and 1.1.2 was installed over that. It hasn't been tried on a real phone.
+        - What is known from 1.1.0 still applies.
+
+        SHA-256: `5edc3a07411954028b01663904b462e25f24cd38e0aa5ad9395edaa55016d5f0`
+      cs: |
+        - Fetch hledá novou verzi při každém otevření, ne jen jednou denně
+        - Když novou verzi najde na pozadí, přijde oznámení, které vede k tlačítku pro aktualizaci
+        - Když nebyl internet, zkusí to znovu hned po připojení
+        - Dokud se nic nezměnilo, kontrola nespotřebuje skoro žádná data
+
+        ### Aktualizace
+
+        Ve Fetchi 1.1.0 nebo 1.1.1 otevři stránku o aplikaci a klepni na tlačítko pro aktualizaci. Jinak nainstaluj 1.1.2 přes starou verzi a tu neodinstalovávej, jinak přijdeš o data. Nejdřív si udělej zálohu.
+
+        ### Dobré vědět
+
+        - Tlačítko pro aktualizaci je vyzkoušené na emulátoru Androidu, z 1.1.0 na 1.1.1, a 1.1.2 se pak nainstalovala přes to. Na skutečném telefonu zatím vyzkoušené není.
+        - Co je známé u verze 1.1.0, platí i tady.
+
+        SHA-256: `5edc3a07411954028b01663904b462e25f24cd38e0aa5ad9395edaa55016d5f0`
   - version: '1.1.1'
     date: 2026-12-23
     files:
