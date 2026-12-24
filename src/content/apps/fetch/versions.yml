@@ -1,4 +1,128 @@
 versions:
+  - version: '1.2.1'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.1/Fetch-1.2.1-setup.exe', sizeMB: 134 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.1/Fetch-1.2.1.apk', sizeMB: 66.4 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Choosing a colour is smooth. The knob stays under your finger or mouse, and the colour is saved once you let go
+        - Profile banners that reach out of their frame go on to the top of the page, without the hard edge under the title. Your own photo behind them does too
+        - The samples in the banner gallery show a banner as it will look
+        - In a wide window on Windows, a banner melts away at its sides
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0, open Settings, About and choose Update. Otherwise download `Fetch-1.2.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - The update from 1.2.0 kept the account, server, accent and banner on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - How smooth it is was measured on an emulator only.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.1.apk`: `6167b20e2299d3462893449535bcdcfa2bbccd1731f8a7d38af004207429042c`
+        - `Fetch-1.2.1-setup.exe`: `ec694c0198c30681ee06436d08c14f57391ecf81431617d491bfa26c4c67a7d0`
+      cs: |-
+        **What's new**
+
+        - Choosing a colour is smooth. The knob stays under your finger or mouse, and the colour is saved once you let go
+        - Profile banners that reach out of their frame go on to the top of the page, without the hard edge under the title. Your own photo behind them does too
+        - The samples in the banner gallery show a banner as it will look
+        - In a wide window on Windows, a banner melts away at its sides
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0, open Settings, About and choose Update. Otherwise download `Fetch-1.2.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - The update from 1.2.0 kept the account, server, accent and banner on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - How smooth it is was measured on an emulator only.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.1.apk`: `6167b20e2299d3462893449535bcdcfa2bbccd1731f8a7d38af004207429042c`
+        - `Fetch-1.2.1-setup.exe`: `ec694c0198c30681ee06436d08c14f57391ecf81431617d491bfa26c4c67a7d0`
+  - version: '1.2.0'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.0/Fetch-1.2.0-setup.exe', sizeMB: 133.9 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.0/Fetch-1.2.0.apk', sizeMB: 66.4 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Fetch for Windows: use it with its own account or link it to your phone, with chats, calls and servers
+        - Call controls fold into one button, so you see the other person. It unfolds in five ways
+        - Six moving backdrops behind the whole app, from space to rain. You set strength, speed and colour, or turn them off
+        - Ten profile banners that reach out of their frame, six new patterns and redrawn effects
+        - Appearance starts with a colour picker instead of a row of fixed colours
+        - A server whose host is gone can be removed from your list
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        Download `Fetch-1.2.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - The update from 1.1.2 kept the account, server and messages on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - The Windows version was tried on one computer with Windows 11. Its first start can take up to a minute.
+        - Not tried yet: a real microphone and camera on Windows, and what the moving backdrops do to a phone's battery. They stand still in battery saver.
+        - Somebody with an older version sees a plain pattern instead of a new banner.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.0.apk`: `5642ffb17d16ba3f31f125c3dc2004b9c8864759598026e0b031c5c954fe5357`
+        - `Fetch-1.2.0-setup.exe`: `48e1907da83f02c6b4abd9f102e7a53bf4cdb732fc873f9c6632df73985ba51a`
+      cs: |-
+        **What's new**
+
+        - Fetch for Windows: use it with its own account or link it to your phone, with chats, calls and servers
+        - Call controls fold into one button, so you see the other person. It unfolds in five ways
+        - Six moving backdrops behind the whole app, from space to rain. You set strength, speed and colour, or turn them off
+        - Ten profile banners that reach out of their frame, six new patterns and redrawn effects
+        - Appearance starts with a colour picker instead of a row of fixed colours
+        - A server whose host is gone can be removed from your list
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        Download `Fetch-1.2.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - The update from 1.1.2 kept the account, server and messages on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - The Windows version was tried on one computer with Windows 11. Its first start can take up to a minute.
+        - Not tried yet: a real microphone and camera on Windows, and what the moving backdrops do to a phone's battery. They stand still in battery saver.
+        - Somebody with an older version sees a plain pattern instead of a new banner.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.0.apk`: `5642ffb17d16ba3f31f125c3dc2004b9c8864759598026e0b031c5c954fe5357`
+        - `Fetch-1.2.0-setup.exe`: `48e1907da83f02c6b4abd9f102e7a53bf4cdb732fc873f9c6632df73985ba51a`
   - version: '1.1.2'
     date: 2026-12-23
     files:

@@ -1,4 +1,45 @@
 versions:
+  - version: '0.2.0'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/GameRune/releases/download/v0.2.0/gamerune_0.2.0_x64-setup.exe', sizeMB: 9.3 }
+    notes:
+      en: |-
+        A new look, and a chat that does more than text.
+
+        **New**
+
+        - The title bar is part of the app, with a landscape running behind it. Pick one of five for your server in the settings.
+        - Everyone wears a sign. Choose yours from 12 signs in 8 colours.
+        - Pictures in chat: pick a file, paste, or drop one in. They are made smaller and lose their metadata before they are sent.
+        - Reactions, replies, polls, dice (`/roll 20`) and hidden text (`/hide`).
+        - Take back your own message for everyone.
+
+        In private rooms all of this is sealed too, so only the people inside can read it.
+
+        **Everyone has to update.** Version 0.1.0 and 0.2.0 cannot join each other.
+
+        **Install:** download `gamerune_0.2.0_x64-setup.exe` below and run it. It needs no administrator rights. The installer is not signed, so Windows may warn you: choose **More info**, then **Run anyway**.
+
+        The source code is attached below as a zip and a tar.gz.
+      cs: |-
+        A new look, and a chat that does more than text.
+
+        **New**
+
+        - The title bar is part of the app, with a landscape running behind it. Pick one of five for your server in the settings.
+        - Everyone wears a sign. Choose yours from 12 signs in 8 colours.
+        - Pictures in chat: pick a file, paste, or drop one in. They are made smaller and lose their metadata before they are sent.
+        - Reactions, replies, polls, dice (`/roll 20`) and hidden text (`/hide`).
+        - Take back your own message for everyone.
+
+        In private rooms all of this is sealed too, so only the people inside can read it.
+
+        **Everyone has to update.** Version 0.1.0 and 0.2.0 cannot join each other.
+
+        **Install:** download `gamerune_0.2.0_x64-setup.exe` below and run it. It needs no administrator rights. The installer is not signed, so Windows may warn you: choose **More info**, then **Run anyway**.
+
+        The source code is attached below as a zip and a tar.gz.
   - version: '0.1.0'
     date: 2026-12-22
     files:
