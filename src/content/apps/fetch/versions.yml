@@ -1,4 +1,62 @@
 versions:
+  - version: '1.2.4'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.4/Fetch-1.2.4-setup.exe', sizeMB: 134.1 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.4/Fetch-1.2.4.apk', sizeMB: 66.5 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Text is easy to read over every background: chats, contacts, calls, servers, rooms and settings lie in frames that darken what moves behind them
+        - **Behind text** in Appearance sets how dark the frames are. Without a background there are none
+        - In a call all the buttons are there from the start, in a row
+        - Do you prefer the one button that unfolds? Turn on **Fold into one button** in Settings, Calls
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.4.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.4-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - After the update the buttons stand in a row for everybody, also if you had them folded before.
+        - Tried on an Android emulator and in the Windows tests, not yet on a real phone or in a call between two of them. The update from 1.2.3 was tried on an emulator. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.4.apk`: `cc59f5c22cabf90d910afa946e90e543f8178f0c0c70b41e4c4497902108b286`
+        - `Fetch-1.2.4-setup.exe`: `b65f0749e8308e17d59ea0ec0a669ede4cafa0a817281ba3aa5ef258a8d51e85`
+      cs: |-
+        **What's new**
+
+        - Text is easy to read over every background: chats, contacts, calls, servers, rooms and settings lie in frames that darken what moves behind them
+        - **Behind text** in Appearance sets how dark the frames are. Without a background there are none
+        - In a call all the buttons are there from the start, in a row
+        - Do you prefer the one button that unfolds? Turn on **Fold into one button** in Settings, Calls
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.4.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.4-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - After the update the buttons stand in a row for everybody, also if you had them folded before.
+        - Tried on an Android emulator and in the Windows tests, not yet on a real phone or in a call between two of them. The update from 1.2.3 was tried on an emulator. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.4.apk`: `cc59f5c22cabf90d910afa946e90e543f8178f0c0c70b41e4c4497902108b286`
+        - `Fetch-1.2.4-setup.exe`: `b65f0749e8308e17d59ea0ec0a669ede4cafa0a817281ba3aa5ef258a8d51e85`
   - version: '1.2.3'
     date: 2026-12-24
     files:
