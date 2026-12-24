@@ -1,4 +1,130 @@
 versions:
+  - version: '1.2.3'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.3/Fetch-1.2.3-setup.exe', sizeMB: 134.1 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.3/Fetch-1.2.3.apk', sizeMB: 66.5 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Take photos right in a chat: plus, **Camera**. After each one you can take another, up to ten, and send them all at once
+        - Draw on a photo, remove it or add a caption before it goes
+        - Photos that couldn't be sent come back, so you can try again. Sending goes on when you leave the chat
+        - On a phone you can change between the front and back camera and turn on the flash, if the phone has one
+        - Windows: the preview of a photo has a back button
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.3.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.3-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Each photo arrives as a message of its own, so older versions show them too.
+        - In a room with slow mode only one photo can be sent at a time.
+        - Tried with the made-up cameras of an Android emulator and of the Windows tests, not yet with a real one. The update from 1.2.2 was tried on an emulator, not on a real phone. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.3.apk`: `da8da16464995266f7a2eac5a67ac3b31e8f031c33ee6e6d01afc9164a15718c`
+        - `Fetch-1.2.3-setup.exe`: `01487cd53b9ada70b012229ab6314fd690848f1fe51880ded5543325e7856bc7`
+      cs: |-
+        **What's new**
+
+        - Take photos right in a chat: plus, **Camera**. After each one you can take another, up to ten, and send them all at once
+        - Draw on a photo, remove it or add a caption before it goes
+        - Photos that couldn't be sent come back, so you can try again. Sending goes on when you leave the chat
+        - On a phone you can change between the front and back camera and turn on the flash, if the phone has one
+        - Windows: the preview of a photo has a back button
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.3.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.3-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Each photo arrives as a message of its own, so older versions show them too.
+        - In a room with slow mode only one photo can be sent at a time.
+        - Tried with the made-up cameras of an Android emulator and of the Windows tests, not yet with a real one. The update from 1.2.2 was tried on an emulator, not on a real phone. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.3.apk`: `da8da16464995266f7a2eac5a67ac3b31e8f031c33ee6e6d01afc9164a15718c`
+        - `Fetch-1.2.3-setup.exe`: `01487cd53b9ada70b012229ab6314fd690848f1fe51880ded5543325e7856bc7`
+  - version: '1.2.2'
+    date: 2026-12-24
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.2/Fetch-1.2.2-setup.exe', sizeMB: 134 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.2.2/Fetch-1.2.2.apk', sizeMB: 66.4 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Every chat has an **Appearance** of its own: a background, how dark it is, and the colours of the messages. Save it for everybody in the chat or just for yourself
+        - A picture behind a chat is shown as it is, at full strength. It used to be covered in grey. A slider makes it darker if you like
+        - Windows: a call in its own window, or choosing a file, no longer locks Fetch. It locks when you go to another program
+        - Windows: type your PIN on the keyboard, with the upper row or the number pad
+        - Windows: the X of a full-size picture can be clicked everywhere on it
+        - Menus and pictures left open are hidden while Fetch is locked
+        - Invisible ink is gone. Messages written with it show as plain text
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.2.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.2-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Colours and darkness need 1.2.2 on both sides. Older versions show only the background.
+        - The update from 1.2.1 kept the account, chats and backgrounds on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.2.apk`: `c12f0e97c7f943bce5a5e15a353435772bf62d3fc6d07039f9ba077539d43be7`
+        - `Fetch-1.2.2-setup.exe`: `ad30f2eb1b1ce8b9dba61cf51a79bda200cd1b03711cc24a6d49f1ab33e098b1`
+      cs: |-
+        **What's new**
+
+        - Every chat has an **Appearance** of its own: a background, how dark it is, and the colours of the messages. Save it for everybody in the chat or just for yourself
+        - A picture behind a chat is shown as it is, at full strength. It used to be covered in grey. A slider makes it darker if you like
+        - Windows: a call in its own window, or choosing a file, no longer locks Fetch. It locks when you go to another program
+        - Windows: type your PIN on the keyboard, with the upper row or the number pad
+        - Windows: the X of a full-size picture can be clicked everywhere on it
+        - Menus and pictures left open are hidden while Fetch is locked
+        - Invisible ink is gone. Messages written with it show as plain text
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.2.2.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.2.2-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Colours and darkness need 1.2.2 on both sides. Older versions show only the background.
+        - The update from 1.2.1 kept the account, chats and backgrounds on an Android emulator. It hasn't been tried on a real phone. Make a backup first.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.2.2.apk`: `c12f0e97c7f943bce5a5e15a353435772bf62d3fc6d07039f9ba077539d43be7`
+        - `Fetch-1.2.2-setup.exe`: `ad30f2eb1b1ce8b9dba61cf51a79bda200cd1b03711cc24a6d49f1ab33e098b1`
   - version: '1.2.1'
     date: 2026-12-24
     files:
