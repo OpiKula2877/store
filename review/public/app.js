@@ -78,6 +78,11 @@ function list() {
   $('publish-note').textContent = ready ? 'Nejdřív se zkusí sestavit web. Když to nevyjde, nic se neodešle.' : 'Zatím není co odeslat. Nejdřív aktualizuj nebo přidej aplikaci.';
   $('changed').querySelector('ul').replaceChildren(
     ...state.changed.map((slug) => {
+      if (state.removed?.includes(slug)) {
+        const back = el('button', { type: 'button', textContent: 'Vrátit', disabled: working, ariaLabel: `Vrátit ${slug}` });
+        back.addEventListener('click', () => change('/api/restore', slug));
+        return el('li', {}, `${slug} (odebráno) `, back);
+      }
       const button = el('button', { type: 'button', textContent: slug, title: 'Otevřít složku' });
       button.addEventListener('click', () => call('/api/open', { slug }).catch(() => {}));
       return el('li', {}, button);
@@ -131,6 +136,25 @@ let lookProblem;
 let linkText = '';
 let linkProblem;
 
+/** The app whose removal waits for a yes. */
+let asking;
+let changeProblem;
+/** Removes an app or brings it back, and shows the list as it is then. */
+function change(path, slug) {
+  return work(async () => {
+    asking = undefined;
+    changeProblem = undefined;
+    try {
+      await call(path, { slug });
+      if (path === '/api/remove') apps = apps?.filter((a) => a.slug !== slug);
+      else await checkApps();
+    } catch (error) {
+      changeProblem = error.message;
+    }
+    if (!open) home();
+  });
+}
+
 function row(a) {
   const waits = a.state === 'new';
   const status = {
@@ -142,12 +166,35 @@ function row(a) {
   }[a.state]();
   const button = waits ? el('button', { type: 'button', textContent: 'Aktualizovat', disabled: working }) : undefined;
   button?.addEventListener('click', () => work(() => updateOne(a.slug)));
+  const remove = el('button', { type: 'button', className: 'quiet', textContent: 'Odebrat', disabled: working, ariaLabel: `Odebrat ${a.name}` });
+  remove.addEventListener('click', () => {
+    asking = a.slug;
+    home();
+    main.querySelector('.asking .quiet')?.focus();
+  });
+  if (asking === a.slug) {
+    const yes = el('button', { type: 'button', className: 'danger', textContent: 'Odebrat', disabled: working });
+    yes.addEventListener('click', () => change('/api/remove', a.slug));
+    const no = el('button', { type: 'button', className: 'quiet', textContent: 'Nechat', disabled: working });
+    no.addEventListener('click', () => {
+      asking = undefined;
+      home();
+    });
+    const lost = state.changed.includes(a.slug) ? 'Má změny, které ještě nejsou odeslané, a ty se ztratí.' : 'Z webu zmizí, až dáš Commit a push. Do té doby ji můžeš vrátit.';
+    return el(
+      'li',
+      { className: 'asking' },
+      el('img', { src: `/api/picture?${new URLSearchParams({ id: `keep:${a.icon}`, slug: a.slug })}`, alt: '' }),
+      el('div', {}, el('b', { textContent: `Odebrat ${a.name} z obchodu?` }), el('small', { textContent: lost })),
+      el('div', { className: 'buttons' }, yes, no),
+    );
+  }
   return el(
     'li',
     { className: waits ? 'waits' : '' },
     el('img', { src: `/api/picture?${new URLSearchParams({ id: `keep:${a.icon}`, slug: a.slug })}`, alt: '' }),
     el('div', {}, el('b', { textContent: a.name }), el('small', { textContent: `${a.by}, ${status}` }), a.note ? el('p', { className: a.bad ? 'problem' : 'note', textContent: a.note }) : undefined),
-    button,
+    el('div', { className: 'buttons' }, button, remove),
   );
 }
 
@@ -216,6 +263,7 @@ function home() {
       ? ''
       : el('div', { className: 'notice' }, el('p', { textContent: claude === 'missing' ? 'Claude Code v počítači není, takže texty zůstanou v jazyce z GitHubu.' : 'Claude je odhlášený, takže by texty zůstaly v jazyce z GitHubu. Přihlas ho, a až se sem vrátíš, bude překládat.' }), claude === 'signedOut' ? signIn : undefined),
     el('div', { className: 'apps-head' }, el('h2', { className: 'title', textContent: 'Aplikace v obchodě' }), again, waiting.length ? all : ''),
+    changeProblem ? el('p', { className: 'problem', role: 'alert', textContent: changeProblem }) : '',
     lookProblem && !apps?.length ? el('p', { className: 'problem', textContent: lookProblem }) : '',
     apps ? el('ul', { className: 'apps' }, ...apps.map(row)) : el('p', { className: 'soft', textContent: 'Hledám nové verze…' }),
   );

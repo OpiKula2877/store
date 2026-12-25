@@ -28,6 +28,7 @@ Spouští se souborem **`Kontrola obchodu.cmd`** a kromě žádostí umí:
 
 - **Přidat aplikaci z odkazu** na repo na GitHubu, i cizí. Načte texty, ikonu, obrázky a soubory z posledního vydání a před uložením je ukáže k úpravě.
 - **Aktualizovat** jednu aplikaci nebo všechny. Doplní všechna vydání, která v obchodě chybí. Popis a obrázky nemění. Aplikace bez vydání na GitHubu se upravují ručně.
+- **Odebrat** aplikaci z obchodu. Než dáš Commit a push, jde vrátit zpátky.
 - **Commit a push.** Nejdřív sestaví web, a když to nevyjde, nic neodešle. Commitne jen `src/content/apps`, `src/data/developers.json` a `src/assets/developers`.
 
 Texty píše a překládá Claude Code, který je v počítači (`review/claude.ts`). Nemá žádné nástroje, takže texty z cizích repozitářů nemůžou nic spustit. Když je odhlášený nebo chybí, texty zůstanou v původním jazyce. GitHub se čte přes přihlášené `gh`, bez něj povolí jen 60 dotazů za hodinu.

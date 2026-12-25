@@ -392,6 +392,13 @@ input[type='color'] {
 .apps .waits small {
   color: #8fe0a8;
 }
+button.danger {
+  background: #e5484d;
+  color: #fff;
+}
+button.danger:hover {
+  background: #f2555a;
+}
 .apps .note {
   color: #8fe0a8;
   font-size: 13px;

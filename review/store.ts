@@ -229,6 +229,20 @@ export function openStore({ repo, api, fetch: get, ask, avatar, sync, build }: S
     return { slug };
   }
 
+  /** Takes an app out of the store. Its author stays in developers.json, the website shows only people with an app. */
+  function remove(slug: string) {
+    if (!slugs().includes(slug)) throw new Told('Tahle aplikace v obchodě není.');
+    if (slugs().length < 2) throw new Told('Poslední aplikaci odebrat nejde, obchod by byl prázdný.');
+    fs.rmSync(path.join(folders(repo).apps, slug), { recursive: true, force: true });
+    return { slug };
+  }
+  /** Brings a removed app back the way it was in the last commit. */
+  async function restore(slug: string) {
+    if (slug !== slugOf(slug) || fs.existsSync(path.join(folders(repo).apps, slug, 'index.md'))) throw new Told('Tuhle aplikaci není proč vracet.');
+    await git('checkout', '-q', 'HEAD', '--', `${PATHS[0]}/${slug}`);
+    return { slug };
+  }
+
   /** What the commit is going to say. */
   async function message(closes: { slug: string; line: string }[]) {
     const status = (await git('status', '--porcelain', '-uall', '--', PATHS[0])).split('\n').filter(Boolean);
@@ -288,6 +302,8 @@ export function openStore({ repo, api, fetch: get, ask, avatar, sync, build }: S
     update,
     draft,
     add,
+    remove,
+    restore,
     ahead,
     publish,
     picture: (id: string) => [...drafts.values()].map((d) => d.pictures.get(id)).find(Boolean),

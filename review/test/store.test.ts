@@ -177,6 +177,23 @@ test('publishing sends only the store, and nothing when the website can’t be b
   await assert.rejects(store.publish([]), /větev other/);
 });
 
+test('an app can be removed and brought back until it is published', async () => {
+  const store = open();
+  const folder = path.join(repo, 'src/content/apps/strava-cz-api');
+  assert.throws(() => store.remove('../data'), /v obchodě není/);
+  store.remove('strava-cz-api');
+  assert.equal(fs.existsSync(folder), false);
+  assert.throws(() => store.remove('fetch'), /Poslední/);
+  await store.restore('strava-cz-api');
+  assert.equal(git('status', '--porcelain'), '');
+  await assert.rejects(store.restore('fetch'), /není proč/);
+  await assert.rejects(store.restore('../../..'), /není proč/);
+  store.remove('strava-cz-api');
+  await store.publish([]);
+  assert.equal(git('log', '-1', '--format=%B'), 'Remove strava-cz-api');
+  assert.equal(git('ls-tree', '-r', '--name-only', 'origin/main', 'src/content/apps/strava-cz-api'), '');
+});
+
 test('badges and links by name leave nothing behind', () => {
   assert.equal(clean('[![CI][ci-badge]][ci]\n[![x](a.svg)][y] [Home][home] text\n\n[home]: https://a.example', 500), 'Home text');
 });

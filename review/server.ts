@@ -114,6 +114,7 @@ export async function startReview(options: Options) {
     return {
       problem,
       changed: apps,
+      removed: apps.filter((slug) => !current(repo, slug)),
       // What the commit should say, so that GitHub closes the issues by itself
       commit: closing(apps).map((a) => a.line).join('\n'),
       ahead: await store.ahead(),
@@ -206,6 +207,8 @@ export async function startReview(options: Options) {
         '/api/update': () => store.update(String(sent.slug)),
         '/api/draft': () => store.draft(String(sent.link)),
         '/api/add': () => store.add(String(sent.id), sent.data),
+        '/api/remove': async () => store.remove(String(sent.slug)),
+        '/api/restore': () => store.restore(String(sent.slug)),
         '/api/publish': async () => store.publish(closing(await changed())),
       };
       if (Object.hasOwn(work, url.pathname)) {
