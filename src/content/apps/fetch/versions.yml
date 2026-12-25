@@ -1,4 +1,64 @@
 versions:
+  - version: '1.3.0'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.0/Fetch-1.3.0-setup.exe', sizeMB: 134.2 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.0/Fetch-1.3.0.apk', sizeMB: 66.5 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Fetch needs far less battery in the background. Messages still arrive at once
+        - With the app open or in a call nothing changes. In the background some relays rest, and the phone looks in on them about every 15 minutes
+        - A phone that hosts a server saves too, but keeps more connections for its members
+        - On Windows the moving background rests while you are in another program
+        - Fixed: a relay could stay shown as "connecting" although it was connected
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Measured on an Android emulator: with nothing happening the phone's radio was on for about a third of the time instead of 78 %. How much longer a real battery lasts wasn't measured yet.
+        - Your phone may go on warning for a while, because it counts the past days.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.0.apk`: `1df4311a45689306ec2b471ab8f9aa3547b11c1f16b051e19efebae535bb224b`
+        - `Fetch-1.3.0-setup.exe`: `8297499d5742249872e066c0daee7871464965ab84ed583ace33970443db82b4`
+      cs: |-
+        **What's new**
+
+        - Fetch needs far less battery in the background. Messages still arrive at once
+        - With the app open or in a call nothing changes. In the background some relays rest, and the phone looks in on them about every 15 minutes
+        - A phone that hosts a server saves too, but keeps more connections for its members
+        - On Windows the moving background rests while you are in another program
+        - Fixed: a relay could stay shown as "connecting" although it was connected
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Measured on an Android emulator: with nothing happening the phone's radio was on for about a third of the time instead of 78 %. How much longer a real battery lasts wasn't measured yet.
+        - Your phone may go on warning for a while, because it counts the past days.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.0.apk`: `1df4311a45689306ec2b471ab8f9aa3547b11c1f16b051e19efebae535bb224b`
+        - `Fetch-1.3.0-setup.exe`: `8297499d5742249872e066c0daee7871464965ab84ed583ace33970443db82b4`
   - version: '1.2.4'
     date: 2026-12-24
     files:
