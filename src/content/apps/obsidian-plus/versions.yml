@@ -1,0 +1,26 @@
+versions:
+  - version: '1.0.0'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/ObsidianPlus/releases/download/v1.0.0/ObsidianPlus-Setup-1.0.0.exe', sizeMB: 65.5 }
+    notes:
+      en: |-
+        The first version.
+
+        - Notes are plain `.md` files in a folder you choose
+        - Tables, charts, images, fonts, colours, formulas and HTML tags from the ribbon or typed as Markdown
+        - English and Czech, with a light, a dark and a colour-blind friendly theme
+        - Built-in plugins for Boolean algebra, number bases, graphs, circuits, running code, flashcards, Kanban, a calendar, Git backup and export
+        - More plugins from any GitHub address
+
+        The setup is not signed, so Windows may show a warning: choose **More info** and **Run anyway**. The first start after installing can take longer.
+      cs: |-
+        První verze.
+
+        - Poznámky jsou obyčejné soubory `.md` ve složce, kterou si vybereš
+        - Tabulky, grafy, obrázky, písma, barvy, vzorce a HTML značky z pásu karet, nebo napsané jako Markdown
+        - Čeština a angličtina, světlý, tmavý a pro barvoslepé čitelný motiv
+        - Vestavěné pluginy na Booleovu algebru, číselné soustavy, grafy, obvody, spouštění kódu, kartičky, Kanban, kalendář, zálohu do Gitu a export
+        - Další pluginy z libovolné adresy na GitHubu
+
+        Instalátor není podepsaný, takže Windows může zobrazit varování: zvol **Další informace** a **Přesto spustit**. První spuštění po instalaci může trvat déle.
