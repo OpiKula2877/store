@@ -11,7 +11,7 @@ Není k tomu potřeba žádný server, žádosti chodí jako issues do tohohle r
 1. Autor na [store.opikula.dev/cs/submit](https://store.opikula.dev/cs/submit/) vyplní formulář. Prohlížeč z něj udělá jeden zip.
 2. Formulář otevře předvyplněné issue, autor do něj zip přetáhne a odešle ho. GitHub pošle majiteli obchodu e-mail.
 3. Majitel spustí **`Kontrola obchodu.cmd`**, žádost si prohlédne a schválí. Když ji zamítá, napíše důvod do issue a zavře ho.
-4. Po schválení vzniknou soubory v `src/content/apps`. Stačí commit a push. S popisem commitu, který aplikace nabídne, se issue samo zavře.
+4. Po schválení vzniknou soubory v `src/content/apps`. Stačí tlačítko **Commit a push**, issue se tím samo zavře.
 
 Aktualizace jdou stejnou cestou. Projdou jen z účtu, který je u aplikace v `developers`. Opravený zip může autor přidat do komentáře, platí vždycky ten poslední.
 
@@ -21,6 +21,16 @@ Aktualizace jdou stejnou cestou. Projdou jen z účtu, který je u aplikace v `d
 | `review` | aplikace Kontrola obchodu |
 
 Pravidla formuláře jsou na jednom místě, v [`src/lib/submission.ts`](src/lib/submission.ts). Řídí se jimi web i Kontrola obchodu.
+
+## Kontrola obchodu
+
+Spouští se souborem **`Kontrola obchodu.cmd`** a kromě žádostí umí:
+
+- **Přidat aplikaci z odkazu** na repo na GitHubu, i cizí. Načte texty, ikonu, obrázky a soubory z posledního vydání a před uložením je ukáže k úpravě.
+- **Aktualizovat** jednu aplikaci nebo všechny. Doplní všechna vydání, která v obchodě chybí. Popis a obrázky nemění. Aplikace bez vydání na GitHubu se upravují ručně.
+- **Commit a push.** Nejdřív sestaví web, a když to nevyjde, nic neodešle. Commitne jen `src/content/apps`, `src/data/developers.json` a `src/assets/developers`.
+
+Texty píše a překládá Claude Code, který je v počítači (`review/claude.ts`). Nemá žádné nástroje, takže texty z cizích repozitářů nemůžou nic spustit. Když je odhlášený nebo chybí, texty zůstanou v původním jazyce. GitHub se čte přes přihlášené `gh`, bez něj povolí jen 60 dotazů za hodinu.
 
 ## Přidání aplikace ručně
 

@@ -8,7 +8,10 @@ import { promisify } from 'node:util';
 import { FEATURES, GENRES, PLATFORM_LABELS, TYPES } from '../src/data/taxonomy.ts';
 import { pictureKind } from '../src/lib/submission.ts';
 import { SITE } from '../src/site.ts';
+import { askClaude, claudeState, type Ask } from './claude.ts';
+import { openApi, type Api } from './github.ts';
 import { Told, openInbox, type Entry } from './inbox.ts';
+import { openStore } from './store.ts';
 import { current, writeSubmission } from './writer.ts';
 
 const run = promisify(execFile);
@@ -34,6 +37,12 @@ export interface Options {
   avatar?: (id: number) => Promise<Uint8Array>;
   /** Tests give their own GitHub. */
   fetch?: typeof fetch;
+  api?: Api;
+  ask?: Ask;
+  claude?: typeof claudeState;
+  build?: () => Promise<void>;
+  /** Opens a window where the owner signs in to Claude. */
+  signIn?: () => void;
 }
 
 export async function startReview(options: Options) {
@@ -53,6 +62,24 @@ export async function startReview(options: Options) {
       return new Uint8Array(await response.arrayBuffer());
     });
 
+  const astro = path.join(repo, 'node_modules/astro/bin/astro.mjs');
+  const node = process.versions.electron ? 'node' : process.execPath;
+  /** Astro checks the new files with the same rules as when it builds the website. */
+  async function sync(slug: string) {
+    if (!fs.existsSync(astro)) return;
+    await run(node, [astro, 'sync'], { cwd: repo, timeout: 60_000, windowsHide: true }).catch((error) => {
+      throw new Told(`Web nepřijal soubory aplikace ${slug}:\n${String(error.stderr || error.message).slice(0, 800)}`);
+    });
+  }
+  const build =
+    options.build ??
+    (async () => {
+      await run(node, [astro, 'build'], { cwd: repo, timeout: 600_000, windowsHide: true, maxBuffer: 50_000_000 }).catch((error) => {
+        throw new Told(`Web se nepovedlo sestavit, takže se nic neodeslalo:\n${String(error.stderr || error.message).slice(-1200)}`);
+      });
+    });
+  const store = openStore({ repo, api: options.api ?? openApi(get), fetch: get, ask: options.ask ?? askClaude, avatar, sync, build });
+
   /** What waits for a commit in the store's content. */
   async function changed() {
     try {
@@ -71,6 +98,9 @@ export async function startReview(options: Options) {
     return entries.filter((e) => !approved.some((a) => a.id === e.id));
   }
 
+  /** Lines of the commit that close the issues. */
+  const closing = (apps: string[]) => memory.load().filter((a) => apps.includes(a.slug)).map((a) => ({ slug: a.slug, line: `${a.update ? 'Update' : 'Add'} ${a.name} (closes #${a.number})` }));
+
   async function state() {
     let problem: string | undefined;
     try {
@@ -85,7 +115,8 @@ export async function startReview(options: Options) {
       problem,
       changed: apps,
       // What the commit should say, so that GitHub closes the issues by itself
-      commit: approved.filter((a) => apps.includes(a.slug)).map((a) => `${a.update ? 'Update' : 'Add'} ${a.name} (closes #${a.number})`).join('\n'),
+      commit: closing(apps).map((a) => a.line).join('\n'),
+      ahead: await store.ahead(),
       unclosed: approved.filter((a) => !apps.includes(a.slug)),
       submissions: known.map((s) => ('data' in s ? { ...s, now: s.update ? current(repo, s.slug) : undefined } : s)),
       labels: { type: TYPES, genres: GENRES, features: FEATURES, platforms: PLATFORM_LABELS },
@@ -100,13 +131,7 @@ export async function startReview(options: Options) {
     // A new app may be approved again before its commit. Later it would overwrite what is in the store.
     if (!sent.update && current(repo, sent.slug) && !(await changed()).includes(sent.slug)) throw new Told(`Aplikace ${sent.slug} už v obchodě je. Autor ji má poslat jako aktualizaci.`);
     const { slug } = await writeSubmission(repo, sent, inbox.picture, avatar);
-    // Astro checks the new files with the same rules as when it builds the website.
-    const astro = path.join(repo, 'node_modules/astro/bin/astro.mjs');
-    if (fs.existsSync(astro)) {
-      await run(process.versions.electron ? 'node' : process.execPath, [astro, 'sync'], { cwd: repo, timeout: 60_000, windowsHide: true }).catch((error) => {
-        throw new Told(`Soubory jsou v src/content/apps/${slug}, ale web je nepřijal:\n${String(error.stderr || error.message).slice(0, 800)}`);
-      });
-    }
+    await sync(slug);
     memory.save([...memory.load().filter((a) => a.number !== sent.number), { id, number: sent.number, url: sent.url, slug, name: sent.data.name, update: sent.update }]);
     known = known.filter((s) => s.id !== id);
     return { slug };
@@ -116,7 +141,7 @@ export async function startReview(options: Options) {
     let text = '';
     for await (const part of request) {
       text += part;
-      if (text.length > 10_000) throw new Told('Moc dlouhé.');
+      if (text.length > 100_000) throw new Told('Moc dlouhé.');
     }
     return JSON.parse(text || '{}') as Record<string, unknown>;
   }
@@ -146,11 +171,15 @@ export async function startReview(options: Options) {
         const file = FILES[url.pathname];
         if (file) return answer(200, fs.readFileSync(path.join(PAGE, file)), KINDS[file.split('.').pop()!]);
         if (url.pathname === '/api/state') return json(await state());
+        if (url.pathname === '/api/apps') {
+          const [apps, claude] = await Promise.all([store.look(), (options.claude ?? claudeState)()]);
+          return json({ apps, claude });
+        }
         if (url.pathname === '/api/picture') {
           const id = url.searchParams.get('id') ?? '';
           const slug = url.searchParams.get('slug') ?? '';
           if (!id.startsWith('keep:')) {
-            const bytes = await inbox.picture(id);
+            const bytes = store.picture(id) ?? (await inbox.picture(id));
             return answer(200, bytes, KINDS[pictureKind(bytes) ?? ''] ?? 'application/octet-stream');
           }
           const now = current(repo, slug);
@@ -168,11 +197,22 @@ export async function startReview(options: Options) {
         options.reveal(path.join(repo, 'src/content/apps', slug));
         return json({});
       }
-      if (url.pathname === '/api/approve') {
-        if (busy) throw new Told('Počkej, ještě se dokončuje předchozí schválení.');
+      if (url.pathname === '/api/sign-in') {
+        options.signIn?.();
+        return json({});
+      }
+      const work: Record<string, () => Promise<unknown>> = {
+        '/api/approve': () => approve(String(sent.id)),
+        '/api/update': () => store.update(String(sent.slug)),
+        '/api/draft': () => store.draft(String(sent.link)),
+        '/api/add': () => store.add(String(sent.id), sent.data),
+        '/api/publish': async () => store.publish(closing(await changed())),
+      };
+      if (Object.hasOwn(work, url.pathname)) {
+        if (busy) throw new Told('Počkej, ještě se dokončuje předchozí práce.');
         busy = true;
         try {
-          return json(await approve(String(sent.id)));
+          return json(await work[url.pathname]());
         } finally {
           busy = false;
         }

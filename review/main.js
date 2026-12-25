@@ -1,4 +1,5 @@
 // The window. Everything it shows comes from server.ts.
+import { spawn } from 'node:child_process';
 import { BrowserWindow, Menu, app, dialog, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,10 +24,16 @@ async function start() {
   Menu.setApplicationMenu(null);
   try {
     const { startReview } = await import('./server.ts');
+    const { claudeFile } = await import('./claude.ts');
     const file = path.join(app.getPath('userData'), 'approved.json');
     const review = await startReview({
       repo,
       reveal: (folder) => shell.openPath(folder),
+      signIn: () => {
+        const claude = claudeFile();
+        // Signing in may ask for a code, so it needs a window of its own.
+        if (claude) spawn('cmd.exe', ['/d', '/s', '/c', `"start "Claude" "${claude}" auth login"`], { windowsVerbatimArguments: true, stdio: 'ignore' });
+      },
       memory: {
         load() {
           try {

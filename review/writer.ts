@@ -103,6 +103,14 @@ function versionNode(doc: Document, v: NewVersion, today: string) {
   return node;
 }
 
+/** Puts new versions, the newest first, above those the app has. */
+export function addVersions(repo: string, slug: string, added: (NewVersion & { date: string })[]) {
+  const file = path.join(folders(repo).apps, slug, 'versions.yml');
+  const doc = parseDocument(read(file));
+  (doc.get('versions') as { items: unknown[] }).items.unshift(...added.map((v) => versionNode(doc, v, v.date)));
+  fs.writeFileSync(file, doc.toString(STYLE));
+}
+
 export async function writeSubmission(repo: string, sent: Sent, getPicture: GetPicture, getAvatar: (id: number) => Promise<Uint8Array>, today = new Date().toISOString().slice(0, 10)) {
   const at = folders(repo);
   const { data, problems } = checkSubmission(sent.data);

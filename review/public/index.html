@@ -9,15 +9,18 @@
   <body>
     <aside>
       <h1>Kontrola obchodu</h1>
-      <button type="button" id="refresh" class="quiet">Načíst znovu</button>
-      <ul id="list" aria-label="Čeká na kontrolu"></ul>
-      <div id="changed" hidden>
-        <h2>Čeká na commit</h2>
+      <button type="button" id="home" class="quiet">Aplikace v obchodě</button>
+      <h2 id="waiting">Žádosti od lidí</h2>
+      <ul id="list" aria-labelledby="waiting"></ul>
+      <p id="nobody" class="soft">Nikdo nic neposlal.</p>
+      <button type="button" id="refresh" class="link">Načíst znovu</button>
+      <div id="changed" class="nothing">
+        <h2>Připraveno na web</h2>
         <ul></ul>
-        <p>Teď dej v repozitáři commit a push, a bude to na webu.</p>
-        <button type="button" id="copy" hidden>Zkopírovat popis commitu</button>
-        <p id="copy-note" hidden>S tímhle popisem se žádosti na GitHubu po pushi samy zavřou.</p>
+        <button type="button" id="publish" disabled>Commit a push</button>
+        <p id="publish-note">Zatím není co odeslat. Nejdřív aktualizuj nebo přidej aplikaci.</p>
       </div>
+      <p id="published" role="status" hidden></p>
       <div id="unclosed" hidden>
         <h2>Schválené, ale otevřené</h2>
         <ul></ul>
