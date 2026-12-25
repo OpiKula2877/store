@@ -5,8 +5,12 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://store.opikula.dev',
   trailingSlash: 'always',
-  // The address the app's README gives. A folder of an app can't have a plus in its name.
-  redirects: { '/app/obsidian+': '/app/obsidian-plus/' },
+  // Obsidian- used to be Obsidian+, and its README gives the address with a plus.
+  redirects: {
+    '/app/obsidian+': '/app/obsidian-minus/',
+    '/app/obsidian-plus': '/app/obsidian-minus/',
+    '/cs/app/obsidian-plus': '/cs/app/obsidian-minus/',
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
