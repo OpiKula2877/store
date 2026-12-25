@@ -1,4 +1,37 @@
 versions:
+  - version: '1.1.1'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/srvMC/releases/download/v1.1.1/srvMC-Setup-1.1.1.exe', sizeMB: 79.3 }
+    notes:
+      en: |-
+        Windows 10/11 installer (x64). Download `srvMC-Setup-1.1.1.exe` and run it; it will install over any older version.
+
+        ### What's new:
+
+        * **New look**: a cleaner panel, server sections in the sidebar, and a title bar that is part of the app
+        * **Picture for each server** (Settings → Picture): shown at the top of the server and in the server list, fading into a matte colour picked from the image
+        * **Watch players** in third person, with switching between them. The camera is locked behind the player, so it cannot be used to look around. For moderators and up. Needs the BlueMap add-on; players underground are shown from above, because the map only has the surface
+        * **Play button**: starts Minecraft with the server's version, loader and mods, and the server already in the multiplayer list. srvMC can start the game itself with an offline name, or hand it to another launcher. Signing in with a Microsoft account is not available yet
+        * **App updates**: srvMC checks for new versions and installs them from the sidebar (from this version on; update to 1.1.1 itself by hand)
+        * **Own domain**: the check now tells you when your connection is behind CGNAT or when players cannot get through, and playit.gg needs only one SRV record
+        * Whitelist, operators and bans now match players correctly with srvMC Login
+
+        The installer is not digitally signed with a certificate, so Windows SmartScreen may prompt a warning – click **More info** → **Run anyway**.
+      cs: |-
+        Windows 10/11 installer (x64). Download `srvMC-Setup-1.1.1.exe` and run it; it will install over any older version.
+
+        ### What's new:
+
+        * **New look**: a cleaner panel, server sections in the sidebar, and a title bar that is part of the app
+        * **Picture for each server** (Settings → Picture): shown at the top of the server and in the server list, fading into a matte colour picked from the image
+        * **Watch players** in third person, with switching between them. The camera is locked behind the player, so it cannot be used to look around. For moderators and up. Needs the BlueMap add-on; players underground are shown from above, because the map only has the surface
+        * **Play button**: starts Minecraft with the server's version, loader and mods, and the server already in the multiplayer list. srvMC can start the game itself with an offline name, or hand it to another launcher. Signing in with a Microsoft account is not available yet
+        * **App updates**: srvMC checks for new versions and installs them from the sidebar (from this version on; update to 1.1.1 itself by hand)
+        * **Own domain**: the check now tells you when your connection is behind CGNAT or when players cannot get through, and playit.gg needs only one SRV record
+        * Whitelist, operators and bans now match players correctly with srvMC Login
+
+        The installer is not digitally signed with a certificate, so Windows SmartScreen may prompt a warning – click **More info** → **Run anyway**.
   - version: '1.1.0'
     date: 2026-10-22
     files:

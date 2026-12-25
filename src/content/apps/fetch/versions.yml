@@ -1,4 +1,126 @@
 versions:
+  - version: '1.3.2'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.2/Fetch-1.3.2-setup.exe', sizeMB: 134.8 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.2/Fetch-1.3.2.apk', sizeMB: 66.6 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Stories: share a photo with your friends for anything from 1 hour to 30 days. They are the rings at the top of Messages, on the phone and on Windows. A bright ring means there is something new
+        - The editor has 11 filters with adjustable strength, text in 6 fonts with any colour and background, stickers, emoji, and undo
+        - Add a sound from the library, or up to 30 seconds of a sound file of your own
+        - Give a story a title and a description, and choose who doesn't get it
+        - You see who looked at your story, and you can delete it at any time
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.2.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.2-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Stories are encrypted for each friend, like messages. Only people you have accepted as contacts get them.
+        - Friends with an older version don't get your story, and it doesn't arrive later when they update.
+        - A new story sends no notification. Once shared, it can't be changed, only deleted.
+        - Who has read receipts turned off isn't listed among those who looked.
+        - The rings take the place of the row with servers and groups at the top of Messages. Servers have their own tab.
+        - Stories weren't tried on a real phone yet, only in the emulator. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.2.apk`: `eaa4caa54086bb16df05c0e2661600a320227bd06d7cc558cf1cfefd562c2dc4`
+        - `Fetch-1.3.2-setup.exe`: `f087fccfc69c3c01f91dfe7dca109f202d085017308c42e4fec42e762bd8e89c`
+      cs: |-
+        **What's new**
+
+        - Stories: share a photo with your friends for anything from 1 hour to 30 days. They are the rings at the top of Messages, on the phone and on Windows. A bright ring means there is something new
+        - The editor has 11 filters with adjustable strength, text in 6 fonts with any colour and background, stickers, emoji, and undo
+        - Add a sound from the library, or up to 30 seconds of a sound file of your own
+        - Give a story a title and a description, and choose who doesn't get it
+        - You see who looked at your story, and you can delete it at any time
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.2.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.2-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Stories are encrypted for each friend, like messages. Only people you have accepted as contacts get them.
+        - Friends with an older version don't get your story, and it doesn't arrive later when they update.
+        - A new story sends no notification. Once shared, it can't be changed, only deleted.
+        - Who has read receipts turned off isn't listed among those who looked.
+        - The rings take the place of the row with servers and groups at the top of Messages. Servers have their own tab.
+        - Stories weren't tried on a real phone yet, only in the emulator. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.2.apk`: `eaa4caa54086bb16df05c0e2661600a320227bd06d7cc558cf1cfefd562c2dc4`
+        - `Fetch-1.3.2-setup.exe`: `f087fccfc69c3c01f91dfe7dca109f202d085017308c42e4fec42e762bd8e89c`
+  - version: '1.3.1'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.1/Fetch-1.3.1-setup.exe', sizeMB: 134.3 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.3.1/Fetch-1.3.1.apk', sizeMB: 66.5 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Links in messages open with one tap or click, in the browser your device uses. This works in older messages too
+        - A message with a link shows a card with the page's title and picture. Tap it to open the page
+        - You see the card before you send and can leave it out. Settings, Privacy, Link previews turns it off
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Your own device looks the page up, once, so the site sees your IP address. Those who get the link don't contact the site until they open it.
+        - People with an older version see the link without the card and can't tap it until they update.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.1.apk`: `cd0bbb813773bb155aeb59b9b02ba0b01576f6cd406dc56bfcf0db221c0daa91`
+        - `Fetch-1.3.1-setup.exe`: `2e016a6e5ff2f4b5ffa85ace93649bc8fd81d788e54ee86d31fad46475d56f78`
+      cs: |-
+        **What's new**
+
+        - Links in messages open with one tap or click, in the browser your device uses. This works in older messages too
+        - A message with a link shows a card with the page's title and picture. Tap it to open the page
+        - You see the card before you send and can leave it out. Settings, Privacy, Link previews turns it off
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.3.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.3.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Your own device looks the page up, once, so the site sees your IP address. Those who get the link don't contact the site until they open it.
+        - People with an older version see the link without the card and can't tap it until they update.
+        - The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.3.1.apk`: `cd0bbb813773bb155aeb59b9b02ba0b01576f6cd406dc56bfcf0db221c0daa91`
+        - `Fetch-1.3.1-setup.exe`: `2e016a6e5ff2f4b5ffa85ace93649bc8fd81d788e54ee86d31fad46475d56f78`
   - version: '1.3.0'
     date: 2026-12-25
     files:

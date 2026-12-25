@@ -1,0 +1,32 @@
+versions:
+  - version: '0.1.0'
+    date: 2026-12-24
+    files:
+      - { platform: java, url: 'https://github.com/OpiKula2877/Greenport/releases/download/v0.1.0/greenport-0.1.0.jar', sizeMB: 2.8 }
+    notes:
+      en: |-
+        First playable release of Greenport, a story mod for **Minecraft 1.21.1** with **NeoForge 21.1.268** or newer.
+
+        - A closed harbor city with shops, residents with daily routines, traffic and police
+        - A story in 30 steps, from an inherited flower shop to the end of Viktor Sumec, and free play after it
+        - 4 strains and 6 hybrids, 16 ingredients, 24 effects
+        - Packing, customers, laundering, properties, employees, cars and night races
+        - Phone with map, messages and the best mix for every strain
+        - Alone, on LAN or on a server
+
+        **Installation:** put `greenport-0.1.0.jar` into the `mods` folder, then Create New World → World → World Type: **Greenport**.
+
+        This is an early version. The economy has not been tested in long games yet, so please report what feels wrong in Issues.
+      cs: |-
+        První hratelné vydání modu Greenport, příběhového modu pro Minecraft 1.21.1 s NeoForge 21.1.268 nebo novějším.
+
+        Uzavřené přístavní město s obchody, obyvateli s denní rutinou, dopravou a policií
+        Příběh o 30 krocích, od zděděného květinářství až po konec Viktora Sumce, a poté volná hra
+        4 odrůdy a 6 hybridů, 16 přísad, 24 účinků
+        Balení, zákazníci, praní peněz, nemovitosti, zaměstnanci, auta a noční závody
+        Telefon s mapou, zprávami a nejlepším mixem pro každou odrůdu
+        Sám, přes LAN nebo na serveru
+
+        Instalace: vlož greenport-0.1.0.jar do složky mods, poté Create New World → World → World Type: Greenport.
+
+        Jedná se o ranou verzi. Ekonomika ještě nebyla testována při delším hraní, takže prosím nahlas v sekci Issues vše, co ti přijde špatně.
