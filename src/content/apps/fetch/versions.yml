@@ -1,4 +1,140 @@
 versions:
+  - version: '1.5.0'
+    date: 2026-12-26
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.5.0/Fetch-1.5.0-setup.exe', sizeMB: 135.7 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.5.0/Fetch-1.5.0.apk', sizeMB: 66.8 }
+    notes:
+      en: |-
+        **What's new**
+
+        - **A new story editor.** Text in many styles right on the photo, drawing with several pens, filters, frames, stickers, photos as stickers and music with its cover
+        - **Videos in stories**, up to a minute. Record one or choose it, cut out the part you want and edit it like a photo
+        - **Mention friends in comments** with @. They get a notification
+        - **An archive of your photos of the day.** When the day is over a photo disappears for everybody else, but you still have it in a calendar. Only you can see it
+        - **The day of a photo now ends at midnight in Prague**, for everybody at the same moment. If a friend's clock differs, you see their country and time, such as "Japan 17:34"
+        - **Host a server that is off.** When the owner turns a server off, any member can host it. The owner gets it back after turning it on again
+        - **Animated reactions**, such as fire that burns the message. They are off by default. Switch them on in Settings, Appearance
+        - **Backups hold your whole archive** of photos of the day. Older backups still open
+
+        **Fixed**
+
+        - On Windows, Fetch could lose an account if another program was holding its key file at the moment it started. It was rare, but please update
+        - After restoring a backup, contacts weren't always asked for new keys
+
+        **Install on Android**
+
+        In Fetch, open Settings, About and tap Update, or wait until Fetch asks by itself. Otherwise download `Fetch-1.5.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.5.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Your friends need this version too to see videos in stories, host a server that is off and get notified of mentions.
+        - A backup made by this version can't be opened by an older one.
+        - On a computer linked to a phone, update both.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.5.0.apk`: `f62eede7f1ec6abf4dc37e7939fedaa0f11e6bf4e310335ce9e617243cf70939`
+        - `Fetch-1.5.0-setup.exe`: `e3ffcef3457d95db327a2ce2d4f865ae9b3e01acb4f2f55c4d05622c48b49e3e`
+      cs: |-
+        **What's new**
+
+        - **A new story editor.** Text in many styles right on the photo, drawing with several pens, filters, frames, stickers, photos as stickers and music with its cover
+        - **Videos in stories**, up to a minute. Record one or choose it, cut out the part you want and edit it like a photo
+        - **Mention friends in comments** with @. They get a notification
+        - **An archive of your photos of the day.** When the day is over a photo disappears for everybody else, but you still have it in a calendar. Only you can see it
+        - **The day of a photo now ends at midnight in Prague**, for everybody at the same moment. If a friend's clock differs, you see their country and time, such as "Japan 17:34"
+        - **Host a server that is off.** When the owner turns a server off, any member can host it. The owner gets it back after turning it on again
+        - **Animated reactions**, such as fire that burns the message. They are off by default. Switch them on in Settings, Appearance
+        - **Backups hold your whole archive** of photos of the day. Older backups still open
+
+        **Fixed**
+
+        - On Windows, Fetch could lose an account if another program was holding its key file at the moment it started. It was rare, but please update
+        - After restoring a backup, contacts weren't always asked for new keys
+
+        **Install on Android**
+
+        In Fetch, open Settings, About and tap Update, or wait until Fetch asks by itself. Otherwise download `Fetch-1.5.0.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.5.0-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Your friends need this version too to see videos in stories, host a server that is off and get notified of mentions.
+        - A backup made by this version can't be opened by an older one.
+        - On a computer linked to a phone, update both.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.5.0.apk`: `f62eede7f1ec6abf4dc37e7939fedaa0f11e6bf4e310335ce9e617243cf70939`
+        - `Fetch-1.5.0-setup.exe`: `e3ffcef3457d95db327a2ce2d4f865ae9b3e01acb4f2f55c4d05622c48b49e3e`
+  - version: '1.4.1'
+    date: 2026-12-25
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.4.1/Fetch-1.4.1-setup.exe', sizeMB: 135 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.4.1/Fetch-1.4.1.apk', sizeMB: 66.6 }
+    notes:
+      en: |-
+        **What's new**
+
+        - Updates no longer get in the way. From this version on Fetch downloads a new version quietly, and says nothing until it is ready on your phone or computer
+        - Then there is one line, "A new update is available", with two buttons: **Update** and **Next time**
+        - After "Next time" Fetch asks again in 30 minutes. In Settings, About you can choose 15 minutes, 30 minutes, 1 hour, 3 hours or 1 day
+        - A download that was interrupted goes on where it stopped
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.4.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.4.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - This update itself still comes the old way, because the version you have now decides how. The next one will be the first quiet one.
+        - Fetch also downloads over mobile data, about 70 MB for a new version on Android. To stop that, turn off "Look by itself" in Settings, About.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.4.1.apk`: `2e431f0af0c86f4a23757a93ef404406843fa3d32104a0e18458b47bb4ccc062`
+        - `Fetch-1.4.1-setup.exe`: `9888e925014957606d94fcf68ae147bdf43e9595cbf20774e83384ab5b1bed78`
+      cs: |-
+        **What's new**
+
+        - Updates no longer get in the way. From this version on Fetch downloads a new version quietly, and says nothing until it is ready on your phone or computer
+        - Then there is one line, "A new update is available", with two buttons: **Update** and **Next time**
+        - After "Next time" Fetch asks again in 30 minutes. In Settings, About you can choose 15 minutes, 30 minutes, 1 hour, 3 hours or 1 day
+        - A download that was interrupted goes on where it stopped
+
+        **Install on Android**
+
+        In Fetch 1.1.0 or newer, open About and tap Update. Otherwise download `Fetch-1.4.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.4.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - This update itself still comes the old way, because the version you have now decides how. The next one will be the first quiet one.
+        - Fetch also downloads over mobile data, about 70 MB for a new version on Android. To stop that, turn off "Look by itself" in Settings, About.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.4.1.apk`: `2e431f0af0c86f4a23757a93ef404406843fa3d32104a0e18458b47bb4ccc062`
+        - `Fetch-1.4.1-setup.exe`: `9888e925014957606d94fcf68ae147bdf43e9595cbf20774e83384ab5b1bed78`
   - version: '1.4.0'
     date: 2026-12-25
     files:
