@@ -162,6 +162,8 @@ button {
   border: 0;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.1);
+  -webkit-user-select: none;
+  user-select: none;
 }
 .icon-btn:hover {
   background: rgb(255 255 255 / 0.2);
@@ -1871,6 +1873,9 @@ dialog::backdrop {
   height: 100svh;
   max-height: none;
   background: none;
+  /* Quick clicks on the arrows would mark the picture blue. */
+  -webkit-user-select: none;
+  user-select: none;
 }
 .lightbox[open] {
   display: grid;
