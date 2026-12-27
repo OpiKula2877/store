@@ -1,0 +1,21 @@
+versions:
+  - version: '0.1.0'
+    date: 2026-12-27
+    files:
+      - { platform: android, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.1.0/Huliva-0.1.0.apk', sizeMB: 52.2 }
+      - { platform: windows, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.1.0/Huliva-Setup-0.1.0.exe', sizeMB: 74.2 }
+    notes:
+      en: |-
+        The first trial version. It hasn't been fully tested on real phones yet.
+
+        1. Install `Huliva-Setup-0.1.0.exe` on the computer. The file isn't signed, so Windows may show a warning: choose **More info** and **Run anyway**.
+        2. Install `Huliva-0.1.0.apk` on both phones and allow installing from unknown sources.
+        3. Connect the computer and both phones to the same Wi-Fi and start the game on all of them. If the firewall asks, allow private networks.
+        4. The phones find the computer by themselves. If they don't, type in the address shown on the computer.
+      cs: |-
+        První zkušební verze. Na skutečných telefonech ještě neproběhla celá zkouška.
+
+        1. Na počítač nainstaluj `Huliva-Setup-0.1.0.exe`. Soubor není podepsaný, takže Windows může varovat: zvol **Další informace** a **Přesto spustit**.
+        2. Do obou telefonů nainstaluj `Huliva-0.1.0.apk` a povol instalaci z neznámých zdrojů.
+        3. Připoj počítač i oba telefony ke stejné Wi-Fi a hru všude spusť. Když se zeptá firewall, povol soukromé sítě.
+        4. Telefony si počítač najdou samy. Když ne, opiš do nich adresu, kterou ukazuje počítač.
