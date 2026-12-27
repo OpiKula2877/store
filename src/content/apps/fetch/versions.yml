@@ -1,4 +1,78 @@
 versions:
+  - version: '1.5.1'
+    date: 2026-12-27
+    files:
+      - { platform: windows, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.5.1/Fetch-1.5.1-setup.exe', sizeMB: 136 }
+      - { platform: android, url: 'https://github.com/OpiKula2877/Fetch/releases/download/v1.5.1/Fetch-1.5.1.apk', sizeMB: 66.8 }
+    notes:
+      en: |-
+        **What's new**
+
+        - **Several photos at once.** Choose up to 20 photos or files in one go. Photos arrive as one block of at most four, and a tap opens all of them. You can download, react to or delete the whole block
+        - **A file window of Fetch's own on Windows**, with previews, folders, search and choosing several files
+        - **Download button** on photos and videos you have open on the whole screen
+        - **A moving ring** marks people with a story or a photo of the day that you haven't seen yet
+        - **Comments, hearts and views stay in your archive** with the photo they belong to
+        - **Darker message colours.** Every colour can go down to black
+
+        **Fixed**
+
+        - The background of a chat didn't look the way its sample did. The sample now has the shape of the chat, and you can move and resize the photo in it
+        - Some photos were filed under the wrong day in the archive. They move to the right one by themselves
+        - The number on the app's icon now counts chats only
+
+        **Install on Android**
+
+        In Fetch, open Settings, About and tap Update, or wait until Fetch asks by itself. Otherwise download `Fetch-1.5.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.5.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Friends with an older version get every photo too, but one by one instead of as a block.
+        - On a computer linked to a phone, update both.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.5.1.apk`: `bdc32441589c2433e8f62fd5a7f1d351aebd45fd78523141dbe03f5a0086d7f7`
+        - `Fetch-1.5.1-setup.exe`: `4221f0a59c9e9367f54fb28f7f014331371ef04d487aa8d0357107a2ccf5a840`
+      cs: |-
+        **What's new**
+
+        - **Several photos at once.** Choose up to 20 photos or files in one go. Photos arrive as one block of at most four, and a tap opens all of them. You can download, react to or delete the whole block
+        - **A file window of Fetch's own on Windows**, with previews, folders, search and choosing several files
+        - **Download button** on photos and videos you have open on the whole screen
+        - **A moving ring** marks people with a story or a photo of the day that you haven't seen yet
+        - **Comments, hearts and views stay in your archive** with the photo they belong to
+        - **Darker message colours.** Every colour can go down to black
+
+        **Fixed**
+
+        - The background of a chat didn't look the way its sample did. The sample now has the shape of the chat, and you can move and resize the photo in it
+        - Some photos were filed under the wrong day in the archive. They move to the right one by themselves
+        - The number on the app's icon now counts chats only
+
+        **Install on Android**
+
+        In Fetch, open Settings, About and tap Update, or wait until Fetch asks by itself. Otherwise download `Fetch-1.5.1.apk` below and open it on a phone with Android 8.0 or newer. Allow installing from this source if Android asks. Install it over the old version and don't uninstall that one, or your data goes with it.
+
+        **Install on Windows**
+
+        In Fetch 1.2.0 or newer, open Settings, About and choose Update. Otherwise download `Fetch-1.5.1-setup.exe` and open it. The installer has no paid certificate, so Windows may warn that it doesn't know the publisher. Compare the SHA-256 below if you want to be sure that you have the right file. You don't need the `.sig` file: Fetch uses it to check its own updates.
+
+        **Good to know**
+
+        - Friends with an older version get every photo too, but one by one instead of as a block.
+        - On a computer linked to a phone, update both.
+        - This version was tried in the emulator and on Windows, not on a real phone. The details are in `docs/testing.md`.
+
+        SHA-256:
+
+        - `Fetch-1.5.1.apk`: `bdc32441589c2433e8f62fd5a7f1d351aebd45fd78523141dbe03f5a0086d7f7`
+        - `Fetch-1.5.1-setup.exe`: `4221f0a59c9e9367f54fb28f7f014331371ef04d487aa8d0357107a2ccf5a840`
   - version: '1.5.0'
     date: 2026-12-26
     files:
