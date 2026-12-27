@@ -656,6 +656,14 @@ button {
   transform-style: preserve-3d;
   transform: perspective(1500px) rotateY(calc(var(--tilt-x, 0) * 14deg)) rotateX(calc(var(--tilt-y, 0) * -10deg));
   transition: transform 0.35s ease-out;
+  text-decoration: none;
+}
+/* While the roulette spins, a click would open whatever is passing by. */
+.spinning .fan {
+  pointer-events: none;
+}
+.dragging .fan {
+  cursor: grabbing;
 }
 .slide-tall .fan {
   width: calc(var(--h) * 0.52);

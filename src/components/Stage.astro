@@ -35,10 +35,10 @@ const offset = (i: number) => ((i + Math.floor(n / 2)) % n) - Math.floor(n / 2);
           inert={i !== 0}
         >
           <h2 class="slide-name" style={`--len:${Math.max(7, app.name.length)}`}>{app.name}</h2>
-          <div class="fan" data-fan>
+          <a class="fan" href={localePath(lang, `/app/${app.slug}/`)} data-fan draggable="false" tabindex="-1" aria-hidden="true">
             <Panels app={app} lang={lang} max={3} sizes="620px" />
             <Image class="fan-icon" src={app.icon} alt="" width={104} height={104} densities={[1, 2]} loading="lazy" draggable="false" />
-          </div>
+          </a>
           <div class="slide-foot">
             <p>{app.tagline[lang]}</p>
             <div>
