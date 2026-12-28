@@ -1,0 +1,47 @@
+---
+// One review or comment. Without a review it's an empty one, which scripts/reviews.ts fills in for what the reader just sent.
+import { Image } from 'astro:assets';
+import { DEVELOPERS } from '../data/developers';
+import { formatDate } from '../lib/format';
+import type { Published } from '../lib/review';
+import { SITE, type Lang } from '../site';
+import { useT } from '../i18n/ui';
+import Stars from './Stars.astro';
+
+interface Props {
+  lang: Lang;
+  review?: Published;
+}
+const { lang, review } = Astro.props;
+const t = useT(lang);
+const day = (date: string) => formatDate(new Date(date), lang);
+---
+
+<li class="review" data-review={review?.id}>
+  <div class="review-head">
+    <b data-name>{review?.name}</b>
+    {(!review || review.stars) && <Stars stars={review?.stars} label={review && t('review.stars', { n: review.stars! })} />}
+    <time datetime={review?.date}>{review && day(review.date)}</time>
+  </div>
+  {(!review || review.text) && <p class="review-text" data-text>{review?.text}</p>}
+  {
+    (!review || review.pros.length > 0 || review.cons.length > 0) && (
+      <div class="points">
+        {(!review || review.pros.length > 0) && <ul class="pros" aria-label={t('review.pros')} data-pros>{review?.pros.map((p) => <li>{p}</li>)}</ul>}
+        {(!review || review.cons.length > 0) && <ul class="cons" aria-label={t('review.cons')} data-cons>{review?.cons.map((p) => <li>{p}</li>)}</ul>}
+      </div>
+    )
+  }
+  {
+    review?.reply && (
+      <div class="reply">
+        <div class="review-head">
+          <Image src={DEVELOPERS.opikula.picture} alt="" width={28} height={28} densities={[1, 2]} loading="lazy" />
+          <b>{SITE.author}</b>
+          <time datetime={review.reply.date}>{day(review.reply.date)}</time>
+        </div>
+        <p class="review-text">{review.reply.text}</p>
+      </div>
+    )
+  }
+</li>

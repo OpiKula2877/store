@@ -86,7 +86,8 @@ a {
 }
 button,
 select,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -1313,6 +1314,188 @@ button.finder-sub-name {
   padding-bottom: 22px;
 }
 
+/* Reviews and comments */
+.reviews {
+  --lit: color-mix(in oklab, var(--app) 62%, #fff);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px clamp(32px, 6vw, 96px);
+  padding-top: 72px;
+}
+.reviews h2 {
+  margin-bottom: 20px;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+}
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.stars svg {
+  color: rgb(255 255 255 / 0.18);
+}
+.stars .on {
+  color: var(--lit);
+}
+.review-average {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--soft);
+}
+.review-average b {
+  color: var(--text);
+  font: 700 2rem/1 var(--display);
+}
+.review {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.review-head b {
+  overflow-wrap: anywhere;
+}
+.review-head img {
+  border-radius: 50%;
+}
+.review-head time {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+.review-text {
+  max-width: 68ch;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 6px 24px;
+  margin-top: 12px;
+}
+.points li {
+  position: relative;
+  padding-left: 1.3em;
+  overflow-wrap: anywhere;
+}
+.points li::before {
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+.pros li::before {
+  content: '+';
+  color: #8fe0a8;
+}
+.cons li::before {
+  content: '−';
+  color: #ff9d94;
+}
+.reply {
+  margin-top: 16px;
+  padding: 14px 18px 16px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--raised);
+}
+.review-form h3 {
+  margin-bottom: 18px;
+  font-size: 1.4rem;
+}
+.review-form legend {
+  padding: 0;
+}
+.review-form .field + .field {
+  margin-top: 20px;
+}
+.review-form > .btn {
+  margin-top: 26px;
+}
+.rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.rate-stars {
+  display: flex;
+  margin-left: -5px;
+}
+.rate-stars label {
+  position: relative;
+  padding: 5px;
+  border-radius: 10px;
+  color: rgb(255 255 255 / 0.2);
+  cursor: pointer;
+}
+.rate-stars svg {
+  display: block;
+}
+.rate-stars input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Every star up to the picked one shines, or up to the one under the mouse. */
+.rate-stars label:has(:checked),
+.rate-stars label:has(~ label :checked) {
+  color: var(--lit);
+}
+.rate-stars label:has(:focus-visible) {
+  outline: 2px solid var(--text);
+}
+@media (hover: hover) {
+  .rate-stars:hover label {
+    color: rgb(255 255 255 / 0.2);
+  }
+  .rate-stars label:hover,
+  .rate-stars label:has(~ label:hover) {
+    color: var(--lit) !important;
+  }
+}
+.write-points {
+  display: grid;
+  gap: 12px;
+}
+.write-points .btn {
+  min-height: 42px;
+  padding: 0 16px;
+}
+.point {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.point .icon-btn {
+  width: 38px;
+  height: 38px;
+}
+.write-points .pros b {
+  color: #8fe0a8;
+}
+.write-points .cons b {
+  color: #ff9d94;
+}
+.review-sent {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--raised);
+}
+
 .prose {
   max-width: 68ch;
   overflow-wrap: anywhere;
@@ -1595,7 +1778,7 @@ button.finder-sub-name {
 .field > .hint {
   margin-bottom: 12px;
 }
-.form :is(input:not([type='checkbox'], [type='color'], [type='file'], [type='search']), select, textarea) {
+:is(.form, .review-form) :is(input:not([type='radio'], [type='checkbox'], [type='color'], [type='file'], [type='search']), select, textarea) {
   width: 100%;
   min-height: 48px;
   padding: 10px 14px;
@@ -1603,14 +1786,14 @@ button.finder-sub-name {
   border-radius: 12px;
   background: var(--raised);
 }
-.form textarea {
+:is(.form, .review-form) textarea {
   display: block;
   resize: vertical;
 }
-.form ::placeholder {
+:is(.form, .review-form) ::placeholder {
   color: #92908e;
 }
-.form [aria-invalid] {
+:is(.form, .review-form) [aria-invalid] {
   border-color: #ff9d94 !important;
 }
 .form input[type='color'] {
@@ -1993,6 +2176,7 @@ dialog::backdrop {
     gap: 10px;
   }
   .app-body,
+  .reviews,
   .form {
     grid-template-columns: minmax(0, 1fr);
   }

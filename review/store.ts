@@ -253,6 +253,7 @@ export function openStore({ repo, api, fetch: get, ask, avatar, sync, build }: S
         if (own) return own.line;
         const now = current(repo, slug);
         if (!now) return `Remove ${slug}`;
+        if (status.filter((l) => l.includes(`/${slug}/`)).every((l) => l.endsWith('/reviews.yml'))) return `Update reviews of ${now.name}`;
         const old = await git('show', `HEAD:${PATHS[0]}/${slug}/versions.yml`).catch(() => undefined);
         if (old === undefined) return `Add ${now.name}`;
         const newest = versionsOf(slug)[0].version;

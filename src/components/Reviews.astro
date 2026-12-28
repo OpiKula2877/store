@@ -1,0 +1,103 @@
+---
+// Reviews and comments of an app and the form for a new one. The form only prepares an e-mail, its author sends it.
+import { getCollection } from 'astro:content';
+import type { StoreApp } from '../lib/apps';
+import { REVIEW, type Published } from '../lib/review';
+import type { Lang } from '../site';
+import { ui, useT, type UiKey } from '../i18n/ui';
+import Icon from './Icon.astro';
+import ReviewCard from './ReviewCard.astro';
+import Stars from './Stars.astro';
+
+interface Props {
+  app: StoreApp;
+  lang: Lang;
+}
+const { app, lang } = Astro.props;
+const t = useT(lang);
+const reviews: Published[] = (await getCollection('reviews')).find((r) => r.id === app.slug)?.data.reviews ?? [];
+const rated = reviews.filter((r) => r.stars);
+const sum = rated.reduce((all, r) => all + r.stars!, 0);
+const average = rated.length ? sum / rated.length : 0;
+const texts = Object.fromEntries((Object.keys(ui.en) as UiKey[]).filter((k) => k.startsWith('review.')).map((k) => [k, ui[lang][k]]));
+const sides = [
+  { key: 'pros', sign: '+', name: t('review.pros'), add: t('review.addPro') },
+  { key: 'cons', sign: '−', name: t('review.cons'), add: t('review.addCon') },
+] as const;
+---
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6c.5 0 .9.3 1.1.7l2.5 5.2 5.7.8c1 .1 1.4 1.4.7 2.1l-4.2 4 1 5.7c.2 1-.9 1.8-1.8 1.3l-5-2.7-5 2.7c-.9.5-2-.3-1.8-1.3l1-5.7-4.2-4c-.7-.7-.3-2 .7-2.1l5.7-.8 2.5-5.2c.2-.4.6-.7 1.1-.7Z"></path></symbol>
+</svg>
+<section class="reviews" id="reviews" data-reviews data-app={app.name} data-lang={lang} data-texts={JSON.stringify(texts)}>
+  <div>
+    <h2>{t('review.title')}</h2>
+    <p class="review-average" data-average data-sum={sum} data-count={rated.length} hidden={!rated.length}>
+      <b data-average-number>{new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(average)}</b>
+      <Stars stars={average} />
+      <span data-average-count>{t('review.count', { n: rated.length })}</span>
+    </p>
+    <p class="hint" data-nobody hidden={reviews.length > 0}>{t('review.nobody')}</p>
+    <ul data-list>{reviews.map((review) => <ReviewCard lang={lang} review={review} />)}</ul>
+    <template data-card><ReviewCard lang={lang} /></template>
+  </div>
+
+  <form class="review-form" novalidate data-review-form>
+    <h3>{t('review.write')}</h3>
+    <div class="field" data-field="stars">
+      <fieldset>
+        <legend class="field-name">{t('review.rating')} <small>{t('review.ratingHint')}</small></legend>
+        <div class="rate">
+          <div class="rate-stars">
+            {
+              [1, 2, 3, 4, 5].map((n) => (
+                <label>
+                  <input type="radio" name="stars" value={n} aria-label={t('review.stars', { n })} />
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="34" height="34"><use href="#star" /></svg>
+                </label>
+              ))
+            }
+          </div>
+          <button type="button" class="link-btn" data-no-stars hidden>{t('review.noStars')}</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="field" data-field="name">
+      <label for="r-name">{t('review.name')}</label>
+      <input id="r-name" name="name" maxlength={REVIEW.name} autocomplete="nickname" />
+      <p class="problem" data-problem hidden></p>
+    </div>
+    <div class="field" data-field="text">
+      <label for="r-text">{t('review.text')}</label>
+      <textarea id="r-text" name="text" rows="4" maxlength={REVIEW.text}></textarea>
+      <p class="problem" data-problem hidden></p>
+    </div>
+    <div class="field write-points">
+      {
+        sides.map((s) => (
+          <div class={s.key} role="group" aria-label={s.name} data-side={s.key} data-max={REVIEW.points}>
+            <div data-points />
+            <button type="button" class="btn btn-quiet" data-add><b aria-hidden="true">{s.sign}</b>{s.add}</button>
+            <template>
+              <div class="point">
+                <b aria-hidden="true">{s.sign}</b>
+                <input maxlength={REVIEW.point} aria-label={s.name} autocomplete="off" />
+                <button type="button" class="icon-btn" aria-label={t('review.removePoint')} data-remove><Icon name="close" size={16} /></button>
+              </div>
+            </template>
+          </div>
+        ))
+      }
+    </div>
+    <button type="submit" class="btn btn-main">{t('review.send')}</button>
+    <p class="hint">{t('review.sendHint')}</p>
+    <div class="review-sent" role="status" data-sent hidden>
+      <p>{t('review.sent')}</p>
+      <p>{t('review.notOpened')} <a data-gmail target="_blank" rel="noopener">Gmail</a>, <a data-mailto>{t('review.otherMail')}</a></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import '../scripts/reviews';
+</script>

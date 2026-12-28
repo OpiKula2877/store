@@ -1,0 +1,11 @@
+---
+interface Props {
+  stars?: number;
+  label?: string;
+}
+const { stars = 0, label } = Astro.props;
+---
+
+<span class="stars" role="img" aria-label={label} data-stars>
+  {[1, 2, 3, 4, 5].map((n) => <svg class:list={{ on: n <= Math.round(stars) }} aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#star" /></svg>)}
+</span>

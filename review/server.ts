@@ -11,6 +11,8 @@ import { SITE } from '../src/site.ts';
 import { askClaude, claudeState, type Ask } from './claude.ts';
 import { openApi, type Api } from './github.ts';
 import { Told, openInbox, type Entry } from './inbox.ts';
+import { openMail, type Account, type Mail } from './mail.ts';
+import { openReviews, type Kept } from './reviews.ts';
 import { openStore } from './store.ts';
 import { current, writeSubmission } from './writer.ts';
 
@@ -43,6 +45,16 @@ export interface Options {
   build?: () => Promise<void>;
   /** Opens a window where the owner signs in to Claude. */
   signIn?: () => void;
+  /** The mailbox with reviews, its password and what was deleted. Tests give their own. */
+  mail?: Mail;
+  account?: Kept<Account>;
+  deleted?: Kept<string[]>;
+}
+
+/** Lasts until the app is closed. */
+function forNow<T>(): Kept<T> {
+  let value: T | undefined;
+  return { load: () => value, save: (v) => (value = v) };
 }
 
 export async function startReview(options: Options) {
@@ -79,6 +91,7 @@ export async function startReview(options: Options) {
       });
     });
   const store = openStore({ repo, api: options.api ?? openApi(get), fetch: get, ask: options.ask ?? askClaude, avatar, sync, build });
+  const reviews = openReviews({ repo, mail: options.mail ?? openMail(), account: options.account ?? forNow(), deleted: options.deleted ?? forNow() });
 
   /** What waits for a commit in the store's content. */
   async function changed() {
@@ -176,6 +189,7 @@ export async function startReview(options: Options) {
           const [apps, claude] = await Promise.all([store.look(), (options.claude ?? claudeState)()]);
           return json({ apps, claude });
         }
+        if (url.pathname === '/api/reviews') return json(await reviews.load());
         if (url.pathname === '/api/picture') {
           const id = url.searchParams.get('id') ?? '';
           const slug = url.searchParams.get('slug') ?? '';
@@ -209,6 +223,10 @@ export async function startReview(options: Options) {
         '/api/add': () => store.add(String(sent.id), sent.data),
         '/api/remove': async () => store.remove(String(sent.slug)),
         '/api/restore': () => store.restore(String(sent.slug)),
+        '/api/connect': () => reviews.connect(String(sent.password)),
+        '/api/disconnect': async () => reviews.disconnect(),
+        '/api/save-review': async () => reviews.save(String(sent.slug), (sent.review ?? {}) as Record<string, unknown>),
+        '/api/delete-review': async () => reviews.remove(String(sent.slug), String(sent.id)),
         '/api/publish': async () => store.publish(closing(await changed())),
       };
       if (Object.hasOwn(work, url.pathname)) {

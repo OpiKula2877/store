@@ -8,6 +8,7 @@ import DownloadButton from '../components/DownloadButton.astro';
 import Downloads from '../components/Downloads.astro';
 import Icon from '../components/Icon.astro';
 import Poster from '../components/Poster.astro';
+import Reviews from '../components/Reviews.astro';
 import Base from '../layouts/Base.astro';
 import { getApps, related } from '../lib/apps';
 import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, TYPE_GROUPS } from '../data/taxonomy';
@@ -113,6 +114,8 @@ const jsonLd = {
         </div>
       </section>
     </div>
+
+    <Reviews app={app} lang={lang} />
   </article>
 
   <section class="related">

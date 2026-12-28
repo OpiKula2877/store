@@ -29,9 +29,18 @@ Spouští se souborem **`Kontrola obchodu.cmd`** a kromě žádostí umí:
 - **Přidat aplikaci z odkazu** na repo na GitHubu, i cizí. Načte texty, ikonu, obrázky a soubory z posledního vydání a před uložením je ukáže k úpravě.
 - **Aktualizovat** jednu aplikaci nebo všechny. Doplní všechna vydání, která v obchodě chybí. Popis a obrázky nemění. Aplikace bez vydání na GitHubu se upravují ručně.
 - **Odebrat** aplikaci z obchodu. Než dáš Commit a push, jde vrátit zpátky.
+- **Recenze a komentáře** načíst z Gmailu, upravit, odpovědět na ně jako OpiKula, přidat na web nebo smazat.
 - **Commit a push.** Nejdřív sestaví web, a když to nevyjde, nic neodešle. Commitne jen `src/content/apps`, `src/data/developers.json` a `src/assets/developers`.
 
 Texty píše a překládá Claude Code, který je v počítači (`review/claude.ts`). Nemá žádné nástroje, takže texty z cizích repozitářů nemůžou nic spustit. Když je odhlášený nebo chybí, texty zůstanou v původním jazyce. GitHub se čte přes přihlášené `gh`, bez něj povolí jen 60 dotazů za hodinu.
+
+## Recenze a komentáře
+
+1. Člověk na stránce aplikace vyplní formulář. S hvězdičkami je to recenze, bez nich komentář.
+2. Otevře se mu Gmail s hotovým mailem na adresu ze [`src/site.ts`](src/site.ts) a on ho odešle. V jeho prohlížeči je recenze na stránce vidět hned, nejdéle 7 dní.
+3. Kontrola obchodu mail v části **Recenze** načte. Po přidání se uloží do `reviews.yml` ve složce aplikace a na web se dostane po **Commit a push**.
+
+Ke čtení je potřeba heslo aplikace od Googlu. Ukládá se zašifrované mimo repozitář, v profilu uživatele Windows. Schránka se otevírá jen pro čtení. Adresa odesílatele se na web ani do repozitáře nedostane. Podobu mailu a pravidla určuje [`src/lib/review.ts`](src/lib/review.ts).
 
 ## Přidání aplikace ručně
 
@@ -49,6 +58,7 @@ Příkaz založí složku `src/content/apps/moje-hra/`. Název složky je zárov
 | `index.md` | údaje o aplikaci a anglický popis |
 | `index.cs.md` | český popis (když chybí, ukáže se anglický) |
 | `versions.yml` | verze a odkazy ke stažení |
+| `reviews.yml` | recenze a komentáře, zapisuje je Kontrola obchodu (nepovinné) |
 
 Obrázky můžou být i `.jpg` nebo `.webp` a zmenší se samy. Když má aplikace méně než tři screenshoty, doplní se plakáty z ikony, hesel a údajů o verzi.
 

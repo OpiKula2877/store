@@ -47,4 +47,23 @@ const versions = defineCollection({
   }),
 });
 
-export const collections = { apps, czech, versions };
+// Written by the review app, see src/lib/review.ts.
+const reviews = defineCollection({
+  loader: glob({ base, pattern: '*/reviews.yml', generateId: folder }),
+  schema: z.strictObject({
+    reviews: z.array(
+      z.strictObject({
+        id: z.string(),
+        name: z.string(),
+        date: z.iso.date(),
+        stars: z.number().int().min(1).max(5).optional(),
+        text: z.string().default(''),
+        pros: z.array(z.string()).default([]),
+        cons: z.array(z.string()).default([]),
+        reply: z.strictObject({ text: z.string(), date: z.iso.date() }).optional(),
+      }),
+    ),
+  }),
+});
+
+export const collections = { apps, czech, versions, reviews };

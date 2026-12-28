@@ -1,6 +1,7 @@
 // What people send in the form, and the rules it has to follow. The form packs it into a ZIP that travels
 // in a GitHub issue. The review app checks it again with the same function, because a ZIP can be changed by hand.
 import { FEATURES, GENRES, PLATFORM_LABELS, TYPES, type AppType, type Feature, type Genre, type Platform } from '../data/taxonomy.ts';
+import { manyLines, oneLine } from './text.ts';
 
 export type Both = { en: string; cs: string };
 export interface NewVersion {
@@ -70,8 +71,6 @@ export type Problems = Record<string, Problem>;
 
 const UPLOAD = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const KEEP = /^keep:[a-z0-9-]+\.(png|jpe?g|webp)$/;
-// Invisible characters and the ones that turn the direction of writing around.
-const HIDDEN = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 
 export function slugOf(name: string) {
   return name
@@ -110,8 +109,8 @@ const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 export function checkSubmission(input: unknown): { data: Submission; problems: Problems } {
   const raw = object(input);
   const problems: Problems = {};
-  const line = (v: unknown) => (typeof v === 'string' ? v.replace(HIDDEN, '').replace(/\s+/g, ' ').trim() : '');
-  const text = (v: unknown) => (typeof v === 'string' ? v.replaceAll('\r\n', '\n').replace(HIDDEN, '').trim() : '');
+  const line = oneLine;
+  const text = manyLines;
 
   const both = (field: string, v: unknown, read: (v: unknown) => string, max: number, needed: boolean): Both => {
     const pair = { en: read(object(v).en), cs: read(object(v).cs) };

@@ -173,6 +173,9 @@ test('publishing sends only the store, and nothing when the website can’t be b
   fs.appendFileSync(path.join(repo, 'src/content/apps/fetch/index.md'), 'x\n');
   await store.publish([{ slug: 'fetch', line: 'Update Fetch (closes #5)' }]);
   assert.equal(git('log', '-1', '--format=%B'), 'Update the store\n\n- Update Fetch (closes #5)\n- Remove strava-cz-api');
+  fs.writeFileSync(path.join(repo, 'src/content/apps/fetch/reviews.yml'), 'reviews: []\n');
+  await store.publish([]);
+  assert.equal(git('log', '-1', '--format=%B'), 'Update reviews of Fetch');
   git('checkout', '-qb', 'other');
   await assert.rejects(store.publish([]), /větev other/);
 });

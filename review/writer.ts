@@ -22,7 +22,7 @@ export interface Sent {
 type People = Record<string, { name: string; github: string; id: number }>;
 export type GetPicture = (id: string) => Promise<Uint8Array>;
 
-const STYLE: ToStringOptions = { lineWidth: 0, defaultStringType: 'QUOTE_SINGLE', defaultKeyType: 'PLAIN' };
+export const STYLE: ToStringOptions = { lineWidth: 0, defaultStringType: 'QUOTE_SINGLE', defaultKeyType: 'PLAIN' };
 const read = (file: string) => fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 const filled = (b: Both): Both => ({ en: b.en || b.cs, cs: b.cs || b.en });
 
@@ -67,7 +67,7 @@ const plain = (text: string) => {
   scalar.type = 'PLAIN';
   return scalar;
 };
-const block = (text: string) => {
+export const block = (text: string) => {
   const scalar = new Scalar(text);
   if (text.includes('\n')) scalar.type = 'BLOCK_LITERAL';
   return scalar;

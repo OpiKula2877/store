@@ -1,6 +1,6 @@
 // The window. Everything it shows comes from server.ts.
 import { spawn } from 'node:child_process';
-import { BrowserWindow, Menu, app, dialog, shell } from 'electron';
+import { BrowserWindow, Menu, app, dialog, safeStorage, shell } from 'electron';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,12 +20,30 @@ else {
   app.whenReady().then(start);
 }
 
+/** A small file of the app in the user's profile, outside the repository. */
+function kept(name, pack = (text) => text, unpack = (bytes) => bytes.toString('utf8')) {
+  const file = path.join(app.getPath('userData'), name);
+  return {
+    load() {
+      try {
+        return JSON.parse(unpack(fs.readFileSync(file)));
+      } catch {
+        return undefined;
+      }
+    },
+    save(value) {
+      if (value === undefined) fs.rmSync(file, { force: true });
+      else fs.writeFileSync(file, pack(JSON.stringify(value)));
+    },
+  };
+}
+
 async function start() {
   Menu.setApplicationMenu(null);
   try {
     const { startReview } = await import('./server.ts');
     const { claudeFile } = await import('./claude.ts');
-    const file = path.join(app.getPath('userData'), 'approved.json');
+    const approved = kept('approved.json');
     const review = await startReview({
       repo,
       reveal: (folder) => shell.openPath(folder),
@@ -34,16 +52,10 @@ async function start() {
         // Signing in may ask for a code, so it needs a window of its own.
         if (claude) spawn('cmd.exe', ['/d', '/s', '/c', `"start "Claude" "${claude}" auth login"`], { windowsVerbatimArguments: true, stdio: 'ignore' });
       },
-      memory: {
-        load() {
-          try {
-            return JSON.parse(fs.readFileSync(file, 'utf8'));
-          } catch {
-            return [];
-          }
-        },
-        save: (approved) => fs.writeFileSync(file, JSON.stringify(approved)),
-      },
+      memory: { load: () => approved.load() ?? [], save: approved.save },
+      deleted: kept('deleted-reviews.json'),
+      // Windows encrypts it, so nobody else who gets the file can read the password.
+      account: kept('gmail.bin', (text) => safeStorage.encryptString(text), (bytes) => safeStorage.decryptString(bytes)),
     });
     window = new BrowserWindow({
       width: 1180,
