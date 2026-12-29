@@ -1,4 +1,22 @@
 versions:
+  - version: '0.3.0'
+    date: 2026-12-29
+    files:
+      - { platform: android, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.3.0/Huliva-0.3.0.apk', sizeMB: 58.6 }
+      - { platform: windows, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.3.0/Huliva-Setup-0.3.0.exe', sizeMB: 168.8 }
+    notes:
+      en: |-
+        Each map now has games of its own. Install the update on the computer and on the phones, because 0.3.0 doesn't connect to older versions.
+
+        - Nine new minigames, three for each map: night bus, graffiti, lawnmowers, a shooting gallery, sheep, Thor's hammer and more
+        - Activity fields: whoever lands on one plays a short game alone for extra money. There are nine of them
+        - All the new games can be played against the bot too
+      cs: |-
+        Každá mapa má teď vlastní hry. Aktualizaci nainstaluj do počítače i do telefonů, protože se staršími verzemi se 0.3.0 nespojí.
+
+        - Devět nových miniher, tři na každou mapu: Noční autobus, Sprejeři, Sekačky, Pouťová střelnice, Ovce, Thorovo kladivo a další
+        - Políčka Aktivita: kdo na něj stoupne, zahraje si sám krátkou hru o prachy navíc. Je jich devět
+        - Všechno nové jde hrát i proti botovi
   - version: '0.2.0'
     date: 2026-12-29
     files:

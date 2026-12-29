@@ -9,16 +9,17 @@ tagline:
 genres: [party, board, minigames, funny]
 features: [singleplayer, localMultiplayer, lan, coop, pvp, offline, saves, earlyAccess, threeD, czech]
 highlights:
-  en: ['Two players or solo', 'Phones as controllers', '40 minigames']
-  cs: ['Pro dva i pro jednoho', 'Ovládání telefony', '40 miniher']
+  en: ['Two players or solo', 'Phones as controllers', '49 minigames']
+  cs: ['Pro dva i pro jednoho', 'Ovládání telefony', '49 miniher']
 repo: https://github.com/OpiKula2877/GameGain
 ---
 
 Huliva is a party game for two adults on one computer, with two Android phones as the controllers. You both climb to the top of the map, buy Golden Buds and fight in minigames. If you're alone, you can play against a bot. Whoever loses throws the Huliva, a four-sided die that decides how many puffs they take.
 
 - Three 3D maps: a housing estate after midnight, a hill with a spiral path and the stairs to Valhalla
-- 40 minigames, such as tanks in a maze, firecrackers, shopping cart races, a delivery round and pulling a carp out of a bathtub
+- 49 minigames, such as tanks in a maze, firecrackers, shopping cart races, a delivery round and pulling a carp out of a bathtub
 - Some minigames are against each other, in others you play together
+- Each map has three minigames of its own and activity fields, where one player earns extra money in a short game
 - A bot with three difficulty levels for playing alone. Two minigames that need talking are left out against it
 - Six characters, among them Granny Bonga, Karel the carp and Pepa the policeman
 - A stop button on the phone cancels the puffs at any time and the game goes on. You can also set a limit and a handicap

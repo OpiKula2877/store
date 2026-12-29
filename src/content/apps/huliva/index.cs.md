@@ -1,8 +1,9 @@
 Huliva je párty hra pro dva dospělé u jednoho počítače, ovládá se dvěma telefony s Androidem. Oba šplháte na vrchol mapy, kupujete Zlaté palice a perete se v minihrách. V jednom člověku jde hrát proti botovi. Kdo prohraje, hází Hulivou, čtyřstěnnou kostkou, která určí počet potahů.
 
 - Tři 3D mapy: Sídliště po půlnoci, Kopec a Schody do Valhaly
-- 40 miniher, třeba tanky v bludišti, petardy, závod vozíků, rozvoz nebo kapr ve vaně
+- 49 miniher, třeba tanky v bludišti, petardy, závod vozíků, rozvoz nebo kapr ve vaně
 - V některých hrajete proti sobě, v jiných spolu
+- Každá mapa má tři vlastní minihry a políčka Aktivita, kde si jeden hráč přivydělá v krátké hře
 - Bot se třemi obtížnostmi pro hru v jednom. Dvě minihry, kde se musí mluvit, se proti němu nelosují
 - Šest postav, třeba Babka Bonga, Kapr Karel nebo Policajt Pepa
 - Stopka na telefonu potahy kdykoli zruší a hra jede dál. Nastavit jde i strop potahů a handicap
