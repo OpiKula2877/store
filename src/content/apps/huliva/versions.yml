@@ -1,4 +1,30 @@
 versions:
+  - version: '0.2.0'
+    date: 2026-12-29
+    files:
+      - { platform: android, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.2.0/Huliva-0.2.0.apk', sizeMB: 58.2 }
+      - { platform: windows, url: 'https://github.com/OpiKula2877/GameGain/releases/download/v0.2.0/Huliva-Setup-0.2.0.exe', sizeMB: 159.7 }
+    notes:
+      en: |-
+        A big update. Install it on the computer and on the phones: versions 0.1.0 and 0.2.0 don't work together.
+
+        - 40 minigames instead of five. The question games are gone
+        - You can play alone against a bot
+        - Two new maps: the housing estate after midnight and the stairs to Valhalla
+        - A new look for the maps, menus and the phone app
+        - Full screen with F11 or a button in the game
+        - Joystick minigames use the phone sideways
+        - Fixed the stand that was sometimes skipped and the die that showed the number on its side
+      cs: |-
+        Velká aktualizace. Nainstaluj ji do počítače i do telefonů, verze 0.1.0 a 0.2.0 spolu nehrají.
+
+        - 40 miniher místo pěti. Otázkové hry jsou pryč
+        - V jednom člověku jde hrát proti botovi
+        - Dvě nové mapy: Sídliště po půlnoci a Schody do Valhaly
+        - Nový vzhled map, menu i aplikace v telefonu
+        - Celá obrazovka přes F11 nebo tlačítkem ve hře
+        - Minihry s joystickem se na telefonu hrají na šířku
+        - Opravený stánek, který se občas přeskočil, a kostka, která ukazovala boční číslo
   - version: '0.1.0'
     date: 2026-12-27
     files:
